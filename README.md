@@ -1,4 +1,6 @@
-# Icon pack — 698 icons, outline + filled, 1.25 / 1.5 / 2
+# Auxcons — 698 icons, outline + filled, 1.25 / 1.5 / 2
+
+**Live Preview:** https://robzilla1738.github.io/Auxcons/
 
 Original drawings on a 24 × 24 grid, in two styles (outline and filled) and three stroke weights. Every icon is drawn once from shared geometry, so the outline and filled versions line up exactly, and every weight shares the same keylines.
 
