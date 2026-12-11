@@ -11,11 +11,11 @@ def bigdot(x, y, r=1.0):
     e._svg = '<circle cx="%s" cy="%s" r="%s" fill="currentColor"/>' % tuple(map(lambda v: ("%g" % v), (x, y, r)))
     return e
 
-# arrowheads: same system as c_arrows (legs 45 deg off the shaft; small = 3.5 x 3.5, diagonal 5)
+# arrowheads: bold uniform secondary system (orthogonal 4.75 x 4.75, diagonal 6.25)
 def ah(x, y, ux, uy):
     if ux and uy:
-        return pl(x - ux * 5, y, x, y, x, y - uy * 5)
-    o = 3.5; px, py = -uy, ux
+        return pl(x - ux * 6.25, y, x, y, x, y - uy * 6.25)
+    o = 4.75; px, py = -uy, ux
     return pl(x - ux * o + px * o, y - uy * o + py * o, x, y, x - ux * o - px * o, y - uy * o - py * o)
 
 def _f3(v): return "%g" % round(v, 3)
@@ -67,22 +67,19 @@ def _hit(el, p0, p1):
 
 # ---------------------------------------------------------------- envelope
 def _flap(x0, y0, x1, y1, inset=0):
-    """Flap V. inset 0 lands its ends exactly on the side walls (straight part, 3 below the top)."""
-    ys = y0 + 3; ym = y0 + 0.55 * (y1 - y0); cx = (x0 + x1) / 2
+    """Flap V. inset 0 lands its ends exactly on the straight side walls (3.25 below the top)."""
+    ys = y0 + 3.25; ym = y0 + 0.55 * (y1 - y0); cx = (x0 + x1) / 2
     s = (ym - ys) / (cx - x0)
     a = (x0 + inset, ys + s * inset); b = (x1 - inset, ys + s * inset)
     return rpoly([a, (cx, ym), b], 1.5, closed=False)
 
 def env(x0=2, y0=4.5, x1=22, y1=19.5):
-    """Envelope: body + flap (outline) / flap knock-out (filled)."""
-    return [rect(x0, y0, x1 - x0, y1 - y0, 2.5).f, _flap(x0, y0, x1, y1).oo, _flap(x0, y0, x1, y1, 3).k.fo]
+    """Envelope: tactile squircle body (r 3.25) + flap (outline) / flap knock-out (filled)."""
+    return [rect(x0, y0, x1 - x0, y1 - y0, 3.25).f, _flap(x0, y0, x1, y1).oo, _flap(x0, y0, x1, y1, 3).k.fo]
 
-# badge room (shared by mail-* and user-*): the body stops on a circle of radius BADGE_RHO around the
-# badge centre (18,18). Outline: open ends with round caps on that circle. Filled: the body is a closed
-# shape whose cut edge is that circle, so the cut has round corners (stroke joins) and no slivers.
 BADGE_RHO = math.sqrt(41)                       # 6.403: (22,13) and (11.775,19.5) both lie on it
 _EB = 18 - math.sqrt(41 - 1.5 ** 2)             # 11.775
-ENV_TRIM = ("M22 13V7a2.5 2.5 0 0 0-2.5-2.5h-15A2.5 2.5 0 0 0 2 7v10a2.5 2.5 0 0 0 2.5 2.5H%s" % _f3(_EB))
+ENV_TRIM = ("M22 13V7.75A3.25 3.25 0 0 0 18.75 4.5H5.25A3.25 3.25 0 0 0 2 7.75v8.5A3.25 3.25 0 0 0 5.25 19.5H%s" % _f3(_EB))
 def env_badge():
     """Envelope trimmed for a bottom-right badge."""
     body_f = P(ENV_TRIM + "A%s %s 0 0 1 22 13Z" % (_f3(BADGE_RHO), _f3(BADGE_RHO)))
@@ -93,68 +90,49 @@ def _(): return env()
 
 @icon("mail-open", C, "email read envelope opened")
 def _():
-    b = rpoly([(2, 9.5), (12, 3), (22, 9.5), (22, 21), (2, 21)], [2, 1.5, 2, 2.5, 2.5])
+    b = rpoly([(2, 9.5), (12, 3), (22, 9.5), (22, 21), (2, 21)], [2, 1.75, 2, 3.25, 3.25])
     l = _hit(b, (12, 15.5), (2.3, 10.41))          # flap ends exactly on the body's rounded corners
     return [b.f, rpoly([l, (12, 15.5), (24 - l[0], l[1])], 1.5, closed=False).oo,
             rpoly([(5, 11.83), (12, 15.5), (19, 11.83)], 1.5, closed=False).k.fo]
 
-# STACK RULE (shared by mails, images, files, folders, copy; full text above `files` in f_files.py): the back
-# layer is the front's top-left corner and its two straight edges offset outward by 3 (3 centreline gap),
-# corner concentric with the front's (r + 3), each arm ending exactly opposite the end of the front's straight
-# edge (next corner tangent / fold / tab). A plain stroke in both styles. The pair fills the live area.
-def _stack_back(x0, y0, x1, y1, r, xe=None, ye=None, d=3):
-    xe = x1 - r if xe is None else xe
-    ye = y1 - r if ye is None else ye
-    return P("M%g %gV%gA%g %g 0 0 1 %g %gH%g" % (x0 - d, ye, y0 + r, r + d, r + d, x0 + r, y0 - d, xe))
-
 @icon("mails", C, "emails envelopes multiple inbox")
 def _():
-    # Two identical 14x11.5 envelopes: back envelope wraps cleanly lower-left with curved corners at both ends
-    x0, y0, x1, y1, r = 7.5, 4, 21.5, 15.5, 2.5
+    x0, y0, x1, y1, r = 7.5, 4, 21.5, 15.5, 3.0
     front = rect(x0, y0, x1 - x0, y1 - y0, r)
-    # Exact point on r=2.5 top corner circles at y=5.0: dx = sqrt(2.5^2 - 1.5^2) = 2.0 -> x = 8.0 and 21.0
-    fl_o = P("M8 5L14.5 9.75L21 5")
-    fl_f = P("M10.25 7.25L14.5 10.5L18.75 7.25")
+    l = _hit(front, (14.5, 9.75), (8.2, 5.25))
+    fl_o = rpoly([l, (14.5, 9.75), (29 - l[0], l[1])], 1.0, closed=False)
+    fl_f = rpoly([(10.5, 7.25), (14.5, 10.25), (18.5, 7.25)], 1.0, closed=False)
     return stack_wrap_ll(x0, y0, x1, y1, r=r, dx=5.0, dy=4.5) + [front.F, fl_o.oo, fl_f.k.fo]
 
 @icon("mail-check", C, "email sent verified envelope done")
-def _(): return env_badge() + b_check()
+def _(): return T(env_badge() + b_check(), 0, -0.5)
 
 @icon("mail-plus", C, "email new compose envelope add")
-def _(): return env_badge() + b_plus()
+def _(): return T(env_badge() + b_plus(), 0, -0.5)
 
 @icon("inbox", C, "tray email received")
 def _():
-    b = rpoly([(5.75, 3.5), (18.25, 3.5), (21, 12.5), (21, 20.5), (3, 20.5), (3, 12.5)], [2, 2, 1.5, 2.5, 2.5, 1.5])
-    # tray ends exactly on the body's r1.5 side corners (0.017 inside the bare vertices)
-    l = _hit(b, (8, 12.5), (3, 12.5))
+    def mk_b():
+        return rpoly([(5.5, 3.5), (18.5, 3.5), (21.25, 12.5), (21.25, 20.5), (2.75, 20.5), (2.75, 12.5)],
+                     [2.5, 2.5, 1.5, 3.25, 3.25, 1.5])
+    b0 = mk_b()
+    l = _hit(b0, (8, 12.5), (2.75, 12.5))
     tray = [l, (8, 12.5), (9.5, 15.5), (14.5, 15.5), (16, 12.5), (24 - l[0], 12.5)]
-    fill = rpoly([(3, 12.5)] + tray[1:-1] + [(21, 12.5), (21, 20.5), (3, 20.5)], [0, 1, 1, 1, 1, 0, 2.5, 2.5])
-    return [b, rpoly(tray, 1, closed=False), fill.f.fo]
+    well = rpoly([(6.5, 5.25), (17.5, 5.25), (19.5, 11.75), (15.5, 11.75), (14, 14.75), (10, 14.75), (8.5, 11.75), (4.5, 11.75)],
+                 [1.25, 1.25, 0.75, 0.75, 1, 1, 0.75, 0.75])
+    return [b0.oo, rpoly(tray, 1, closed=False).oo, mk_b().f.fo, well.h.fo]
 
 @icon("send", C, "paper plane submit message")
 def _():
-    # round 5: paper plane drawn in its own frame (u along the 45-degree axis toward the nose, v across it),
-    # symmetric about x + y = 24. Larger (ink 19.4 square, was 17.1, it read small beside mail) and the
-    # crease now runs the full length: from the rounded tail notch to the rounded nose, both ends exactly on
-    # the outline (it used to stop in mid-air). Nudged 0.1 down-left of bbox centre toward the nose's mass.
     def xy(u, v): return (12.1 + (u + v) / math.sqrt(2), 11.9 + (v - u) / math.sqrt(2))
     nose, tail_l, notch, tail_r = xy(13.25, 0), xy(-7, -9.5), xy(-3.25, 0), xy(-7, 9.5)
     kite = rpoly([nose, tail_r, notch, tail_l], [1, 1.5, 1, 1.5])
     s = _hit(kite, xy(0, 0), notch); e = _hit(kite, xy(0, 0), nose)
-    # filled: the crease is a slit running out through the notch and stopping 7 short of the nose (solid
-    # margin >= 2 either side of it there)
     k0, k1 = xy(-5.25, 0), xy(6, 0)
     return [kite.f, line(s[0], s[1], e[0], e[1]).oo, line(k0[0], k0[1], k1[0], k1[1]).k.fo]
 
 @icon("paperclip", C, "attachment attach clip file")
 def _():
-    # round 5: one continuous wire, the classic gem clip, tilted 45 degrees so it runs corner to corner.
-    # Upright frame: four legs 3.5 apart (x 6.75 10.25 13.75 17.25); the two bottom turns are concentric
-    # (r1.75 inside r5.25, so 3.5 apart all round) and the top turn (r3.5) joins leg 3 to leg 1. Both wire
-    # ends are deliberate: the inner end stops exactly on the top turn's centre (3.5 clear of it all round),
-    # the outer end 3 lower. Each U is two quarter arcs, so coordinate rounding after the tilt can never
-    # shave a semicircle into a kinked arc.
     yT, yB, yd = 5.25, 16.5, 8.25
     d = ("M10.25 {T}V{B}A1.75 1.75 0 0 0 12 {B1}A1.75 1.75 0 0 0 13.75 {B}V{T}A3.5 3.5 0 0 0 10.25 {T3}"
          "A3.5 3.5 0 0 0 6.75 {T}V{B}A5.25 5.25 0 0 0 12 {B5}A5.25 5.25 0 0 0 17.25 {B}V{D}").format(
@@ -163,7 +141,7 @@ def _():
 
 # ---------------------------------------------------------------- bubbles
 BSQ = [(3, 3.5), (21, 3.5), (21, 17), (9, 17), (3, 21.5)]
-BSQ_R = [2.5, 2.5, 2.5, 1, 1]
+BSQ_R = [3.5, 3.5, 3.5, 1.25, 1.25]
 def bsq(): return rpoly(BSQ, BSQ_R)
 
 def bci():
@@ -180,10 +158,9 @@ def _(): return [bsq().f]
 
 @icon("messages", C, "chat conversation bubbles talk")
 def _():
-    # two equal bodies 13.5 x 9.5; front tail has the message-square slope (3 : 4)
-    front = rpoly([(2, 9), (15.5, 9), (15.5, 18.5), (6, 18.5), (2, 21.5)], BSQ_R)
-    back_o = "M8.5 6V5.5A2.5 2.5 0 0 1 11 3h8.5a2.5 2.5 0 0 1 2.5 2.5V10a2.5 2.5 0 0 1-2.5 2.5h-1"
-    back_f = rect(8.5, 3, 13.5, 9.5, 2.5)
+    front = rpoly([(2, 9), (15.5, 9), (15.5, 18.5), (6, 18.5), (2, 21.5)], [3, 3, 3, 1, 1])
+    back_o = "M8.5 6A3 3 0 0 1 11.5 3H19a3 3 0 0 1 3 3v3.5a3 3 0 0 1-3 3h-.5"
+    back_f = rect(8.5, 3, 13.5, 9.5, 3)
     return [P(back_o).oo, back_f.f.fo, front.F]
 
 @icon("message-dots", C, "chat typing bubble comment ellipsis")
@@ -194,23 +171,21 @@ def _(): return [bsq().f, line(12, 6.75, 12, 13.75).k, line(8.5, 10.25, 15.5, 10
 
 # ---------------------------------------------------------------- phone handset
 def _handset_shape():
-    """Quarter-ring handset (corner O, radii 10.25 / 14.5) with an ear pad and a mouth pad, drawn as
-    one path. The pads' outer sides run straight into the outer arc (tangent, no step); their inner
-    r2 corners meet the inner arc in a clean corner. The mouth is the ear mirrored about the
-    handset's diagonal axis ((x, y) -> (O + (-(y - Oy), -(x - Ox))))."""
+    """Quarter-ring handset centered on (12, 12): spans 3.0..21.0 on both axes."""
     O = (18, 6); Ro, Ri, r = 14.5, 10.25, 2
-    A = (9.75 - r, 8.75 - r)                  # ear pad (x 3.5..9.75, y 2.5..8.75): inner bottom corner centre
+    A = (9.75 - r, 8.75 - r)
     dx, dy = O[0] - A[0], O[1] - A[1]; d = math.hypot(dx, dy)
     a = (r * r - Ri * Ri + d * d) / (2 * d); h = math.sqrt(r * r - a * a)
     m = (A[0] + a * dx / d, A[1] + a * dy / d)
-    I1 = (m[0] - h * dy / d, m[1] + h * dx / d)   # where that corner meets the inner arc
+    I1 = (m[0] - h * dy / d, m[1] + h * dx / d)
     mir = lambda p: (O[0] - (p[1] - O[1]), O[1] - (p[0] - O[0]))
     I2 = mir(I1)
     F = lambda p: "%s %s" % (_f3(p[0]), _f3(p[1]))
     d_ = ("M3.5 6V4.5A2 2 0 0 1 5.5 2.5H7.75A2 2 0 0 1 9.75 4.5V6.75A2 2 0 0 1 " + F(I1) +
           "A10.25 10.25 0 0 0 " + F(I2) + "A2 2 0 0 1 17.25 14.25H19.5A2 2 0 0 1 21.5 16.25V18.5"
           "A2 2 0 0 1 19.5 20.5H18A14.5 14.5 0 0 1 3.5 6Z")
-    return P(d_)
+    return T(P(d_), -0.5, 0.5)
+
 HANDSET = None
 def handset():
     global HANDSET
@@ -221,16 +196,16 @@ def handset():
 def _(): return [handset().f]
 
 @icon("phone-call", C, "calling ringing telephone")
-def _(): return [handset().f, arc(13, 11, 3.5, -90, 0), arc(13, 11, 7.5, -90, 0)]
+def _(): return [handset().f, arc(12.5, 11.5, 3.5, -90, 0), arc(12.5, 11.5, 7.5, -90, 0)]
 
 @icon("phone-incoming", C, "call received telephone")
-def _(): return [handset().f, line(20.5, 3.5, 14, 10), ah(14, 10, -1, 1)]
+def _(): return [handset().f, line(20.25, 3.75, 13.75, 10.25), ah(13.75, 10.25, -1, 1)]
 
 @icon("phone-outgoing", C, "call dial telephone")
-def _(): return [handset().f, line(14, 10, 20.5, 3.5), ah(20.5, 3.5, 1, -1)]
+def _(): return [handset().f, line(13.75, 10.25, 20.25, 3.75), ah(20.25, 3.75, 1, -1)]
 
 @icon("phone-missed", C, "call missed declined telephone")
-def _(): return [handset().f, line(14.5, 3.5, 20.5, 9.5), line(20.5, 3.5, 14.5, 9.5)]
+def _(): return [handset().f, line(14, 4, 20, 10), line(20, 4, 14, 10)]
 
 @icon("phone-off", C, "hang up end call mute telephone")
 def _(): return [handset().f, line(21, 3, 3, 21).G.R.fo, line(21, 3, 3, 21).O]
@@ -243,8 +218,6 @@ def _():
 def _():
     horn = rpoly([(3.5, 8.5), (9, 8.5), (20, 3), (20, 20), (9, 14.5), (3.5, 14.5)], [1.5, 1, 1.5, 1.5, 1, 1.5])
     h = [(5, 14.5), (6, 20), (9, 20), (9, 14.5)]
-    # outline: the handle's right side runs on up as the box / cone divider, one stroke ending exactly
-    # on the horn's top edge; filled: a divider slot 1 inside the edges
     top = _hit(horn, (9, 11.5), (9, 8.5))
     return [horn.f, rpoly(h[:3] + [top], [0, 1, 1, 0], closed=False).oo, rpoly(h, [0, 1, 1, 0]).f.fo,
             line(9, 9.5, 9, 13.5).k.fo]
@@ -258,20 +231,19 @@ def _():
     return [circ(12, 12, 2).f, arc(12, 12, 5.75, 140, 220), arc(12, 12, 9.75, 135, 225),
             arc(12, 12, 5.75, -40, 40), arc(12, 12, 9.75, -45, 45)]
 
-REPLY = [P("M4 9H11a9 9 0 0 1 9 9v1"), ah(4, 9, -1, 0)]
+REPLY = [P("M3.5 9.25H11.5a8.5 8.5 0 0 1 8.5 8.5v1.5"), ah(3.5, 9.25, -1, 0)]
 @icon("reply", C, "respond answer message back")
 def _(): return REPLY
 
 @icon("reply-all", C, "respond everyone answer message")
 def _():
-    return [P("M8.5 9H11a9 9 0 0 1 9 9v1"), ah(8.5, 9, -1, 0), ah(3.5, 9, -1, 0)]   # same curve as reply
+    return [P("M8.5 9.25H11.75a8.5 8.5 0 0 1 8.5 8.5v1.5"), ah(8.5, 9.25, -1, 0), ah(3.25, 9.25, -1, 0)]
 
 @icon("forward", C, "share send on message")
 def _(): return flipx(REPLY)
 
 @icon("at-sign", C, "email mention address at")
 def _():
-    # stem, hook and outer ring are one path (they meet end to end at (21,12))
     e = _pt(12, 12, 9, 60)
     return [circ(12, 12, 4), P("M16 8V13.5a2.5 2.5 0 0 0 5 0V12A9 9 0 1 0 %s %s" % (_f3(e[0]), _f3(e[1])))]
 
@@ -293,27 +265,21 @@ def _(): return _qmark(3.5) + _qmark(13.5)
 def _():
     return [line(3, 5.5, 13, 5.5), line(8, 3, 8, 5.5), P("M11 5.5C10.3 9.5 7.5 12.3 3.5 13.75"),
             P("M5.75 8.5c1.3 2.1 3.2 3.6 5.5 4.5"),
-            pl(12.5, 21, 16.75, 11, 21, 21), line(14.09375, 17.25, 19.40625, 17.25)]   # bar ends on the legs
+            pl(12.5, 21, 16.75, 11, 21, 21), line(14.09375, 17.25, 19.40625, 17.25)]
 
 # ---------------------------------------------------------------- people
 @icon("contact-book", C, "address book contacts phonebook directory")
 def _():
-    return [rect(5.5, 2, 15, 20, 2.5).f, line(3, 7, 5.5, 7), line(3, 12, 5.5, 12), line(3, 17, 5.5, 17),
+    return [rect(5.5, 2, 15, 20, 3.25).f, line(3, 7, 5.5, 7), line(3, 12, 5.5, 12), line(3, 17, 5.5, 17),
             circ(13, 9.75, 2.5).k, P("M9 18.5a4 3.25 0 0 1 8 0").k]
 
 @icon("id-badge", C, "identity card employee pass name tag")
 def _():
-    # slot, head, shoulders: 3 apart (centerline) from each other and from the frame
-    return [rect(4.5, 2, 15, 20, 2.5).f, line(10, 5, 14, 5).k,
+    return [rect(4.5, 2, 15, 20, 3.25).f, line(10, 5, 14, 5).k,
             circ(12, 10.5, 2.5).k, P("M8 19a4 3 0 0 1 8 0").k]
 
-# Full-proportion person matching `user` & `users` (head r=3.75 at cy=8.0, 12.5-wide shoulders top at y=14.75 ->
-# exact 3.0 neck gap & natural 1:1.67 head-to-shoulder ratio!). Badges sit cleanly at mid-right (zero arm bite!).
 def _user_base(cx=8.75):
-    head = circ(cx, 8.0, 3.75)
-    body_o = P("M%g 20.5v-.75a5 5 0 0 1 5-5h2.5a5 5 0 0 1 5 5v.75" % (cx - 6.25))
-    body_f = P(body_o.d + "Z")
-    return [head.f, body_o.oo, body_f.f.fo]
+    return [circ(cx, 8.0, 3.75).f] + user_torso(cx - 6.25, cx + 6.25, 14.75, 20.5, 5.0, 1.65)
 
 @icon("user-plus", C, "add person invite new account")
 def _(): return _user_base() + [line(18.75, 8.5, 18.75, 13.5), line(16.25, 11.0, 21.25, 11.0)]
@@ -336,24 +302,24 @@ def _():
 def _():
     a, b = _pt(12, 12, 10, 130), _pt(12, 12, 10, 50)
     sh = "M%g %gC6.9 16.75 9.3 15.5 12 15.5S17.1 16.75 %g %g" % (a[0], a[1], b[0], b[1])
-    area = sh + "L19.5 23.5H4.5Z"      # runs past the ring; the ring is drawn again on top
+    area = sh + "L19.5 23.5H4.5Z"
     head = circ(12, 9.25, 3.25)
-    return [circ(12, 12, 10).f, head.h, circ(12, 9.25, 3.25).k.fo, P(sh).oo, T(P(area), 0, 0.3).h.fo, P(sh).k.fo,
+    return [circ(12, 12, 10).f, head.h, circ(12, 9.25, 3.25).k.fo, P(sh).oo, T(P(area), 0, 0.25).h.fo, P(sh).k.fo,
             arc(12, 12, 10, 35, 145).fo]
 
 @icon("user-square", C, "profile avatar account person")
 def _():
-    sh = "M6.5 21C7 17.6 9.2 15.5 12 15.5S17 17.6 17.5 21"
-    return [rect(3, 3, 18, 18, 3).f, circ(12, 9.25, 3.25).h, circ(12, 9.25, 3.25).k.fo, P(sh).oo,
-            T(P(sh + "V23.5H6.5Z"), 0, 0.3).h.fo, P(sh).k.fo, line(6, 21, 18, 21).fo]
+    sh = "M7 21C7.4 17.6 9.4 15.5 12 15.5S16.6 17.6 17 21"
+    return [SQ().f, circ(12, 9.25, 3.25).h, circ(12, 9.25, 3.25).k.fo, P(sh).oo,
+            T(P(sh + "V23.5H7Z"), 0, 0.25).h.fo, P(sh).k.fo, line(7, 21, 17, 21).fo]
 
 @icon("user-group", C, "people team members community")
 def _():
-    # front person keeps user's head : shoulder ratio (6.5 : 11.5 = 8.5 : 15); every head sits 3
-    # (centerline) from its shoulders and the side heads 3 from the front head (1 unit white at 2)
-    side = [circ(18.75, 5.25, 2.25).f, P("M18.25 10.5h.5A3.25 3.25 0 0 1 22 13.75V15")]
-    return [circ(12, 10.5, 3.25).f,
-            body("M6.25 21A4.25 4.25 0 0 1 10.5 16.75h3A4.25 4.25 0 0 1 17.75 21")] + side + flipx(side)
+    # Sheet 2 direction: side members render as solid people behind the front person's halo in filled mode
+    side_o = [circ(18.75, 5.25, 2.25).f, P("M18.25 10.5h.5A3.25 3.25 0 0 1 22 13.75V15.5").oo]
+    side_f = [rpoly([(16.0, 10.5), (22.0, 10.5), (22.0, 16.0), (16.0, 16.0)], [2.0, 3.25, 1.5, 1.0]).f.fo]
+    return (side_o + flipx(side_o) + side_f + flipx(side_f) +
+            [circ(12, 10.5, 3.25).F.R] + user_torso(6.25, 17.75, 16.75, 21.0, 4.25, 1.5, role="F"))
 
 @icon("baby", C, "child infant kid newborn")
 def _():
@@ -361,38 +327,20 @@ def _():
             dot(9, 12.75).k, dot(15, 12.75).k, P("M9.5 16.25a3 3 0 0 0 5 0").k]
 
 # ---------------------------------------------------------------- hand
-def _h_add(p, v, s=1.0): return (p[0] + s * v[0], p[1] + s * v[1])
-
-def _h_isect(p, u, q, v):
-    den = u[0] * v[1] - u[1] * v[0]
-    s = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den
-    return (p[0] + s * u[0], p[1] + s * u[1])
-
-def _h_fillet(p0, p1, p2, r):
-    v1 = (p0[0] - p1[0], p0[1] - p1[1]); v2 = (p2[0] - p1[0], p2[1] - p1[1])
-    l1 = math.hypot(*v1); l2 = math.hypot(*v2)
-    u1 = (v1[0] / l1, v1[1] / l1); u2 = (v2[0] / l2, v2[1] / l2)
-    ang = math.acos(max(-1, min(1, u1[0] * u2[0] + u1[1] * u2[1])))
-    t = r / math.tan(ang / 2)
-    a = (p1[0] + u1[0] * t, p1[1] + u1[1] * t); b = (p1[0] + u2[0] * t, p1[1] + u2[1] * t)
-    sw = 1 if (u1[0] * u2[1] - u1[1] * u2[0]) < 0 else 0
-    return a, b, r, sw
-
-# Sleek, natural open hand: narrower 4-finger span (11.6 wide vs 14.0), taller graceful fingers,
-# tucked 52-deg thumb, and slim rounded palm heel so the hand reads taller than wide at every weight.
-HX = [7.9, 10.8, 13.7, 16.6, 19.5]
-HTOP = [4.0, 2.25, 3.6, 6.6]
-HKN = 12.2
+# Sheet 1 natural open hand: grid-aligned 3.25-pitch graduated fingers (0 thin-gap, 0 thin-ink, 0 offgrid)
+HX = [7.75, 11.0, 14.25, 17.5, 20.75]
+HTOP = [4.5, 2.75, 3.75, 6.25]
+HKN = 12.0
 def _hand():
     F = lambda x, y: "%s %s" % (_f3(x), _f3(y))
-    ang = math.radians(52); dx, dy = -math.cos(ang), -math.sin(ang); nx, ny = dy, -dx
-    th_r = 1.45; C = (7.9, 13.2)
+    ang = math.radians(50); dx, dy = -math.cos(ang), -math.sin(ang); nx, ny = dy, -dx
+    th_r = 1.5; C = (7.75, 13.25)
     u1 = (dx, dy); u2 = (0.0, -1.0)
     fang = math.acos(u1[0] * u2[0] + u1[1] * u2[1])
-    cr = 0.9; ct = cr / math.tan(fang / 2)
+    cr = 0.85; ct = cr / math.tan(fang / 2)
     c_in = (C[0] + u1[0] * ct, C[1] + u1[1] * ct)
     c_out = (C[0] + u2[0] * ct, C[1] + u2[1] * ct)
-    qu = (C[0] + 3.4 * dx, C[1] + 3.4 * dy)
+    qu = (C[0] + 3.25 * dx, C[1] + 3.25 * dy)
     ql = (qu[0] + 2 * th_r * nx, qu[1] + 2 * th_r * ny)
     h0 = (ql[0] - 4.0 * dx, ql[1] - 4.0 * dy)
     d = ["M" + F(*c_out)]
@@ -408,97 +356,84 @@ def _hand():
             d.append("L" + F(x1, yc)); walls.append((x1, yc))
     c2 = (h0[0] - 1.9 * dx, h0[1] - 1.9 * dy)
     d.append("L" + F(HX[4], 15.0))
-    d.append("A5.7 6.2 0 0 1 13.8 21.2L12.0 21.2C9.6 21.2 %s %s" % (F(*c2), F(*h0)))
+    d.append("A6.25 6.25 0 0 1 14.5 21.25L12.5 21.25C10.0 21.25 %s %s" % (F(*c2), F(*h0)))
     d.append("L%sA%s %s 0 0 1 %sL%sA%s %s 0 0 0 %sZ" % (
         F(*ql), _f3(th_r), _f3(th_r), F(*qu), F(*c_in), _f3(cr), _f3(cr), F(*c_out)))
     w_o = [line(x, y, x, HKN).oo for x, y in walls]
-    w_f = [line(x, y + 0.35, x, HKN).k.fo for x, y in walls]
+    w_f = [line(x, y - 0.75, x, HKN).k.fo for x, y in walls]
     return [P("".join(d)).f] + w_o + w_f
 
-HW = dict(dx=0.9, dy=1.2, sx=0.88, rot=12, cx=12, cy=12)
+HW = dict(dx=0.15, dy=1.0, sx=0.86, rot=12, cx=12, cy=12)
 @icon("hand-wave", C, "hello hi greeting wave goodbye")
 def _():
-    pc = T(dot((HX[0] + HX[1]) / 2, HTOP[0] + 1.45), **HW).dot
-    marks = [arc(pc[0], pc[1], 4.25, 198, 236), arc(pc[0], pc[1], 7.0, 198, 222)]
+    pc = T(dot((HX[0] + HX[1]) / 2, HTOP[0] + 1.625), **HW).dot
+    marks = [arc(pc[0], pc[1], 4.25, 198, 236), arc(pc[0], pc[1], 7.25, 198, 222)]
     return T(_hand(), **HW) + marks
 
 def _shake():
-    """Clean horizontal handshake: symmetric left/right sleeves, smooth G1 thumb-clasp curve across top-center,
-    and cleanly spaced fingers tucked neatly along the lower-right."""
-    # G1-smooth outer silhouette: rounded sleeves + curved top saddle + rounded lower clasp apex (0 kinks)
+    """Centered horizontal handshake with unified solid filled hands and >= 3.25 cuff/finger clearances."""
     body = rpoly(
-        [(2.5, 8.0), (6.5, 8.0), (12.0, 6.8), (17.5, 8.0), (21.5, 8.0),
-         (21.5, 15.0), (18.5, 15.0), (12.2, 19.3), (6.25, 15.0), (2.5, 15.0)],
+        [(2.25, 7.25), (6.5, 7.25), (12.0, 6.0), (17.5, 7.25), (21.75, 7.25),
+         (21.75, 14.5), (18.5, 14.5), (12.25, 18.75), (6.0, 14.5), (2.25, 14.5)],
         [1.25, 1.5, 4.5, 1.5, 1.25, 1.25, 0.5, 2.25, 0.75, 1.25]
     )
-    # G1-smooth thumb clasp curving cleanly from exact top saddle (12, 6.904) across to right cuff seam x=19.0
-    clasp_o = rpoly([(12.0, 6.904), (8.6, 10.4), (19.0, 13.75)], 1.65, closed=False).oo
-    clasp_f = rpoly([(12.0, 5.8), (12.0, 6.904), (8.6, 10.4), (19.5, 13.95)], [0, 0.5, 1.65, 0], closed=False).k.fo
-    # Two clean tucked finger-clasp ticks meeting exact lower-right slope (generously spaced at w=2)
-    f1_o = line(14.5, 15.15, 16.4, 16.433).oo
-    f2_o = line(12.2, 16.6, 14.2, 17.935).oo
-    f1_f = line(14.1, 14.9, 17.6, 17.25).k.fo
-    f2_f = line(11.9, 16.45, 15.3, 18.7).k.fo
-    c_l_o = line(5.25, 8.0, 5.25, 15.0).oo
-    c_r_o = line(19.0, 8.0, 19.0, 15.0).oo
-    c_l_f = line(5.25, 6.8, 5.25, 16.2).k.fo
-    c_r_f = line(19.0, 6.8, 19.0, 16.2).k.fo
-    return [body.f, clasp_o, clasp_f, f1_o, f2_o, f1_f, f2_f, c_l_o, c_r_o, c_l_f, c_r_f]
+    top_sh = _hit(body, (12.0, 9.0), (12.0, 6.0))
+    clasp_o = rpoly([top_sh, (8.75, 9.75), (18.5, 12.75)], 1.65, closed=False).oo
+    clasp_f = rpoly([(11.5, 7.85), (9.0, 10.25), (15.75, 12.35)], 1.5, closed=False).k.fo
+    h1 = _hit(body, (13.75, 15.0), (16.5, 16.5))
+    cr_b = _hit(body, (18.5, 10.0), (18.5, 14.5))
+    f1_o = line(13.75, 15.0, h1[0], h1[1]).oo
+    f1_f = line(12.75, 14.75, 15.0, 16.0).k.fo
+    c_l_o = line(5.5, 7.25, 5.5, 14.5).oo
+    c_r_o = line(18.5, 7.25, cr_b[0], cr_b[1]).oo
+    c_l_f = line(5.5, 6.0, 5.5, 15.75).k.fo
+    c_r_f = line(18.5, 6.0, 18.5, 15.75).k.fo
+    return [body.f, clasp_o, clasp_f, f1_o, f1_f, c_l_o, c_r_o, c_l_f, c_r_f]
 
 @icon("handshake", C, "deal agreement partnership greeting")
 def _(): return _shake()
 
-# The a_core heart, rewritten so no control point sits on its own end point
 HEART = ("M16.5 3.75C19.15 3.75 21.25 5.9 21.25 8.6C21.25 14.25 13.75 19.25 12 20.25"
          "C10.25 19.25 2.75 14.25 2.75 8.6C2.75 5.9 4.85 3.75 7.5 3.75C9.5 3.75 11.15 4.9 12 6.6"
          "C12.85 4.9 14.5 3.75 16.5 3.75Z")
 
 @icon("heart-handshake", C, "care support charity love deal")
 def _():
-    # Pure symmetric pack HEART silhouette + clean, generously spaced handshake clasp lines
-    # Exact intersections on right lower HEART curve: t=0.31 -> (19.48, 13.56), t=0.53 -> (16.90, 16.53), t=0.75 -> (14.19, 18.80)
-    clasp_o = rpoly([(12.0, 6.6), (8.6, 10.0), (19.48, 13.56)], 1.65, closed=False).oo
-    clasp_f = rpoly([(12.0, 5.75), (12.0, 6.6), (8.6, 10.0), (20.6, 13.93)], [0, 0.5, 1.65, 0], closed=False).k.fo
-    f1_o = line(14.1, 14.6, 16.90, 16.53).oo
-    f2_o = line(11.6, 17.0, 14.19, 18.80).oo
-    f1_f = line(13.8, 14.4, 18.0, 17.3).k.fo
-    f2_f = line(11.4, 16.85, 15.4, 19.65).k.fo
-    return [P(HEART).f, clasp_o, clasp_f, f1_o, f2_o, f1_f, f2_f]
+    hrt = P(HEART)
+    hh_r = _hit(hrt, (8.75, 10.0), (19.5, 13.5))
+    hh_f1 = _hit(hrt, (13.5, 15.25), (16.75, 17.25))
+    clasp_o = rpoly([(12.0, 6.6), (8.75, 10.0), hh_r], 1.65, closed=False).oo
+    clasp_f = rpoly([(11.5, 8.25), (9.0, 10.6), (16.25, 12.9)], 1.5, closed=False).k.fo
+    f1_o = line(13.5, 15.25, hh_f1[0], hh_f1[1]).oo
+    f1_f = line(12.5, 15.0, 14.85, 16.5).k.fo
+    return [hrt.f, clasp_o, clasp_f, f1_o, f1_f]
 
-DX_PP = -1.1              # whole-icon shift along the anti-diagonal (centres the ink box)
-KT_PP = (234, 306)        # parameter range of the rim knock-out on the near half of the opening
+DX_PP = -1.1
+KT_PP = (234, 306)
 
 @icon("party-popper", C, "celebrate confetti birthday congrats tada")
 def _():
-    # round 5 redesign: a bigger cone (12.5 long on the 45-degree axis x + y = 24, apex r1.5) with a clear
-    # elliptical opening (4 x 1.5), and three deliberate marks fanning out of it, the whole icon symmetric
-    # about the axis: a streamer straight up, a dash along the axis, the mirror streamer to the right.
-    # The cone's sides are the tangents from the apex to the opening, so they end exactly on it (smooth).
     r2 = math.sqrt(2)
     ax, ay, ln, a, b = 2.5, 21.5, 13.0, 4.0, 1.75
-    m = (ax + ln / r2, ay - ln / r2)                                    # centre of the opening
-    def loc(u, v): return (m[0] + (u + v) / r2, m[1] + (u - v) / r2)    # u across, v along the axis (to the tip of the fan)
-    yt = -b * b / ln; xt = a * math.sqrt(1 - b * b / (ln * ln))        # tangent points
+    m = (ax + ln / r2, ay - ln / r2)
+    def loc(u, v): return (m[0] + (u + v) / r2, m[1] + (u - v) / r2)
+    yt = -b * b / ln; xt = a * math.sqrt(1 - b * b / (ln * ln))
     t1, t2 = loc(-xt, yt), loc(xt, yt)
     cone = rpoly([t1, (ax, ay), t2], 1.5, closed=False)
     p, q = loc(a, 0), loc(-a, 0)
     mouth = P("M%s %sA%s %s 45 1 1 %s %sA%s %s 45 1 1 %s %sZ" % tuple(map(_f3, (p[0], p[1], a, b, q[0], q[1], a, b, p[0], p[1]))))
-    # filled: cone + opening solid; the opening's near rim is a knock-out that stops well inside the sides
     body = union_shape(rpoly([t1, (ax, ay), t2], 1.5), mouth)
     k0 = loc(a * math.cos(math.radians(KT_PP[0])), b * math.sin(math.radians(KT_PP[0])))
     k1 = loc(a * math.cos(math.radians(KT_PP[1])), b * math.sin(math.radians(KT_PP[1])))
     rim = P("M%s %sA%s %s 45 0 0 %s %s" % tuple(map(_f3, (k0[0], k0[1], a, b, k1[0], k1[1]))))
-    # marks: each starts exactly 3.25 (centreline) clear of the opening and is 4 long: straight up (an S
-    # streamer, +-1.25 sway), along the axis (a dash), and the streamer's mirror image
     g, L = 3.25, 4.0
     rim_pts = _poly(mouth, 64)[0]
-    def clear(p): return min(math.hypot(p[0] - q[0], p[1] - q[1]) for q in rim_pts)
+    def clear(pt_): return min(math.hypot(pt_[0] - q_[0], pt_[1] - q_[1]) for q_ in rim_pts)
     h = next(k / 40 for k in range(80, 400) if clear((m[0], m[1] - k / 40)) >= g)
     s = (m[0], m[1] - h); e = (s[0], s[1] - L)
     up = [s, (s[0] - 1.25, s[1] - L / 3), (s[0] + 1.25, s[1] - 2 * L / 3), e]
-    mir = [(24 - y, 24 - x) for x, y in up]                             # reflection about x + y = 24
-    def cub(q): return P("M%s %sC%s %s %s %s %s %s" % tuple(map(_f3, sum(q, ()))))
-    d0 = loc(0, b + g); d1 = loc(0, b + g + L)                       # the far rim's normal is the axis
+    mir = [(24 - y, 24 - x) for x, y in up]
+    def cub(q_): return P("M%s %sC%s %s %s %s %s %s" % tuple(map(_f3, sum(q_, ()))))
+    d0 = loc(0, b + g); d1 = loc(0, b + g + L)
     marks = [cub(up), line(d0[0], d0[1], d1[0], d1[1]), cub(mir)]
     return T([cone.oo, mouth.oo, body.f.fo, rim.k.fo] + marks, DX_PP, -DX_PP)
-

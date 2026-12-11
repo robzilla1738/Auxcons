@@ -1,6 +1,6 @@
 # Icon pack style guide (for everyone drawing icons)
 
-The pack: 605 original icons, each in OUTLINE (editable strokes) and FILLED (one flattened path),
+The pack: 698 original icons, each in OUTLINE (editable strokes) and FILLED (one flattened path),
 both exported at stroke widths 1.25, 1.5 and 2. You draw each icon ONCE as geometry; the kit derives
 both styles at all widths. Look at `icons/a_core.py` (the reference set) and `icons/_shared.py`
 before drawing, and render `a_core` next to your work to match its weight and size.
@@ -10,16 +10,16 @@ before drawing, and render `a_core` next to your work to match its weight and si
 - Live area: centerlines stay inside 2..22 (ink reaches 1..23 at 2px). `sheet.py` flags anything outside.
 - Keyline shapes (use these sizes for the main body so icons feel the same size):
   - circle: r = 10 at (12,12)
-  - square: 18 x 18 at (3,3), rx 3
-  - portrait: 15 x 20 at (4.5,2), rx 2.5   (documents, phones)
-  - landscape: 20 x 14..16 centred, rx 2.5 (screens, cards, mail)
+  - square: 18 x 18 at (3,3), rx 4         (tactile squircle: SQ())
+  - portrait: 15 x 20 at (4.5,2), rx 3.25  (documents, phones, badges)
+  - landscape: 20 x 14..16 centred, rx 3.25 (screens, cards, mail, folders)
   - triangles / stars / irregular shapes may use the full 20 x 20.
 - Prefer coordinates on a 0.25 grid; put horizontal/vertical strokes on .0 or .5 values.
 - Optical centring: centre the visual mass, not the bounding box math (see star in a_core).
 
 ## Strokes and corners
 - Round caps and round joins always (the kit sets these).
-- Corner radii: big containers 2.5 (keyline shapes 2.5-3), medium shapes 1.5-2, small parts 1.
+- Corner radii: 18x18 squircles 4.0, portrait/landscape containers 3.0-3.25, modular tiles 2.5-2.75, medium shapes 1.5-2, small parts 1.
   No sharp container corners. Arrow/chevron tips are sharp in geometry (round join softens them).
 - Parallel strokes: centerline distance >= 3 (so 2px weight still has a 1px gap). Prefer 3.5-4.
 - Interior marks: keep >= 3 units from the container's centerline so the filled knock-outs read at 2px.

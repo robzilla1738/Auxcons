@@ -655,15 +655,17 @@ def head(d, x, y, size=4.5, spread=45):
     return pl((x + size * math.cos(a1), y + size * math.sin(a1)), (x, y),
               (x + size * math.cos(a2), y + size * math.sin(a2)))
 
-def arc_arrow(cx, cy, r, a0, a1, size=4, at_end=True):
-    """Arc with an arrowhead at its end (a1) or start."""
+def arc_arrow(cx, cy, r, a0, a1, size=4.5, at_end=True, spread=45):
+    """Arc with a chord-balanced arrowhead at its end (a1) or start."""
     out = [arc(cx, cy, r, a0, a1)]
     a = a1 if at_end else a0
     sgn = 1 if (a1 - a0) > 0 else -1
     if not at_end: sgn = -sgn
     x = cx + r * math.cos(math.radians(a)); y = cy + r * math.sin(math.radians(a))
-    tang = a + 90 * sgn
-    out.append(head(tang, x, y, size))
+    h = size * math.cos(math.radians(spread))
+    d_chord = math.degrees(math.asin(min(0.95, h / (2.0 * r))))
+    tang = a + 90 * sgn - sgn * d_chord
+    out.append(head(tang, x, y, size, spread=spread))
     return out
 
 
