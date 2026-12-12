@@ -7177,5 +7177,4987 @@
    "game",
    "play"
   ]
+ },
+ {
+  "name": "mail-x",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-alert",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-search",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-dot",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-lock",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-star",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "envelope",
+   "inbox"
+  ]
+ },
+ {
+  "name": "mail-pen",
+  "category": "Communication",
+  "tags": [
+   "email",
+   "compose",
+   "draft",
+   "edit"
+  ]
+ },
+ {
+  "name": "mail-open-text",
+  "category": "Communication",
+  "tags": [
+   "letter",
+   "newsletter",
+   "email"
+  ]
+ },
+ {
+  "name": "mailbox",
+  "category": "Communication",
+  "tags": [
+   "postal",
+   "service",
+   "letter"
+  ]
+ },
+ {
+  "name": "send-horizontal",
+  "category": "Communication",
+  "tags": [
+   "plane",
+   "message",
+   "submit"
+  ]
+ },
+ {
+  "name": "message-square-check",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-square-x",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-square-heart",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-square-code",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-square-voice",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-square-off",
+  "category": "Communication",
+  "tags": [
+   "mute",
+   "chat",
+   "disable",
+   "replies"
+  ]
+ },
+ {
+  "name": "message-circle-plus",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-circle-text",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-circle-voice",
+  "category": "Communication",
+  "tags": [
+   "chat",
+   "comment",
+   "bubble"
+  ]
+ },
+ {
+  "name": "message-circle-off",
+  "category": "Communication",
+  "tags": [
+   "mute",
+   "chat",
+   "disable",
+   "replies"
+  ]
+ },
+ {
+  "name": "message-square-question",
+  "category": "Communication",
+  "tags": [
+   "help",
+   "faq",
+   "question",
+   "chat"
+  ]
+ },
+ {
+  "name": "message-square-pen",
+  "category": "Communication",
+  "tags": [
+   "compose",
+   "edit",
+   "message",
+   "write"
+  ]
+ },
+ {
+  "name": "messages-circle",
+  "category": "Communication",
+  "tags": [
+   "conversation",
+   "chat",
+   "thread"
+  ]
+ },
+ {
+  "name": "phone-pause",
+  "category": "Communication",
+  "tags": [
+   "call",
+   "contact",
+   "telephone"
+  ]
+ },
+ {
+  "name": "phone-forwarded",
+  "category": "Communication",
+  "tags": [
+   "call",
+   "transfer",
+   "redirect"
+  ]
+ },
+ {
+  "name": "phone-end",
+  "category": "Communication",
+  "tags": [
+   "hang",
+   "up",
+   "decline",
+   "telephone"
+  ]
+ },
+ {
+  "name": "dialpad",
+  "category": "Communication",
+  "tags": [
+   "phone",
+   "keypad",
+   "numbers",
+   "dial"
+  ]
+ },
+ {
+  "name": "user-lock",
+  "category": "Communication",
+  "tags": [
+   "person",
+   "account",
+   "profile",
+   "member"
+  ]
+ },
+ {
+  "name": "user-alert",
+  "category": "Communication",
+  "tags": [
+   "person",
+   "account",
+   "profile",
+   "member"
+  ]
+ },
+ {
+  "name": "user-heart",
+  "category": "Communication",
+  "tags": [
+   "favorite",
+   "person",
+   "profile"
+  ]
+ },
+ {
+  "name": "user-more",
+  "category": "Communication",
+  "tags": [
+   "account",
+   "options",
+   "profile",
+   "more"
+  ]
+ },
+ {
+  "name": "user-shield",
+  "category": "Communication",
+  "tags": [
+   "person",
+   "admin",
+   "security"
+  ]
+ },
+ {
+  "name": "user-off",
+  "category": "Communication",
+  "tags": [
+   "guest",
+   "disabled",
+   "anonymous",
+   "profile"
+  ]
+ },
+ {
+  "name": "contact-card",
+  "category": "Communication",
+  "tags": [
+   "vcard",
+   "address",
+   "business",
+   "profile"
+  ]
+ },
+ {
+  "name": "face-surprised",
+  "category": "Communication",
+  "tags": [
+   "emoji",
+   "reaction",
+   "mood"
+  ]
+ },
+ {
+  "name": "face-wink",
+  "category": "Communication",
+  "tags": [
+   "emoji",
+   "reaction",
+   "mood"
+  ]
+ },
+ {
+  "name": "face-angry",
+  "category": "Communication",
+  "tags": [
+   "emoji",
+   "reaction",
+   "mood"
+  ]
+ },
+ {
+  "name": "face-laughing",
+  "category": "Communication",
+  "tags": [
+   "emoji",
+   "reaction",
+   "mood"
+  ]
+ },
+ {
+  "name": "file-star",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "page"
+  ]
+ },
+ {
+  "name": "file-chart",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "page"
+  ]
+ },
+ {
+  "name": "file-question",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "page"
+  ]
+ },
+ {
+  "name": "file-info",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "page"
+  ]
+ },
+ {
+  "name": "file-user",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "page"
+  ]
+ },
+ {
+  "name": "file-bookmark",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "favorite",
+   "saved"
+  ]
+ },
+ {
+  "name": "file-cog",
+  "category": "Files & Editing",
+  "tags": [
+   "document",
+   "settings",
+   "configure"
+  ]
+ },
+ {
+  "name": "folder-x",
+  "category": "Files & Editing",
+  "tags": [
+   "directory",
+   "files"
+  ]
+ },
+ {
+  "name": "folder-star",
+  "category": "Files & Editing",
+  "tags": [
+   "directory",
+   "files"
+  ]
+ },
+ {
+  "name": "folder-up",
+  "category": "Files & Editing",
+  "tags": [
+   "directory",
+   "files"
+  ]
+ },
+ {
+  "name": "folder-down",
+  "category": "Files & Editing",
+  "tags": [
+   "directory",
+   "files"
+  ]
+ },
+ {
+  "name": "folder-user",
+  "category": "Files & Editing",
+  "tags": [
+   "directory",
+   "workspace"
+  ]
+ },
+ {
+  "name": "folder-output",
+  "category": "Files & Editing",
+  "tags": [
+   "export",
+   "move",
+   "directory"
+  ]
+ },
+ {
+  "name": "folder-lock",
+  "category": "Files & Editing",
+  "tags": [
+   "private",
+   "secure",
+   "files",
+   "directory"
+  ]
+ },
+ {
+  "name": "folder-cog",
+  "category": "Files & Editing",
+  "tags": [
+   "settings",
+   "config",
+   "files",
+   "directory"
+  ]
+ },
+ {
+  "name": "folder-pen",
+  "category": "Files & Editing",
+  "tags": [
+   "rename",
+   "edit",
+   "directory"
+  ]
+ },
+ {
+  "name": "folder-clock",
+  "category": "Files & Editing",
+  "tags": [
+   "recent",
+   "history",
+   "files"
+  ]
+ },
+ {
+  "name": "clipboard-plus",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "paste",
+   "tasks"
+  ]
+ },
+ {
+  "name": "clipboard-minus",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "paste",
+   "tasks"
+  ]
+ },
+ {
+  "name": "clipboard-x",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "paste",
+   "tasks"
+  ]
+ },
+ {
+  "name": "clipboard-text",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "paste",
+   "tasks"
+  ]
+ },
+ {
+  "name": "clipboard-search",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "paste",
+   "tasks"
+  ]
+ },
+ {
+  "name": "clipboard-pen",
+  "category": "Files & Editing",
+  "tags": [
+   "edit",
+   "form",
+   "paste"
+  ]
+ },
+ {
+  "name": "clipboard-paste",
+  "category": "Files & Editing",
+  "tags": [
+   "copy",
+   "insert",
+   "paste"
+  ]
+ },
+ {
+  "name": "book-heart",
+  "category": "Files & Editing",
+  "tags": [
+   "reading",
+   "manual",
+   "library"
+  ]
+ },
+ {
+  "name": "book-text",
+  "category": "Files & Editing",
+  "tags": [
+   "reading",
+   "manual",
+   "library"
+  ]
+ },
+ {
+  "name": "book-search",
+  "category": "Files & Editing",
+  "tags": [
+   "reading",
+   "manual",
+   "library"
+  ]
+ },
+ {
+  "name": "book-audio",
+  "category": "Files & Editing",
+  "tags": [
+   "audiobook",
+   "listen",
+   "library"
+  ]
+ },
+ {
+  "name": "notebook-pen",
+  "category": "Files & Editing",
+  "tags": [
+   "journal",
+   "write",
+   "notes",
+   "edit"
+  ]
+ },
+ {
+  "name": "sticky-note-text",
+  "category": "Files & Editing",
+  "tags": [
+   "post",
+   "it",
+   "memo",
+   "notes"
+  ]
+ },
+ {
+  "name": "archive-down",
+  "category": "Files & Editing",
+  "tags": [
+   "storage",
+   "box",
+   "restore"
+  ]
+ },
+ {
+  "name": "archive-up",
+  "category": "Files & Editing",
+  "tags": [
+   "storage",
+   "box",
+   "restore"
+  ]
+ },
+ {
+  "name": "image-x",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-check",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-heart",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-down",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-up",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-search",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "picture",
+   "gallery"
+  ]
+ },
+ {
+  "name": "image-pen",
+  "category": "Media",
+  "tags": [
+   "edit",
+   "photo",
+   "retouch"
+  ]
+ },
+ {
+  "name": "image-off",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "hidden",
+   "missing"
+  ]
+ },
+ {
+  "name": "camera-plus",
+  "category": "Media",
+  "tags": [
+   "photo",
+   "capture",
+   "lens"
+  ]
+ },
+ {
+  "name": "video-plus",
+  "category": "Media",
+  "tags": [
+   "movie",
+   "call",
+   "recording"
+  ]
+ },
+ {
+  "name": "video-play",
+  "category": "Media",
+  "tags": [
+   "movie",
+   "call",
+   "recording"
+  ]
+ },
+ {
+  "name": "music-plus",
+  "category": "Media",
+  "tags": [
+   "song",
+   "track",
+   "audio",
+   "playlist"
+  ]
+ },
+ {
+  "name": "music-heart",
+  "category": "Media",
+  "tags": [
+   "song",
+   "track",
+   "audio",
+   "playlist"
+  ]
+ },
+ {
+  "name": "playlist-play",
+  "category": "Media",
+  "tags": [
+   "queue",
+   "songs",
+   "tracks"
+  ]
+ },
+ {
+  "name": "playlist-plus",
+  "category": "Media",
+  "tags": [
+   "queue",
+   "songs",
+   "tracks"
+  ]
+ },
+ {
+  "name": "volume-plus",
+  "category": "Media",
+  "tags": [
+   "sound",
+   "adjust",
+   "speaker"
+  ]
+ },
+ {
+  "name": "volume-minus",
+  "category": "Media",
+  "tags": [
+   "sound",
+   "adjust",
+   "speaker"
+  ]
+ },
+ {
+  "name": "volume-off",
+  "category": "Media",
+  "tags": [
+   "silent",
+   "mute",
+   "speaker"
+  ]
+ },
+ {
+  "name": "play-pause",
+  "category": "Media",
+  "tags": [
+   "toggle",
+   "media",
+   "playback"
+  ]
+ },
+ {
+  "name": "eject",
+  "category": "Media",
+  "tags": [
+   "disc",
+   "remove",
+   "media"
+  ]
+ },
+ {
+  "name": "closed-captions",
+  "category": "Media",
+  "tags": [
+   "cc",
+   "subtitles",
+   "accessibility"
+  ]
+ },
+ {
+  "name": "piano",
+  "category": "Media",
+  "tags": [
+   "keys",
+   "keyboard",
+   "instrument"
+  ]
+ },
+ {
+  "name": "drum",
+  "category": "Media",
+  "tags": [
+   "percussion",
+   "beat",
+   "instrument"
+  ]
+ },
+ {
+  "name": "equalizer",
+  "category": "Media",
+  "tags": [
+   "mix",
+   "fader",
+   "sound",
+   "levels"
+  ]
+ },
+ {
+  "name": "headphones-off",
+  "category": "Media",
+  "tags": [
+   "mute",
+   "sound",
+   "disconnect"
+  ]
+ },
+ {
+  "name": "mic-vocal",
+  "category": "Media",
+  "tags": [
+   "microphone",
+   "sing",
+   "karaoke"
+  ]
+ },
+ {
+  "name": "gallery-horizontal",
+  "category": "Media",
+  "tags": [
+   "carousel",
+   "photos",
+   "swipe"
+  ]
+ },
+ {
+  "name": "gallery-vertical",
+  "category": "Media",
+  "tags": [
+   "carousel",
+   "photos",
+   "scroll"
+  ]
+ },
+ {
+  "name": "heading-1",
+  "category": "Files & Editing",
+  "tags": [
+   "h1",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "heading-2",
+  "category": "Files & Editing",
+  "tags": [
+   "h2",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "heading-3",
+  "category": "Files & Editing",
+  "tags": [
+   "h3",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "heading-4",
+  "category": "Files & Editing",
+  "tags": [
+   "h4",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "heading-5",
+  "category": "Files & Editing",
+  "tags": [
+   "h5",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "heading-6",
+  "category": "Files & Editing",
+  "tags": [
+   "h6",
+   "title",
+   "level",
+   "markdown"
+  ]
+ },
+ {
+  "name": "case-upper",
+  "category": "Files & Editing",
+  "tags": [
+   "uppercase",
+   "caps",
+   "text",
+   "typography"
+  ]
+ },
+ {
+  "name": "case-lower",
+  "category": "Files & Editing",
+  "tags": [
+   "lowercase",
+   "text",
+   "typography"
+  ]
+ },
+ {
+  "name": "small-caps",
+  "category": "Files & Editing",
+  "tags": [
+   "uppercase",
+   "typography",
+   "title"
+  ]
+ },
+ {
+  "name": "text-size",
+  "category": "Files & Editing",
+  "tags": [
+   "font",
+   "scale",
+   "size"
+  ]
+ },
+ {
+  "name": "text-color",
+  "category": "Files & Editing",
+  "tags": [
+   "font",
+   "foreground",
+   "paint"
+  ]
+ },
+ {
+  "name": "text-quote",
+  "category": "Files & Editing",
+  "tags": [
+   "blockquote",
+   "markdown",
+   "citation"
+  ]
+ },
+ {
+  "name": "text-truncate",
+  "category": "Files & Editing",
+  "tags": [
+   "overflow",
+   "ellipsis",
+   "clip"
+  ]
+ },
+ {
+  "name": "text-columns",
+  "category": "Files & Editing",
+  "tags": [
+   "article",
+   "layout",
+   "newspaper"
+  ]
+ },
+ {
+  "name": "text-direction-ltr",
+  "category": "Files & Editing",
+  "tags": [
+   "writing",
+   "direction",
+   "paragraph"
+  ]
+ },
+ {
+  "name": "text-direction-rtl",
+  "category": "Files & Editing",
+  "tags": [
+   "writing",
+   "direction",
+   "paragraph"
+  ]
+ },
+ {
+  "name": "font-size-increase",
+  "category": "Files & Editing",
+  "tags": [
+   "text",
+   "zoom",
+   "size",
+   "scale"
+  ]
+ },
+ {
+  "name": "font-size-decrease",
+  "category": "Files & Editing",
+  "tags": [
+   "text",
+   "zoom",
+   "size",
+   "scale"
+  ]
+ },
+ {
+  "name": "spell-check",
+  "category": "Files & Editing",
+  "tags": [
+   "spelling",
+   "proofread",
+   "correct"
+  ]
+ },
+ {
+  "name": "remove-formatting",
+  "category": "Files & Editing",
+  "tags": [
+   "clear",
+   "text",
+   "reset",
+   "style"
+  ]
+ },
+ {
+  "name": "page-break",
+  "category": "Files & Editing",
+  "tags": [
+   "print",
+   "separator",
+   "pagination"
+  ]
+ },
+ {
+  "name": "backspace",
+  "category": "Files & Editing",
+  "tags": [
+   "delete",
+   "key",
+   "erase",
+   "left"
+  ]
+ },
+ {
+  "name": "text-search",
+  "category": "Files & Editing",
+  "tags": [
+   "find",
+   "document",
+   "lookup"
+  ]
+ },
+ {
+  "name": "house",
+  "category": "Interface",
+  "tags": [
+   "home",
+   "start",
+   "property",
+   "building"
+  ]
+ },
+ {
+  "name": "home-plus",
+  "category": "Interface",
+  "tags": [
+   "house",
+   "property",
+   "workspace"
+  ]
+ },
+ {
+  "name": "home-heart",
+  "category": "Interface",
+  "tags": [
+   "house",
+   "property",
+   "workspace"
+  ]
+ },
+ {
+  "name": "home-user",
+  "category": "Interface",
+  "tags": [
+   "house",
+   "personal",
+   "account",
+   "profile"
+  ]
+ },
+ {
+  "name": "bookmark-plus",
+  "category": "Interface",
+  "tags": [
+   "favorite",
+   "save",
+   "reading",
+   "list"
+  ]
+ },
+ {
+  "name": "bookmark-minus",
+  "category": "Interface",
+  "tags": [
+   "favorite",
+   "save",
+   "reading",
+   "list"
+  ]
+ },
+ {
+  "name": "bookmark-x",
+  "category": "Interface",
+  "tags": [
+   "favorite",
+   "save",
+   "reading",
+   "list"
+  ]
+ },
+ {
+  "name": "bookmark-heart",
+  "category": "Interface",
+  "tags": [
+   "favorite",
+   "save",
+   "reading",
+   "list"
+  ]
+ },
+ {
+  "name": "bookmark-off",
+  "category": "Interface",
+  "tags": [
+   "unsave",
+   "remove",
+   "reading",
+   "list",
+   "disabled",
+   "hide"
+  ]
+ },
+ {
+  "name": "bookmarks",
+  "category": "Interface",
+  "tags": [
+   "saved",
+   "favorites",
+   "collection"
+  ]
+ },
+ {
+  "name": "bell-plus",
+  "category": "Interface",
+  "tags": [
+   "notification",
+   "reminder",
+   "alarm"
+  ]
+ },
+ {
+  "name": "bell-check",
+  "category": "Interface",
+  "tags": [
+   "notification",
+   "reminder",
+   "alarm"
+  ]
+ },
+ {
+  "name": "bell-x",
+  "category": "Interface",
+  "tags": [
+   "notification",
+   "reminder",
+   "alarm"
+  ]
+ },
+ {
+  "name": "bell-snooze",
+  "category": "Interface",
+  "tags": [
+   "notification",
+   "sleep",
+   "snooze",
+   "silence"
+  ]
+ },
+ {
+  "name": "bell-dot",
+  "category": "Interface",
+  "tags": [
+   "unread",
+   "notification",
+   "new",
+   "alert"
+  ]
+ },
+ {
+  "name": "search-check",
+  "category": "Interface",
+  "tags": [
+   "find",
+   "magnify",
+   "results"
+  ]
+ },
+ {
+  "name": "search-x",
+  "category": "Interface",
+  "tags": [
+   "find",
+   "magnify",
+   "results"
+  ]
+ },
+ {
+  "name": "search-text",
+  "category": "Interface",
+  "tags": [
+   "find",
+   "magnify",
+   "results"
+  ]
+ },
+ {
+  "name": "search-filter",
+  "category": "Interface",
+  "tags": [
+   "find",
+   "refine",
+   "results",
+   "filter"
+  ]
+ },
+ {
+  "name": "search-history",
+  "category": "Interface",
+  "tags": [
+   "inspect",
+   "recent",
+   "find",
+   "clock"
+  ]
+ },
+ {
+  "name": "heart-plus",
+  "category": "Interface",
+  "tags": [
+   "love",
+   "favorite",
+   "like",
+   "wishlist"
+  ]
+ },
+ {
+  "name": "heart-minus",
+  "category": "Interface",
+  "tags": [
+   "love",
+   "favorite",
+   "like",
+   "wishlist"
+  ]
+ },
+ {
+  "name": "heart-crack",
+  "category": "Interface",
+  "tags": [
+   "broken",
+   "love",
+   "breakup",
+   "dislike"
+  ]
+ },
+ {
+  "name": "heart-off",
+  "category": "Interface",
+  "tags": [
+   "unlike",
+   "unfavorite",
+   "remove",
+   "disabled",
+   "hide"
+  ]
+ },
+ {
+  "name": "star-off",
+  "category": "Interface",
+  "tags": [
+   "unfavorite",
+   "rating",
+   "remove",
+   "disabled",
+   "hide"
+  ]
+ },
+ {
+  "name": "eye-closed",
+  "category": "Interface",
+  "tags": [
+   "hidden",
+   "eyelashes",
+   "privacy",
+   "view"
+  ]
+ },
+ {
+  "name": "square-more",
+  "category": "Interface",
+  "tags": [
+   "button",
+   "options",
+   "favorite"
+  ]
+ },
+ {
+  "name": "circle-more",
+  "category": "Interface",
+  "tags": [
+   "button",
+   "options",
+   "favorite"
+  ]
+ },
+ {
+  "name": "square-info",
+  "category": "Interface",
+  "tags": [
+   "details",
+   "information",
+   "about"
+  ]
+ },
+ {
+  "name": "square-alert",
+  "category": "Interface",
+  "tags": [
+   "warning",
+   "error",
+   "notification"
+  ]
+ },
+ {
+  "name": "square-help",
+  "category": "Interface",
+  "tags": [
+   "support",
+   "question",
+   "unknown"
+  ]
+ },
+ {
+  "name": "circle-dotted",
+  "category": "Interface",
+  "tags": [
+   "pending",
+   "progress",
+   "status",
+   "wait"
+  ]
+ },
+ {
+  "name": "arrow-circle-up-right",
+  "category": "Arrows",
+  "tags": [
+   "diagonal",
+   "direction",
+   "navigate"
+  ]
+ },
+ {
+  "name": "arrow-circle-down-right",
+  "category": "Arrows",
+  "tags": [
+   "diagonal",
+   "direction",
+   "navigate"
+  ]
+ },
+ {
+  "name": "arrow-circle-down-left",
+  "category": "Arrows",
+  "tags": [
+   "diagonal",
+   "direction",
+   "navigate"
+  ]
+ },
+ {
+  "name": "arrow-circle-up-left",
+  "category": "Arrows",
+  "tags": [
+   "diagonal",
+   "direction",
+   "navigate"
+  ]
+ },
+ {
+  "name": "chevron-circle-right",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "step",
+   "next",
+   "previous"
+  ]
+ },
+ {
+  "name": "chevron-circle-down",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "step",
+   "next",
+   "previous"
+  ]
+ },
+ {
+  "name": "chevron-circle-left",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "step",
+   "next",
+   "previous"
+  ]
+ },
+ {
+  "name": "chevron-circle-up",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "step",
+   "next",
+   "previous"
+  ]
+ },
+ {
+  "name": "arrow-square-right",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "go",
+   "direction"
+  ]
+ },
+ {
+  "name": "arrow-square-down",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "go",
+   "direction"
+  ]
+ },
+ {
+  "name": "arrow-square-left",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "go",
+   "direction"
+  ]
+ },
+ {
+  "name": "arrow-square-up",
+  "category": "Arrows",
+  "tags": [
+   "navigate",
+   "go",
+   "direction"
+  ]
+ },
+ {
+  "name": "arrow-right-from-line",
+  "category": "Arrows",
+  "tags": [
+   "depart",
+   "exit",
+   "start",
+   "outward"
+  ]
+ },
+ {
+  "name": "arrow-down-from-line",
+  "category": "Arrows",
+  "tags": [
+   "depart",
+   "exit",
+   "start",
+   "outward"
+  ]
+ },
+ {
+  "name": "arrow-left-from-line",
+  "category": "Arrows",
+  "tags": [
+   "depart",
+   "exit",
+   "start",
+   "outward"
+  ]
+ },
+ {
+  "name": "arrow-up-from-line",
+  "category": "Arrows",
+  "tags": [
+   "depart",
+   "exit",
+   "start",
+   "outward"
+  ]
+ },
+ {
+  "name": "arrow-big-right",
+  "category": "Arrows",
+  "tags": [
+   "next",
+   "forward",
+   "block"
+  ]
+ },
+ {
+  "name": "arrow-big-left",
+  "category": "Arrows",
+  "tags": [
+   "previous",
+   "back",
+   "block"
+  ]
+ },
+ {
+  "name": "corner-right-down",
+  "category": "Arrows",
+  "tags": [
+   "turn",
+   "return"
+  ]
+ },
+ {
+  "name": "corner-left-down",
+  "category": "Arrows",
+  "tags": [
+   "turn",
+   "return"
+  ]
+ },
+ {
+  "name": "corner-right-up",
+  "category": "Arrows",
+  "tags": [
+   "turn",
+   "return"
+  ]
+ },
+ {
+  "name": "corner-left-up",
+  "category": "Arrows",
+  "tags": [
+   "turn",
+   "return"
+  ]
+ },
+ {
+  "name": "arrow-u-turn-down",
+  "category": "Arrows",
+  "tags": [
+   "reverse",
+   "bend",
+   "return",
+   "route"
+  ]
+ },
+ {
+  "name": "arrow-u-turn-left",
+  "category": "Arrows",
+  "tags": [
+   "reverse",
+   "bend",
+   "return",
+   "route"
+  ]
+ },
+ {
+  "name": "arrow-u-turn-up",
+  "category": "Arrows",
+  "tags": [
+   "reverse",
+   "bend",
+   "return",
+   "route"
+  ]
+ },
+ {
+  "name": "arrow-u-turn-right",
+  "category": "Arrows",
+  "tags": [
+   "reverse",
+   "bend",
+   "return",
+   "route"
+  ]
+ },
+ {
+  "name": "chevrons-left-right",
+  "category": "Arrows",
+  "tags": [
+   "expand",
+   "resize",
+   "width"
+  ]
+ },
+ {
+  "name": "move-diagonal-up-right",
+  "category": "Arrows",
+  "tags": [
+   "resize",
+   "scale",
+   "diagonal",
+   "both"
+  ]
+ },
+ {
+  "name": "move-diagonal-up-left",
+  "category": "Arrows",
+  "tags": [
+   "resize",
+   "scale",
+   "diagonal",
+   "both"
+  ]
+ },
+ {
+  "name": "arrows-swap-vertical",
+  "category": "Arrows",
+  "tags": [
+   "sort",
+   "reorder",
+   "exchange",
+   "switch"
+  ]
+ },
+ {
+  "name": "expand",
+  "category": "Arrows",
+  "tags": [
+   "fullscreen",
+   "resize",
+   "scale",
+   "corners"
+  ]
+ },
+ {
+  "name": "shrink",
+  "category": "Arrows",
+  "tags": [
+   "fullscreen",
+   "resize",
+   "scale",
+   "corners"
+  ]
+ },
+ {
+  "name": "sync",
+  "category": "Arrows",
+  "tags": [
+   "refresh",
+   "reload",
+   "loop",
+   "rotate",
+   "clockwise"
+  ]
+ },
+ {
+  "name": "move-horizontal",
+  "category": "Arrows",
+  "tags": [
+   "bounded",
+   "resize",
+   "measure",
+   "distance"
+  ]
+ },
+ {
+  "name": "move-vertical",
+  "category": "Arrows",
+  "tags": [
+   "bounded",
+   "resize",
+   "measure",
+   "distance"
+  ]
+ },
+ {
+  "name": "sort-a-z",
+  "category": "Arrows",
+  "tags": [
+   "alphabet",
+   "ascending",
+   "order"
+  ]
+ },
+ {
+  "name": "sort-z-a",
+  "category": "Arrows",
+  "tags": [
+   "alphabet",
+   "descending",
+   "order"
+  ]
+ },
+ {
+  "name": "grip-horizontal",
+  "category": "Interface",
+  "tags": [
+   "reorder",
+   "dots",
+   "move",
+   "drag",
+   "handle"
+  ]
+ },
+ {
+  "name": "grip",
+  "category": "Interface",
+  "tags": [
+   "reorder",
+   "dots",
+   "move",
+   "drag",
+   "handle"
+  ]
+ },
+ {
+  "name": "square-more-vertical",
+  "category": "Interface",
+  "tags": [
+   "menu",
+   "options",
+   "ellipsis"
+  ]
+ },
+ {
+  "name": "circle-more-vertical",
+  "category": "Interface",
+  "tags": [
+   "menu",
+   "options",
+   "ellipsis"
+  ]
+ },
+ {
+  "name": "menu-fold",
+  "category": "Interface",
+  "tags": [
+   "navigation",
+   "sidebar",
+   "drawer",
+   "toggle"
+  ]
+ },
+ {
+  "name": "menu-unfold",
+  "category": "Interface",
+  "tags": [
+   "navigation",
+   "sidebar",
+   "drawer",
+   "toggle"
+  ]
+ },
+ {
+  "name": "list-plus",
+  "category": "Interface",
+  "tags": [
+   "items",
+   "row",
+   "task",
+   "edit"
+  ]
+ },
+ {
+  "name": "list-minus",
+  "category": "Interface",
+  "tags": [
+   "items",
+   "row",
+   "task",
+   "edit"
+  ]
+ },
+ {
+  "name": "list-check",
+  "category": "Interface",
+  "tags": [
+   "items",
+   "row",
+   "task",
+   "edit"
+  ]
+ },
+ {
+  "name": "list-x",
+  "category": "Interface",
+  "tags": [
+   "items",
+   "row",
+   "task",
+   "edit"
+  ]
+ },
+ {
+  "name": "list-filter",
+  "category": "Interface",
+  "tags": [
+   "sort",
+   "refine",
+   "narrow"
+  ]
+ },
+ {
+  "name": "filter-x",
+  "category": "Interface",
+  "tags": [
+   "funnel",
+   "refine",
+   "query"
+  ]
+ },
+ {
+  "name": "filter-off",
+  "category": "Interface",
+  "tags": [
+   "funnel",
+   "clear",
+   "reset"
+  ]
+ },
+ {
+  "name": "trash-restore",
+  "category": "Interface",
+  "tags": [
+   "bin",
+   "delete",
+   "remove",
+   "recover"
+  ]
+ },
+ {
+  "name": "power-off",
+  "category": "Interface",
+  "tags": [
+   "shutdown",
+   "disconnected",
+   "disable"
+  ]
+ },
+ {
+  "name": "flag-checkered",
+  "category": "Interface",
+  "tags": [
+   "finish",
+   "complete",
+   "goal",
+   "race",
+   "milestone"
+  ]
+ },
+ {
+  "name": "rectangle-horizontal",
+  "category": "Design & UI",
+  "tags": [
+   "box",
+   "landscape",
+   "portrait",
+   "shape"
+  ]
+ },
+ {
+  "name": "ellipse-horizontal",
+  "category": "Design & UI",
+  "tags": [
+   "oval",
+   "stretch",
+   "shape"
+  ]
+ },
+ {
+  "name": "rectangle-vertical",
+  "category": "Design & UI",
+  "tags": [
+   "box",
+   "landscape",
+   "portrait",
+   "shape"
+  ]
+ },
+ {
+  "name": "ellipse-vertical",
+  "category": "Design & UI",
+  "tags": [
+   "oval",
+   "stretch",
+   "shape"
+  ]
+ },
+ {
+  "name": "octagon",
+  "category": "Design & UI",
+  "tags": [
+   "polygon",
+   "stop",
+   "shape"
+  ]
+ },
+ {
+  "name": "triangle-right-angle",
+  "category": "Design & UI",
+  "tags": [
+   "corner",
+   "shape",
+   "right",
+   "triangle"
+  ]
+ },
+ {
+  "name": "cone",
+  "category": "Design & UI",
+  "tags": [
+   "3d",
+   "perspective",
+   "shape",
+   "solid"
+  ]
+ },
+ {
+  "name": "cylinder",
+  "category": "Design & UI",
+  "tags": [
+   "3d",
+   "volume",
+   "shape",
+   "solid"
+  ]
+ },
+ {
+  "name": "pyramid",
+  "category": "Design & UI",
+  "tags": [
+   "3d",
+   "solid",
+   "shape"
+  ]
+ },
+ {
+  "name": "line",
+  "category": "Design & UI",
+  "tags": [
+   "segment",
+   "stroke",
+   "diagonal",
+   "draw"
+  ]
+ },
+ {
+  "name": "line-dashed",
+  "category": "Design & UI",
+  "tags": [
+   "stroke",
+   "diagonal",
+   "dash",
+   "pattern"
+  ]
+ },
+ {
+  "name": "spline",
+  "category": "Design & UI",
+  "tags": [
+   "curve",
+   "path",
+   "nodes",
+   "vector"
+  ]
+ },
+ {
+  "name": "vector-line",
+  "category": "Design & UI",
+  "tags": [
+   "segment",
+   "anchors",
+   "nodes",
+   "path"
+  ]
+ },
+ {
+  "name": "vector-circle",
+  "category": "Design & UI",
+  "tags": [
+   "ellipse",
+   "nodes",
+   "handles",
+   "anchors",
+   "path"
+  ]
+ },
+ {
+  "name": "waypoints",
+  "category": "Design & UI",
+  "tags": [
+   "nodes",
+   "path",
+   "route",
+   "polyline"
+  ]
+ },
+ {
+  "name": "freehand",
+  "category": "Design & UI",
+  "tags": [
+   "scribble",
+   "sketch",
+   "drawing",
+   "line"
+  ]
+ },
+ {
+  "name": "align-objects-left",
+  "category": "Design & UI",
+  "tags": [
+   "align",
+   "start",
+   "edge",
+   "layers"
+  ]
+ },
+ {
+  "name": "align-objects-right",
+  "category": "Design & UI",
+  "tags": [
+   "align",
+   "end",
+   "edge",
+   "layers"
+  ]
+ },
+ {
+  "name": "bring-to-front",
+  "category": "Design & UI",
+  "tags": [
+   "order",
+   "raise",
+   "arrange",
+   "layer"
+  ]
+ },
+ {
+  "name": "send-to-back",
+  "category": "Design & UI",
+  "tags": [
+   "order",
+   "lower",
+   "arrange",
+   "layer"
+  ]
+ },
+ {
+  "name": "artboard",
+  "category": "Design & UI",
+  "tags": [
+   "workspace",
+   "design",
+   "canvas",
+   "bounds"
+  ]
+ },
+ {
+  "name": "panel-left-open",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "expand"
+  ]
+ },
+ {
+  "name": "panel-top-open",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "expand"
+  ]
+ },
+ {
+  "name": "panel-right-open",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "expand"
+  ]
+ },
+ {
+  "name": "panel-bottom-open",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "expand"
+  ]
+ },
+ {
+  "name": "panel-left-close",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "collapse"
+  ]
+ },
+ {
+  "name": "panel-top-close",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "collapse"
+  ]
+ },
+ {
+  "name": "panel-right-close",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "collapse"
+  ]
+ },
+ {
+  "name": "panel-bottom-close",
+  "category": "Design & UI",
+  "tags": [
+   "layout",
+   "sidebar",
+   "drawer",
+   "toggle",
+   "collapse"
+  ]
+ },
+ {
+  "name": "rows-3",
+  "category": "Design & UI",
+  "tags": [
+   "table",
+   "horizontal",
+   "layout"
+  ]
+ },
+ {
+  "name": "grid-2x2",
+  "category": "Design & UI",
+  "tags": [
+   "quadrants",
+   "layout",
+   "table"
+  ]
+ },
+ {
+  "name": "grid-2x3",
+  "category": "Design & UI",
+  "tags": [
+   "table",
+   "rows",
+   "layout"
+  ]
+ },
+ {
+  "name": "grid-3x2",
+  "category": "Design & UI",
+  "tags": [
+   "table",
+   "columns",
+   "layout"
+  ]
+ },
+ {
+  "name": "layout-masonry",
+  "category": "Design & UI",
+  "tags": [
+   "mosaic",
+   "tiles",
+   "waterfall"
+  ]
+ },
+ {
+  "name": "layout-sidebar-menu",
+  "category": "Design & UI",
+  "tags": [
+   "sidebar",
+   "navigation",
+   "drawer"
+  ]
+ },
+ {
+  "name": "layout-media",
+  "category": "Design & UI",
+  "tags": [
+   "hero",
+   "card",
+   "content",
+   "preview"
+  ]
+ },
+ {
+  "name": "window-plus",
+  "category": "Design & UI",
+  "tags": [
+   "new",
+   "tab",
+   "add",
+   "browser"
+  ]
+ },
+ {
+  "name": "window-x",
+  "category": "Design & UI",
+  "tags": [
+   "close",
+   "dismiss",
+   "quit"
+  ]
+ },
+ {
+  "name": "window-maximize",
+  "category": "Design & UI",
+  "tags": [
+   "browser",
+   "restore",
+   "enlarge"
+  ]
+ },
+ {
+  "name": "window-minimize",
+  "category": "Design & UI",
+  "tags": [
+   "browser",
+   "dock",
+   "hide"
+  ]
+ },
+ {
+  "name": "window-restore",
+  "category": "Design & UI",
+  "tags": [
+   "browser",
+   "stack",
+   "switch"
+  ]
+ },
+ {
+  "name": "picture-in-picture",
+  "category": "Design & UI",
+  "tags": [
+   "pip",
+   "inset",
+   "overlay",
+   "floating",
+   "pane"
+  ]
+ },
+ {
+  "name": "chart-waterfall",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "range",
+   "floating",
+   "bridge",
+   "variance"
+  ]
+ },
+ {
+  "name": "chart-column-stacked",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "segments",
+   "stacked"
+  ]
+ },
+ {
+  "name": "chart-bar-stacked",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "horizontal",
+   "grouped",
+   "categories"
+  ]
+ },
+ {
+  "name": "chart-gantt",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "timeline",
+   "planning",
+   "tasks",
+   "project"
+  ]
+ },
+ {
+  "name": "chart-spline",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "curved",
+   "growth",
+   "trend"
+  ]
+ },
+ {
+  "name": "chart-step",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "stairs",
+   "cumulative",
+   "growth"
+  ]
+ },
+ {
+  "name": "chart-bubble",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "scatter",
+   "cluster",
+   "proportional"
+  ]
+ },
+ {
+  "name": "chart-histogram",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "frequency",
+   "bins",
+   "distribution"
+  ]
+ },
+ {
+  "name": "chart-donut",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "pie",
+   "ring",
+   "proportion"
+  ]
+ },
+ {
+  "name": "chart-heatmap",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "cells",
+   "matrix",
+   "grid",
+   "intensity"
+  ]
+ },
+ {
+  "name": "chart-treemap",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "hierarchy",
+   "area",
+   "comparison"
+  ]
+ },
+ {
+  "name": "chart-venn",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "sets",
+   "intersection",
+   "overlap"
+  ]
+ },
+ {
+  "name": "chart-bell-curve",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "normal",
+   "distribution",
+   "probability",
+   "statistics"
+  ]
+ },
+ {
+  "name": "chart-timeline",
+  "category": "Devices & Data",
+  "tags": [
+   "chart",
+   "graph",
+   "data",
+   "milestones",
+   "events"
+  ]
+ },
+ {
+  "name": "database-plus",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "create",
+   "add",
+   "provision"
+  ]
+ },
+ {
+  "name": "server-plus",
+  "category": "Development",
+  "tags": [
+   "backend",
+   "hosting",
+   "create",
+   "add",
+   "provision"
+  ]
+ },
+ {
+  "name": "database-minus",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "remove",
+   "delete"
+  ]
+ },
+ {
+  "name": "database-check",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "healthy",
+   "connected",
+   "online"
+  ]
+ },
+ {
+  "name": "server-check",
+  "category": "Development",
+  "tags": [
+   "backend",
+   "hosting",
+   "healthy",
+   "connected",
+   "online"
+  ]
+ },
+ {
+  "name": "database-x",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "unavailable",
+   "disconnect",
+   "offline"
+  ]
+ },
+ {
+  "name": "server-x",
+  "category": "Development",
+  "tags": [
+   "backend",
+   "hosting",
+   "unavailable",
+   "disconnect",
+   "offline"
+  ]
+ },
+ {
+  "name": "database-lock",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "private",
+   "protected"
+  ]
+ },
+ {
+  "name": "server-lock",
+  "category": "Development",
+  "tags": [
+   "backend",
+   "hosting",
+   "private",
+   "protected"
+  ]
+ },
+ {
+  "name": "database-cog",
+  "category": "Development",
+  "tags": [
+   "sql",
+   "storage",
+   "settings",
+   "configure",
+   "admin"
+  ]
+ },
+ {
+  "name": "server-stack",
+  "category": "Development",
+  "tags": [
+   "cluster",
+   "rack",
+   "hosting",
+   "data",
+   "center"
+  ]
+ },
+ {
+  "name": "data-pipeline",
+  "category": "Development",
+  "tags": [
+   "etl",
+   "transform",
+   "nodes",
+   "connection"
+  ]
+ },
+ {
+  "name": "data-transfer",
+  "category": "Development",
+  "tags": [
+   "import",
+   "export",
+   "migrate",
+   "streaming"
+  ]
+ },
+ {
+  "name": "database-schema",
+  "category": "Development",
+  "tags": [
+   "relation",
+   "join",
+   "diagram",
+   "model"
+  ]
+ },
+ {
+  "name": "git-commit-vertical",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "change",
+   "node"
+  ]
+ },
+ {
+  "name": "git-pull-request-draft",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "review",
+   "proposed",
+   "pr"
+  ]
+ },
+ {
+  "name": "git-pull-request-create",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "open",
+   "new",
+   "pr"
+  ]
+ },
+ {
+  "name": "git-pull-request-merged",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "pr",
+   "integrated"
+  ]
+ },
+ {
+  "name": "git-compare-arrows",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "difference",
+   "diff",
+   "opposite"
+  ]
+ },
+ {
+  "name": "git-diff",
+  "category": "Development",
+  "tags": [
+   "source",
+   "control",
+   "version",
+   "changed",
+   "lines",
+   "comparison"
+  ]
+ },
+ {
+  "name": "code-square",
+  "category": "Development",
+  "tags": [
+   "code",
+   "programming",
+   "component",
+   "snippet",
+   "source"
+  ]
+ },
+ {
+  "name": "code-block",
+  "category": "Development",
+  "tags": [
+   "code",
+   "programming",
+   "embed",
+   "browser",
+   "html"
+  ]
+ },
+ {
+  "name": "terminal-window",
+  "category": "Development",
+  "tags": [
+   "code",
+   "programming",
+   "command",
+   "shell",
+   "console",
+   "cli"
+  ]
+ },
+ {
+  "name": "binary-tree",
+  "category": "Development",
+  "tags": [
+   "code",
+   "programming",
+   "hierarchy",
+   "algorithm",
+   "graph"
+  ]
+ },
+ {
+  "name": "pipeline",
+  "category": "Development",
+  "tags": [
+   "code",
+   "programming",
+   "build",
+   "automation",
+   "continuous",
+   "integration",
+   "cd"
+  ]
+ },
+ {
+  "name": "ai",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "assistant",
+   "machine",
+   "learning"
+  ]
+ },
+ {
+  "name": "brain-circuit",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "reasoning",
+   "inference",
+   "intelligence"
+  ]
+ },
+ {
+  "name": "neural-network",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "deep",
+   "learning",
+   "connected",
+   "layers",
+   "graph"
+  ]
+ },
+ {
+  "name": "prompt",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "assistant",
+   "command",
+   "console"
+  ]
+ },
+ {
+  "name": "bot-message",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "chatbot",
+   "text",
+   "chat",
+   "response"
+  ]
+ },
+ {
+  "name": "bot-off",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "robot",
+   "disabled",
+   "chatbot"
+  ]
+ },
+ {
+  "name": "agent",
+  "category": "Development",
+  "tags": [
+   "ai",
+   "artificial",
+   "intelligence",
+   "automation",
+   "autonomous",
+   "assistant",
+   "robot"
+  ]
+ },
+ {
+  "name": "monitor-up",
+  "category": "Devices & Data",
+  "tags": [
+   "display",
+   "desktop",
+   "screen",
+   "send",
+   "upload"
+  ]
+ },
+ {
+  "name": "monitor-play",
+  "category": "Devices & Data",
+  "tags": [
+   "display",
+   "desktop",
+   "screen",
+   "presentation",
+   "video"
+  ]
+ },
+ {
+  "name": "monitor-code",
+  "category": "Devices & Data",
+  "tags": [
+   "display",
+   "desktop",
+   "screen",
+   "developer",
+   "programming"
+  ]
+ },
+ {
+  "name": "monitor-off",
+  "category": "Devices & Data",
+  "tags": [
+   "display",
+   "sleep",
+   "disabled",
+   "disconnected"
+  ]
+ },
+ {
+  "name": "monitors",
+  "category": "Devices & Data",
+  "tags": [
+   "dual",
+   "display",
+   "extend",
+   "desktop"
+  ]
+ },
+ {
+  "name": "computer",
+  "category": "Devices & Data",
+  "tags": [
+   "desktop",
+   "workstation",
+   "tower",
+   "pc"
+  ]
+ },
+ {
+  "name": "pc-tower",
+  "category": "Devices & Data",
+  "tags": [
+   "desktop",
+   "workstation",
+   "computer",
+   "case"
+  ]
+ },
+ {
+  "name": "laptop-code",
+  "category": "Devices & Data",
+  "tags": [
+   "computer",
+   "screen",
+   "developer",
+   "programming"
+  ]
+ },
+ {
+  "name": "smartphone-charging",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "phone",
+   "battery",
+   "power",
+   "cable"
+  ]
+ },
+ {
+  "name": "smartphone-check",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "phone",
+   "trusted",
+   "verified"
+  ]
+ },
+ {
+  "name": "smartphone-landscape",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "phone",
+   "rotate",
+   "horizontal"
+  ]
+ },
+ {
+  "name": "smartphone-off",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "phone",
+   "disabled"
+  ]
+ },
+ {
+  "name": "tablet-pen",
+  "category": "Devices & Data",
+  "tags": [
+   "drawing",
+   "stylus",
+   "graphics",
+   "digitizer"
+  ]
+ },
+ {
+  "name": "vr-headset",
+  "category": "Devices & Data",
+  "tags": [
+   "virtual",
+   "reality",
+   "goggles",
+   "mixed",
+   "ar",
+   "spatial"
+  ]
+ },
+ {
+  "name": "touchpad",
+  "category": "Devices & Data",
+  "tags": [
+   "trackpad",
+   "laptop",
+   "click"
+  ]
+ },
+ {
+  "name": "webcam",
+  "category": "Devices & Data",
+  "tags": [
+   "meeting",
+   "camera",
+   "stream"
+  ]
+ },
+ {
+  "name": "scanner",
+  "category": "Devices & Data",
+  "tags": [
+   "flatbed",
+   "scan",
+   "document",
+   "hardware"
+  ]
+ },
+ {
+  "name": "usb-drive",
+  "category": "Devices & Data",
+  "tags": [
+   "flash",
+   "thumb",
+   "stick",
+   "portable",
+   "storage"
+  ]
+ },
+ {
+  "name": "sim-card",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "network",
+   "cellular",
+   "esim"
+  ]
+ },
+ {
+  "name": "battery-medium",
+  "category": "Devices & Data",
+  "tags": [
+   "power",
+   "remaining",
+   "charge",
+   "level"
+  ]
+ },
+ {
+  "name": "battery-warning",
+  "category": "Devices & Data",
+  "tags": [
+   "power",
+   "cell",
+   "empty",
+   "critical"
+  ]
+ },
+ {
+  "name": "battery-off",
+  "category": "Devices & Data",
+  "tags": [
+   "power",
+   "charge",
+   "unavailable"
+  ]
+ },
+ {
+  "name": "unplug",
+  "category": "Devices & Data",
+  "tags": [
+   "disconnected",
+   "cable",
+   "power"
+  ]
+ },
+ {
+  "name": "wireless-charging",
+  "category": "Devices & Data",
+  "tags": [
+   "inductive",
+   "battery",
+   "power"
+  ]
+ },
+ {
+  "name": "signal-low",
+  "category": "Devices & Data",
+  "tags": [
+   "cellular",
+   "bars",
+   "service",
+   "reception"
+  ]
+ },
+ {
+  "name": "signal-medium",
+  "category": "Devices & Data",
+  "tags": [
+   "cellular",
+   "bars",
+   "service",
+   "reception"
+  ]
+ },
+ {
+  "name": "signal-high",
+  "category": "Devices & Data",
+  "tags": [
+   "cellular",
+   "bars",
+   "service",
+   "reception"
+  ]
+ },
+ {
+  "name": "signal-off",
+  "category": "Devices & Data",
+  "tags": [
+   "cellular",
+   "disconnected",
+   "failed"
+  ]
+ },
+ {
+  "name": "hotspot",
+  "category": "Devices & Data",
+  "tags": [
+   "mobile",
+   "tether",
+   "internet",
+   "access"
+  ]
+ },
+ {
+  "name": "wifi-low",
+  "category": "Devices & Data",
+  "tags": [
+   "network",
+   "strength",
+   "weak"
+  ]
+ },
+ {
+  "name": "wifi-high",
+  "category": "Devices & Data",
+  "tags": [
+   "network",
+   "quality",
+   "strong"
+  ]
+ },
+ {
+  "name": "wifi-warning",
+  "category": "Devices & Data",
+  "tags": [
+   "wireless",
+   "limited",
+   "internet"
+  ]
+ },
+ {
+  "name": "wifi-lock",
+  "category": "Devices & Data",
+  "tags": [
+   "wireless",
+   "protected",
+   "network"
+  ]
+ },
+ {
+  "name": "bluetooth-connected",
+  "category": "Devices & Data",
+  "tags": [
+   "paired",
+   "device",
+   "wireless"
+  ]
+ },
+ {
+  "name": "bluetooth-off",
+  "category": "Devices & Data",
+  "tags": [
+   "wireless",
+   "disabled",
+   "disconnected"
+  ]
+ },
+ {
+  "name": "circuit-board",
+  "category": "Devices & Data",
+  "tags": [
+   "pcb",
+   "electronic",
+   "hardware",
+   "motherboard"
+  ]
+ },
+ {
+  "name": "cloud-check",
+  "category": "Devices & Data",
+  "tags": [
+   "computing",
+   "online",
+   "synced",
+   "saved",
+   "backup"
+  ]
+ },
+ {
+  "name": "cloud-x",
+  "category": "Devices & Data",
+  "tags": [
+   "computing",
+   "online",
+   "failed",
+   "sync"
+  ]
+ },
+ {
+  "name": "cloud-alert",
+  "category": "Devices & Data",
+  "tags": [
+   "computing",
+   "online",
+   "error",
+   "storage",
+   "warning"
+  ]
+ },
+ {
+  "name": "cloud-plus",
+  "category": "Devices & Data",
+  "tags": [
+   "computing",
+   "online",
+   "create",
+   "add",
+   "storage"
+  ]
+ },
+ {
+  "name": "equal",
+  "category": "Development",
+  "tags": [
+   "math",
+   "same",
+   "equals",
+   "comparison"
+  ]
+ },
+ {
+  "name": "approximately-equal",
+  "category": "Development",
+  "tags": [
+   "math",
+   "estimate",
+   "nearly",
+   "rounded"
+  ]
+ },
+ {
+  "name": "divide",
+  "category": "Development",
+  "tags": [
+   "math",
+   "division",
+   "quotient",
+   "calculator"
+  ]
+ },
+ {
+  "name": "plus-minus",
+  "category": "Development",
+  "tags": [
+   "math",
+   "sign",
+   "positive",
+   "negative",
+   "tolerance"
+  ]
+ },
+ {
+  "name": "less-than",
+  "category": "Development",
+  "tags": [
+   "math",
+   "compare",
+   "smaller"
+  ]
+ },
+ {
+  "name": "greater-than",
+  "category": "Development",
+  "tags": [
+   "math",
+   "compare",
+   "larger"
+  ]
+ },
+ {
+  "name": "less-than-or-equal",
+  "category": "Development",
+  "tags": [
+   "math",
+   "comparison",
+   "maximum"
+  ]
+ },
+ {
+  "name": "greater-than-or-equal",
+  "category": "Development",
+  "tags": [
+   "math",
+   "comparison",
+   "minimum"
+  ]
+ },
+ {
+  "name": "square-root",
+  "category": "Development",
+  "tags": [
+   "math",
+   "sqrt",
+   "radical",
+   "algebra"
+  ]
+ },
+ {
+  "name": "sigma",
+  "category": "Development",
+  "tags": [
+   "math",
+   "sum",
+   "total",
+   "statistics",
+   "aggregate"
+  ]
+ },
+ {
+  "name": "pi",
+  "category": "Development",
+  "tags": [
+   "math",
+   "constant",
+   "circle",
+   "ratio"
+  ]
+ },
+ {
+  "name": "integral",
+  "category": "Development",
+  "tags": [
+   "math",
+   "calculus",
+   "definite"
+  ]
+ },
+ {
+  "name": "beaker",
+  "category": "Development",
+  "tags": [
+   "science",
+   "laboratory",
+   "measure",
+   "glass",
+   "experiment"
+  ]
+ },
+ {
+  "name": "microscope",
+  "category": "Development",
+  "tags": [
+   "science",
+   "laboratory",
+   "research",
+   "magnify",
+   "biology"
+  ]
+ },
+ {
+  "name": "molecule",
+  "category": "Development",
+  "tags": [
+   "science",
+   "laboratory",
+   "bonds",
+   "chemistry",
+   "atoms"
+  ]
+ },
+ {
+  "name": "wave-sine",
+  "category": "Development",
+  "tags": [
+   "science",
+   "laboratory",
+   "audio",
+   "frequency",
+   "oscillation"
+  ]
+ },
+ {
+  "name": "cat",
+  "category": "Life & Objects",
+  "tags": [
+   "pet",
+   "kitten",
+   "kitty",
+   "feline"
+  ]
+ },
+ {
+  "name": "dog",
+  "category": "Life & Objects",
+  "tags": [
+   "pet",
+   "puppy",
+   "canine",
+   "hound"
+  ]
+ },
+ {
+  "name": "rabbit",
+  "category": "Life & Objects",
+  "tags": [
+   "pet",
+   "hare",
+   "bunny",
+   "easter"
+  ]
+ },
+ {
+  "name": "bear",
+  "category": "Life & Objects",
+  "tags": [
+   "teddy",
+   "cub",
+   "wildlife",
+   "grizzly"
+  ]
+ },
+ {
+  "name": "pig",
+  "category": "Life & Objects",
+  "tags": [
+   "piglet",
+   "farm",
+   "hog",
+   "snout"
+  ]
+ },
+ {
+  "name": "owl",
+  "category": "Life & Objects",
+  "tags": [
+   "bird",
+   "nocturnal",
+   "wisdom",
+   "wildlife"
+  ]
+ },
+ {
+  "name": "bird",
+  "category": "Life & Objects",
+  "tags": [
+   "songbird",
+   "sparrow",
+   "tweet",
+   "chirp"
+  ]
+ },
+ {
+  "name": "turtle",
+  "category": "Life & Objects",
+  "tags": [
+   "tortoise",
+   "reptile",
+   "slow",
+   "shell"
+  ]
+ },
+ {
+  "name": "butterfly",
+  "category": "Life & Objects",
+  "tags": [
+   "insect",
+   "wings",
+   "nature",
+   "garden"
+  ]
+ },
+ {
+  "name": "snail",
+  "category": "Life & Objects",
+  "tags": [
+   "slow",
+   "shell",
+   "garden",
+   "mollusk"
+  ]
+ },
+ {
+  "name": "whale",
+  "category": "Life & Objects",
+  "tags": [
+   "ocean",
+   "sea",
+   "mammal",
+   "water",
+   "splash"
+  ]
+ },
+ {
+  "name": "octopus",
+  "category": "Life & Objects",
+  "tags": [
+   "sea",
+   "ocean",
+   "squid",
+   "tentacles",
+   "marine"
+  ]
+ },
+ {
+  "name": "indian-rupee",
+  "category": "Commerce & Security",
+  "tags": [
+   "inr",
+   "rupees",
+   "price",
+   "currency",
+   "money"
+  ]
+ },
+ {
+  "name": "currency-exchange",
+  "category": "Commerce & Security",
+  "tags": [
+   "money",
+   "conversion",
+   "foreign",
+   "swap",
+   "forex"
+  ]
+ },
+ {
+  "name": "circle-dollar-sign",
+  "category": "Commerce & Security",
+  "tags": [
+   "price",
+   "money",
+   "usd",
+   "coin",
+   "paid"
+  ]
+ },
+ {
+  "name": "circle-percent",
+  "category": "Commerce & Security",
+  "tags": [
+   "discount",
+   "offer",
+   "interest",
+   "rate"
+  ]
+ },
+ {
+  "name": "circle-euro",
+  "category": "Commerce & Security",
+  "tags": [
+   "eur",
+   "coin",
+   "money",
+   "currency",
+   "europe"
+  ]
+ },
+ {
+  "name": "badge",
+  "category": "Commerce & Security",
+  "tags": [
+   "seal",
+   "certificate",
+   "sticker",
+   "award",
+   "rosette"
+  ]
+ },
+ {
+  "name": "badge-x",
+  "category": "Commerce & Security",
+  "tags": [
+   "seal",
+   "certification",
+   "status",
+   "rejected",
+   "invalid"
+  ]
+ },
+ {
+  "name": "badge-alert",
+  "category": "Commerce & Security",
+  "tags": [
+   "seal",
+   "certification",
+   "status",
+   "attention",
+   "warning"
+  ]
+ },
+ {
+  "name": "badge-star",
+  "category": "Commerce & Security",
+  "tags": [
+   "seal",
+   "certification",
+   "status",
+   "premium",
+   "award",
+   "featured"
+  ]
+ },
+ {
+  "name": "shopping-bag-plus",
+  "category": "Commerce & Security",
+  "tags": [
+   "retail",
+   "shop",
+   "buy",
+   "cart",
+   "add",
+   "purchase"
+  ]
+ },
+ {
+  "name": "shopping-bag-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "retail",
+   "shop",
+   "buy",
+   "cart",
+   "paid",
+   "complete"
+  ]
+ },
+ {
+  "name": "shopping-bag-heart",
+  "category": "Commerce & Security",
+  "tags": [
+   "retail",
+   "shop",
+   "buy",
+   "cart",
+   "wishlist",
+   "favorite"
+  ]
+ },
+ {
+  "name": "shopping-cart-plus",
+  "category": "Commerce & Security",
+  "tags": [
+   "store",
+   "basket",
+   "shop",
+   "add",
+   "item"
+  ]
+ },
+ {
+  "name": "shopping-cart-minus",
+  "category": "Commerce & Security",
+  "tags": [
+   "store",
+   "basket",
+   "shop",
+   "remove",
+   "item"
+  ]
+ },
+ {
+  "name": "shopping-cart-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "store",
+   "basket",
+   "shop",
+   "checkout",
+   "purchase"
+  ]
+ },
+ {
+  "name": "shopping-cart-x",
+  "category": "Commerce & Security",
+  "tags": [
+   "store",
+   "basket",
+   "shop",
+   "cancel",
+   "empty"
+  ]
+ },
+ {
+  "name": "ticket-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "pass",
+   "event",
+   "valid",
+   "confirmed",
+   "admission"
+  ]
+ },
+ {
+  "name": "ticket-percent",
+  "category": "Commerce & Security",
+  "tags": [
+   "coupon",
+   "promo",
+   "discount",
+   "code"
+  ]
+ },
+ {
+  "name": "package-open",
+  "category": "Commerce & Security",
+  "tags": [
+   "box",
+   "shipping",
+   "unboxing",
+   "parcel",
+   "inventory"
+  ]
+ },
+ {
+  "name": "briefcase-business",
+  "category": "Commerce & Security",
+  "tags": [
+   "work",
+   "job",
+   "career",
+   "office",
+   "portfolio"
+  ]
+ },
+ {
+  "name": "receipt-dollar-sign",
+  "category": "Commerce & Security",
+  "tags": [
+   "invoice",
+   "payment",
+   "bill",
+   "usd",
+   "cost"
+  ]
+ },
+ {
+  "name": "receipt-percent",
+  "category": "Commerce & Security",
+  "tags": [
+   "bill",
+   "sale",
+   "discount",
+   "tax",
+   "vat"
+  ]
+ },
+ {
+  "name": "receipt-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "bill",
+   "purchase",
+   "expense",
+   "paid",
+   "approved"
+  ]
+ },
+ {
+  "name": "credit-card-plus",
+  "category": "Commerce & Security",
+  "tags": [
+   "debit",
+   "payment",
+   "billing",
+   "add",
+   "new"
+  ]
+ },
+ {
+  "name": "credit-card-lock",
+  "category": "Commerce & Security",
+  "tags": [
+   "debit",
+   "payment",
+   "billing",
+   "secure",
+   "freeze"
+  ]
+ },
+ {
+  "name": "credit-card-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "debit",
+   "payment",
+   "billing",
+   "paid",
+   "approved"
+  ]
+ },
+ {
+  "name": "credit-card-x",
+  "category": "Commerce & Security",
+  "tags": [
+   "debit",
+   "payment",
+   "billing",
+   "declined",
+   "expired"
+  ]
+ },
+ {
+  "name": "credit-card-off",
+  "category": "Commerce & Security",
+  "tags": [
+   "disabled",
+   "payment",
+   "method"
+  ]
+ },
+ {
+  "name": "contactless",
+  "category": "Commerce & Security",
+  "tags": [
+   "nfc",
+   "tap",
+   "wireless",
+   "payment"
+  ]
+ },
+ {
+  "name": "banknote-stack",
+  "category": "Commerce & Security",
+  "tags": [
+   "cash",
+   "bills",
+   "money",
+   "notes"
+  ]
+ },
+ {
+  "name": "money-bag",
+  "category": "Commerce & Security",
+  "tags": [
+   "finance",
+   "budget",
+   "investment",
+   "savings",
+   "cash",
+   "payout"
+  ]
+ },
+ {
+  "name": "shield-plus",
+  "category": "Commerce & Security",
+  "tags": [
+   "security",
+   "safety",
+   "add",
+   "protection"
+  ]
+ },
+ {
+  "name": "shield-minus",
+  "category": "Commerce & Security",
+  "tags": [
+   "security",
+   "safety",
+   "remove"
+  ]
+ },
+ {
+  "name": "shield-lock",
+  "category": "Commerce & Security",
+  "tags": [
+   "security",
+   "safety",
+   "private",
+   "encrypted"
+  ]
+ },
+ {
+  "name": "shield-heart",
+  "category": "Commerce & Security",
+  "tags": [
+   "security",
+   "safety",
+   "health",
+   "insurance",
+   "trust"
+  ]
+ },
+ {
+  "name": "shield-half",
+  "category": "Commerce & Security",
+  "tags": [
+   "defense",
+   "privacy",
+   "partial",
+   "protection"
+  ]
+ },
+ {
+  "name": "lock-check",
+  "category": "Commerce & Security",
+  "tags": [
+   "privacy",
+   "access",
+   "verified",
+   "secure"
+  ]
+ },
+ {
+  "name": "lock-off",
+  "category": "Commerce & Security",
+  "tags": [
+   "insecure",
+   "no",
+   "protection",
+   "access"
+  ]
+ },
+ {
+  "name": "keyhole",
+  "category": "Commerce & Security",
+  "tags": [
+   "access",
+   "secure",
+   "private",
+   "secret"
+  ]
+ },
+ {
+  "name": "cctv",
+  "category": "Commerce & Security",
+  "tags": [
+   "security",
+   "camera",
+   "surveillance",
+   "monitor"
+  ]
+ },
+ {
+  "name": "tea",
+  "category": "Life & Objects",
+  "tags": [
+   "drink",
+   "cup",
+   "saucer",
+   "cafe",
+   "hot"
+  ]
+ },
+ {
+  "name": "glass-water",
+  "category": "Life & Objects",
+  "tags": [
+   "drink",
+   "hydrate",
+   "tumbler"
+  ]
+ },
+ {
+  "name": "cocktail",
+  "category": "Life & Objects",
+  "tags": [
+   "martini",
+   "glass",
+   "drink",
+   "bar"
+  ]
+ },
+ {
+  "name": "beer",
+  "category": "Life & Objects",
+  "tags": [
+   "drink",
+   "pint",
+   "mug",
+   "bar",
+   "ale"
+  ]
+ },
+ {
+  "name": "cup-soda",
+  "category": "Life & Objects",
+  "tags": [
+   "drink",
+   "juice",
+   "straw",
+   "takeaway"
+  ]
+ },
+ {
+  "name": "milk",
+  "category": "Life & Objects",
+  "tags": [
+   "dairy",
+   "carton",
+   "drink"
+  ]
+ },
+ {
+  "name": "wine-bottle",
+  "category": "Life & Objects",
+  "tags": [
+   "drink",
+   "glass",
+   "alcohol",
+   "cellar"
+  ]
+ },
+ {
+  "name": "coffee-bean",
+  "category": "Life & Objects",
+  "tags": [
+   "espresso",
+   "cafe",
+   "roast",
+   "caffeine"
+  ]
+ },
+ {
+  "name": "bread",
+  "category": "Life & Objects",
+  "tags": [
+   "toast",
+   "loaf",
+   "slice",
+   "bakery",
+   "sandwich",
+   "breakfast"
+  ]
+ },
+ {
+  "name": "croissant",
+  "category": "Life & Objects",
+  "tags": [
+   "pastry",
+   "bakery",
+   "french",
+   "breakfast"
+  ]
+ },
+ {
+  "name": "sandwich",
+  "category": "Life & Objects",
+  "tags": [
+   "toast",
+   "lunch",
+   "deli",
+   "food"
+  ]
+ },
+ {
+  "name": "cheese",
+  "category": "Life & Objects",
+  "tags": [
+   "dairy",
+   "wedge",
+   "swiss",
+   "food"
+  ]
+ },
+ {
+  "name": "donut",
+  "category": "Life & Objects",
+  "tags": [
+   "doughnut",
+   "dessert",
+   "pastry",
+   "sweet"
+  ]
+ },
+ {
+  "name": "candy",
+  "category": "Life & Objects",
+  "tags": [
+   "sweet",
+   "wrapper",
+   "treat",
+   "sugar"
+  ]
+ },
+ {
+  "name": "popsicle",
+  "category": "Life & Objects",
+  "tags": [
+   "ice",
+   "pop",
+   "frozen",
+   "dessert",
+   "summer"
+  ]
+ },
+ {
+  "name": "cupcake",
+  "category": "Life & Objects",
+  "tags": [
+   "dessert",
+   "muffin",
+   "bakery",
+   "sweet"
+  ]
+ },
+ {
+  "name": "soup",
+  "category": "Life & Objects",
+  "tags": [
+   "hot",
+   "bowl",
+   "broth",
+   "dinner"
+  ]
+ },
+ {
+  "name": "salad",
+  "category": "Life & Objects",
+  "tags": [
+   "vegetables",
+   "bowl",
+   "lunch",
+   "healthy"
+  ]
+ },
+ {
+  "name": "bowl-noodles",
+  "category": "Life & Objects",
+  "tags": [
+   "ramen",
+   "chopsticks",
+   "asian",
+   "food",
+   "meal"
+  ]
+ },
+ {
+  "name": "serving-dome",
+  "category": "Life & Objects",
+  "tags": [
+   "cloche",
+   "covered",
+   "dish",
+   "tray",
+   "room",
+   "service",
+   "restaurant"
+  ]
+ },
+ {
+  "name": "banana",
+  "category": "Life & Objects",
+  "tags": [
+   "fruit",
+   "tropical",
+   "potassium",
+   "food"
+  ]
+ },
+ {
+  "name": "grapes",
+  "category": "Life & Objects",
+  "tags": [
+   "fruit",
+   "vine",
+   "bunch",
+   "wine"
+  ]
+ },
+ {
+  "name": "mushroom",
+  "category": "Life & Objects",
+  "tags": [
+   "fungus",
+   "vegetable",
+   "food"
+  ]
+ },
+ {
+  "name": "citrus",
+  "category": "Life & Objects",
+  "tags": [
+   "lemon",
+   "lime",
+   "orange",
+   "fruit",
+   "slice"
+  ]
+ },
+ {
+  "name": "pear",
+  "category": "Life & Objects",
+  "tags": [
+   "fresh",
+   "fruit",
+   "food"
+  ]
+ },
+ {
+  "name": "watermelon",
+  "category": "Life & Objects",
+  "tags": [
+   "fruit",
+   "summer",
+   "food",
+   "melon"
+  ]
+ },
+ {
+  "name": "strawberry",
+  "category": "Life & Objects",
+  "tags": [
+   "berry",
+   "fruit",
+   "sweet",
+   "food"
+  ]
+ },
+ {
+  "name": "avocado",
+  "category": "Life & Objects",
+  "tags": [
+   "fruit",
+   "healthy",
+   "food",
+   "guacamole"
+  ]
+ },
+ {
+  "name": "eggplant",
+  "category": "Life & Objects",
+  "tags": [
+   "aubergine",
+   "vegetable",
+   "produce"
+  ]
+ },
+ {
+  "name": "pineapple",
+  "category": "Life & Objects",
+  "tags": [
+   "tropical",
+   "fruit",
+   "food"
+  ]
+ },
+ {
+  "name": "medical-cross",
+  "category": "Life & Objects",
+  "tags": [
+   "first",
+   "aid",
+   "pharmacy",
+   "hospital",
+   "health",
+   "emergency"
+  ]
+ },
+ {
+  "name": "first-aid-kit",
+  "category": "Life & Objects",
+  "tags": [
+   "doctor",
+   "care",
+   "health",
+   "medical",
+   "bag",
+   "emergency"
+  ]
+ },
+ {
+  "name": "heartbeat",
+  "category": "Life & Objects",
+  "tags": [
+   "pulse",
+   "monitor",
+   "vital",
+   "signs",
+   "ecg",
+   "health"
+  ]
+ },
+ {
+  "name": "medal",
+  "category": "Life & Objects",
+  "tags": [
+   "winner",
+   "prize",
+   "sport",
+   "competition",
+   "reward"
+  ]
+ },
+ {
+  "name": "basketball",
+  "category": "Life & Objects",
+  "tags": [
+   "sport",
+   "team",
+   "court",
+   "game"
+  ]
+ },
+ {
+  "name": "washing-machine",
+  "category": "Life & Objects",
+  "tags": [
+   "laundry",
+   "appliance",
+   "clothes",
+   "washer"
+  ]
+ },
+ {
+  "name": "refrigerator",
+  "category": "Life & Objects",
+  "tags": [
+   "fridge",
+   "cold",
+   "kitchen",
+   "appliance",
+   "freezer"
+  ]
+ },
+ {
+  "name": "armchair",
+  "category": "Life & Objects",
+  "tags": [
+   "furniture",
+   "chair",
+   "seating",
+   "lounge"
+  ]
+ },
+ {
+  "name": "lamp-floor",
+  "category": "Life & Objects",
+  "tags": [
+   "standing",
+   "light",
+   "interior",
+   "furniture"
+  ]
+ },
+ {
+  "name": "toolbox",
+  "category": "Life & Objects",
+  "tags": [
+   "tools",
+   "builder",
+   "repair",
+   "kit"
+  ]
+ },
+ {
+  "name": "flower-pot",
+  "category": "Life & Objects",
+  "tags": [
+   "plant",
+   "gardening",
+   "grow",
+   "houseplant"
+  ]
+ },
+ {
+  "name": "calendar-heart",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "event",
+   "date",
+   "schedule",
+   "birthday",
+   "anniversary",
+   "favorite"
+  ]
+ },
+ {
+  "name": "calendar-star",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "event",
+   "date",
+   "schedule",
+   "special",
+   "important",
+   "featured"
+  ]
+ },
+ {
+  "name": "calendar-alert",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "event",
+   "date",
+   "schedule",
+   "reminder",
+   "deadline",
+   "overdue"
+  ]
+ },
+ {
+  "name": "calendar-search",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "date",
+   "find",
+   "lookup",
+   "event"
+  ]
+ },
+ {
+  "name": "calendar-lock",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "private",
+   "event",
+   "reserved",
+   "booked"
+  ]
+ },
+ {
+  "name": "calendar-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "unavailable",
+   "no",
+   "date",
+   "disabled",
+   "booking"
+  ]
+ },
+ {
+  "name": "calendar-range",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "period",
+   "stay",
+   "span",
+   "duration"
+  ]
+ },
+ {
+  "name": "calendar-week",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "month",
+   "week",
+   "schedule"
+  ]
+ },
+ {
+  "name": "calendar-day",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "today",
+   "date",
+   "event",
+   "current"
+  ]
+ },
+ {
+  "name": "calendar-list",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "agenda",
+   "meetings",
+   "schedule"
+  ]
+ },
+ {
+  "name": "timer-play",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "stopwatch",
+   "countdown",
+   "start",
+   "resume"
+  ]
+ },
+ {
+  "name": "timer-pause",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "stopwatch",
+   "countdown",
+   "stop",
+   "hold"
+  ]
+ },
+ {
+  "name": "timer-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "stopwatch",
+   "disabled",
+   "no",
+   "timeout"
+  ]
+ },
+ {
+  "name": "timer-reset",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "restart",
+   "countdown",
+   "time"
+  ]
+ },
+ {
+  "name": "clock-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "disabled",
+   "no",
+   "time"
+  ]
+ },
+ {
+  "name": "clock-countdown",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "elapsed",
+   "duration",
+   "time",
+   "remaining"
+  ]
+ },
+ {
+  "name": "clock-check",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "time",
+   "schedule",
+   "confirmed",
+   "appointment"
+  ]
+ },
+ {
+  "name": "clock-plus",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "time",
+   "schedule",
+   "add",
+   "hours",
+   "overtime"
+  ]
+ },
+ {
+  "name": "clock-x",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "time",
+   "schedule",
+   "missed",
+   "expired"
+  ]
+ },
+ {
+  "name": "alarm-clock-plus",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "reminder",
+   "wake",
+   "snooze",
+   "create",
+   "new"
+  ]
+ },
+ {
+  "name": "alarm-clock-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "sleep",
+   "disable",
+   "mute",
+   "reminder"
+  ]
+ },
+ {
+  "name": "alarm-snooze",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "sleep",
+   "zzz",
+   "reminder",
+   "later"
+  ]
+ },
+ {
+  "name": "cloud-rain-wind",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "squall",
+   "heavy",
+   "shower",
+   "storm"
+  ]
+ },
+ {
+  "name": "cloudy",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "clouds",
+   "overcast",
+   "weather"
+  ]
+ },
+ {
+  "name": "sun-dim",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "brightness",
+   "low",
+   "daylight"
+  ]
+ },
+ {
+  "name": "haze",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "sun",
+   "fog",
+   "mist",
+   "pollution"
+  ]
+ },
+ {
+  "name": "tornado",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "hurricane",
+   "storm",
+   "cyclone",
+   "twister"
+  ]
+ },
+ {
+  "name": "thermometer-snowflake",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "temperature",
+   "low",
+   "cold",
+   "ice",
+   "winter"
+  ]
+ },
+ {
+  "name": "droplets",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "rain",
+   "water",
+   "moisture",
+   "drops"
+  ]
+ },
+ {
+  "name": "droplet-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "water",
+   "dry",
+   "drought",
+   "waterproof"
+  ]
+ },
+ {
+  "name": "humidity",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "dew",
+   "water",
+   "percent",
+   "moisture",
+   "climate"
+  ]
+ },
+ {
+  "name": "map-pin-minus",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "location",
+   "marker",
+   "address",
+   "remove"
+  ]
+ },
+ {
+  "name": "map-pin-check",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "location",
+   "marker",
+   "address",
+   "arrived",
+   "selected"
+  ]
+ },
+ {
+  "name": "map-pin-x",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "location",
+   "marker",
+   "address",
+   "delete",
+   "unavailable"
+  ]
+ },
+ {
+  "name": "map-pin-heart",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "location",
+   "marker",
+   "address",
+   "favorite",
+   "saved"
+  ]
+ },
+ {
+  "name": "map-pin-off",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "location",
+   "disabled",
+   "hide"
+  ]
+ },
+ {
+  "name": "map-pin-house",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "home",
+   "residence",
+   "address"
+  ]
+ },
+ {
+  "name": "map-pinned",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "atlas",
+   "place",
+   "location",
+   "destination"
+  ]
+ },
+ {
+  "name": "milestone",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "road",
+   "marker",
+   "progress",
+   "sign",
+   "distance"
+  ]
+ },
+ {
+  "name": "navigation-circle",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "gps",
+   "direction",
+   "pointer",
+   "destination"
+  ]
+ },
+ {
+  "name": "road",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "highway",
+   "directions",
+   "street",
+   "drive"
+  ]
+ },
+ {
+  "name": "traffic-cone",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "road",
+   "work",
+   "warning",
+   "caution"
+  ]
+ },
+ {
+  "name": "traffic-light",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "stop",
+   "signal",
+   "intersection",
+   "city"
+  ]
+ },
+ {
+  "name": "steering-wheel",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "vehicle",
+   "driver",
+   "car"
+  ]
+ },
+ {
+  "name": "car-side",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "auto",
+   "vehicle",
+   "drive",
+   "transport"
+  ]
+ },
+ {
+  "name": "sailboat",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "ship",
+   "sailing",
+   "yacht",
+   "sea"
+  ]
+ },
+ {
+  "name": "tram-front",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "streetcar",
+   "subway",
+   "rail",
+   "transit"
+  ]
+ },
+ {
+  "name": "plane-takeoff",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "departure",
+   "airport",
+   "flight",
+   "travel"
+  ]
+ },
+ {
+  "name": "plane-landing",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "arrival",
+   "airport",
+   "flight",
+   "travel"
+  ]
+ },
+ {
+  "name": "passport",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "booklet",
+   "international",
+   "id",
+   "travel"
+  ]
+ },
+ {
+  "name": "backpack",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "school",
+   "bag",
+   "hiking",
+   "camping"
+  ]
+ },
+ {
+  "name": "bed-double",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "hotel",
+   "room",
+   "booking",
+   "lodging"
+  ]
+ },
+ {
+  "name": "hotel",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "lodging",
+   "travel",
+   "accommodation"
+  ]
+ },
+ {
+  "name": "castle",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "fort",
+   "tower",
+   "historical",
+   "landmark"
+  ]
+ },
+ {
+  "name": "church",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "chapel",
+   "faith",
+   "worship",
+   "landmark"
+  ]
+ },
+ {
+  "name": "bridge",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "road",
+   "river",
+   "crossing",
+   "city"
+  ]
+ },
+ {
+  "name": "tree-deciduous",
+  "category": "Weather, Places & Time",
+  "tags": [
+   "park",
+   "broadleaf",
+   "nature"
+  ]
  }
 ]

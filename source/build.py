@@ -5,9 +5,16 @@ from concurrent.futures import ProcessPoolExecutor
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/out"
 sheet.load()
 
+# Keep the preview's New filter independent of catalog order.
+NEW_SERIES = ("q_", "r_", "s_", "t_")
+NEW_ICONS = {name for module, names in sheet.MODULE_NAMES.items()
+             if module.startswith(NEW_SERIES) for name in names}
+
 def work(name):
     cat, els, tags = kit.REGISTRY[name]
     res = {"name": name, "cat": cat, "tags": tags, "outline": {}, "filled": {}, "diff": {}}
+    if name in NEW_ICONS:
+        res["new"] = True
     for w in kit.WIDTHS:
         res["outline"][str(w)] = kit.svg_outline(els, w)
         diff, d, fw = kit.best_filled_d(els, w)

@@ -21,16 +21,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("mods", nargs="*")
     ap.add_argument("--names", default=""); ap.add_argument("--per", type=int, default=4)
     ap.add_argument("--px", type=int, default=180); ap.add_argument("--nomark", action="store_true")
-    a = ap.parse_args(); sheet.load()
-    names = list(kit.ORDER)
-    if a.names: names = [n for n in a.names.split(",") if n in kit.REGISTRY]
-    elif a.mods:
-        keep = set()
-        for m in a.mods:
-            src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", m + ".py")).read()
-            keep |= {n for n in names if '@icon("%s"' % n in src}
-        names = [n for n in names if n in keep]
-    with ProcessPoolExecutor() as ex: res = list(ex.map(work, names))
+    a = ap.parse_args()
+    names = sheet.select_names(a.mods, a.names)
+    with ProcessPoolExecutor(initializer=sheet.load) as ex: res = list(ex.map(work, names))
     P = a.px; s = P / 24; pad = 6
     try: font = ImageFont.truetype("DejaVuSans.ttf", 12)
     except Exception: font = ImageFont.load_default()

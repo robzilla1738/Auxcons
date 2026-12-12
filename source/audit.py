@@ -60,17 +60,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mods", nargs="*"); ap.add_argument("--names", default="")
     ap.add_argument("--all", action="store_true", help="print every icon, not only flagged ones")
     a = ap.parse_args()
-    sheet.load()
-    names = list(kit.ORDER)
-    if a.names: names = [n for n in names if n in a.names.split(",")]
-    elif a.mods:
-        keep = set()
-        for m in a.mods:
-            src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", m + ".py")).read()
-            keep |= {n for n in names if '@icon("%s"' % n in src}
-        names = [n for n in names if n in keep]
+    names = sheet.select_names(a.mods, a.names)
     from concurrent.futures import ProcessPoolExecutor
-    allm = list(ProcessPoolExecutor().map(measure, kit.ORDER, chunksize=8))
+    allm = list(ProcessPoolExecutor(initializer=sheet.load).map(measure, kit.ORDER, chunksize=8))
     med = {}
     for r in allm: med.setdefault(r["cat"], []).append(r["inko"])
     med = {k: statistics.median(v) for k, v in med.items()}

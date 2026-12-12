@@ -114,8 +114,7 @@ def _():
 
 @icon("music-note", C, "song note audio tune")
 def _():
-    return T([rpoly([(11.5, 17.5), (11.5, 3), (17, 5.25)], 0.75, closed=False),
-              circ(8, 17.5, 3.5).f], 1.25, 0)
+    return [P("M12.75 17.5V3C14.25 5.25 18.5 5 18.5 9"), circ(9.25, 17.5, 3.5).f]
 
 @icon("disc", C, "cd album dvd vinyl")
 def _(): return [CI().f, circ(12, 12, 2.75).k, arc(12, 12, 6.5, 200, 250).k]
@@ -175,67 +174,60 @@ def cam_body(br=3.25):
                  [3.0, 1.25, 1.25, 1.25, 1.25, 3.0, br, 3.25]).f
 
 @icon("camera", C, "photo picture snapshot")
-def _(): return [cam_body(), circ(12, 13.5, 3.75).k]
+def _(): return [cam_body(), circ(12, 13, 3.875).k]
 
 @icon("camera-off", C, "photo disabled no camera")
 def _():
-    lens_o = circ(12, 13.5, 3.75).oo
+    lens_o = circ(12, 13, 3.875).oo
     lens_o.omin = 1.0
-    lens = circ(12, 13.5, 3.75)
+    lens = circ(12, 13, 3.875)
     return [cam_body().oo, cam_body(0).fo, lens_o, T(lens).h.fo, T(lens).k.fo,
             line(3, 3, 23, 23).G.R.fo, line(3, 3, 21, 21).O]
 
 @icon("camera-flip", C, "switch rotate selfie front back")
 def _():
-    r = 4.15; cy = 13.5
-    top_a = arc(12, cy, r, 215, 355)
-    bot_a = arc(12, cy, r, 35, 175)
-    x1, y1 = 12 + r * math.cos(math.radians(355)), cy + r * math.sin(math.radians(355))
-    x2, y2 = 12 + r * math.cos(math.radians(175)), cy + r * math.sin(math.radians(175))
-    return [cam_body(), top_a.k, head(85, x1, y1, 1.75).k, bot_a.k, head(-95, x2, y2, 1.75).k]
+    arrows = arc_arrow(12, 13.5, 4, 239, 361, 2.25, spread=52) + arc_arrow(12, 13.5, 4, 59, 181, 2.25, spread=52)
+    return [cam_body()] + [part.k.R for part in arrows]
 
 # ---------------------------------------------------------------- images
 # Sheet 2 direction: squircle frame, friendly upper-left sun, smooth r=2.0 rolling hill
-def _image(mount=((3, 18.0), (15.0, 11.25), (21, 16.25)), sun=(8.75, 8.75, 1.75), right=20.9):
+def _image(mount, sun):
     m = rpoly(list(mount), 2.0, closed=False)
     fm = list(mount)
     def inset(p, q, d=2.2):
         L = math.hypot(q[0] - p[0], q[1] - p[1]); return (p[0] + (q[0] - p[0]) * d / L, p[1] + (q[1] - p[1]) * d / L)
     fm[0] = inset(fm[0], fm[1], 2.2)
-    if fm[-1][0] >= right: fm[-1] = inset(fm[-1], fm[-2], 2.2)
-    s = circ(*sun)
-    return [m.oo, rpoly(fm, 2.0, closed=False).k.fo, s.oo, T(s).h.fo]
+    if fm[-1][0] >= 21: fm[-1] = inset(fm[-1], fm[-2], 2.2)
+    return [m.oo, rpoly(fm, 2.0, closed=False).k.fo, sun.h]
 
 @icon("image", C, "photo picture gallery landscape")
-def _(): return [SQ().f] + _image()
+def _(): return [SQ().f] + _image([(3, 17), (15, 11.25), (21, 16.25)], circ(8.75, 8.75, 1.75))
 
 @icon("images", C, "photos pictures gallery album")
 def _():
     return stack_wrap_ll(7.5, 3, 21.5, 16, r=3.0, dx=5.0, dy=5.0) + [
         rect(7.5, 3, 14, 13, 3.0).F] + \
-        _image([(7.5, 13.0), (17.25, 10.0), (21.5, 13.0)], (11.75, 7.25, 1.15), 21.4)
+        _image([(7.5, 13.0), (17.25, 10.0), (21.5, 13.0)], dot(12, 7.25))
 
 @icon("image-plus", C, "add photo picture upload")
 def _():
     fr = "M21 12.5V7A4 4 0 0 0 17 3H7A4 4 0 0 0 3 7v10a4 4 0 0 0 4 4h5.5"
-    return [P(fr).oo, SQ().f.fo, badge_clear()] + _image([(3, 17.5), (9.5, 12.5), (13.0, 15.5)], (8.75, 8.5, 1.65), 25) + b_plus()
+    return [P(fr).oo, SQ().f.fo, badge_clear()] + _image([(3, 17), (9.5, 12.75), (13.0, 15.5)], circ(8.25, 8, 1.75)) + b_plus()
 
 @icon("aperture", C, "camera lens shutter iris photography")
 def _():
-    ri, R = 8 / math.sqrt(3), 10
-    V = [(12 + ri * math.cos(math.radians(60 * k - 60)), 12 + ri * math.sin(math.radians(60 * k - 60))) for k in range(6)]
-    out = [CI().f]
-    for k in range(6):
-        a, b = V[k], V[(k + 1) % 6]
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        ax, ay = a[0] - 12, a[1] - 12
-        A = dx * dx + dy * dy; B = 2 * (ax * dx + ay * dy); Cc = ax * ax + ay * ay - R * R
-        t = (-B + math.sqrt(B * B - 4 * A * Cc)) / (2 * A)
-        e = (a[0] + dx * t, a[1] + dy * t)
-        L = math.hypot(dx * t, dy * t)
-        ei = (a[0] + dx * t * (L - 2.85) / L, a[1] + dy * t * (L - 2.85) / L)
-        out += [line(a[0], a[1], e[0], e[1]).oo, line(a[0], a[1], ei[0], ei[1]).k.R.fo]
-    return out
+    # Each blade follows one side of the hexagon out to the rim.
+    radius = 4
+    start = 12 - radius / math.sqrt(3)
+    edge = 12 + math.sqrt(100 - radius ** 2)
+    side = line(start, 12 - radius, edge, 12 - radius)
+    cut = line(start, 12 - radius, 24, 12 - radius)
+    angles = range(0, 360, 60)
+    blades = [T(side, rot=a).oo for a in angles]
+    iris = [(12 + 2 * radius / math.sqrt(3) * math.cos(math.radians(a)),
+             12 + 2 * radius / math.sqrt(3) * math.sin(math.radians(a))) for a in angles]
+    slits = P("".join(T(cut, rot=a).d for a in angles))
+    return [CI().f, pg(iris).h.fo, slits.k.R.fo] + blades
 
 def _corner(x, y, sx, sy, L=5, r=2.75):
     return rpoly([(x, y + sy * L), (x, y), (x + sx * L, y)], r, closed=False)
@@ -309,4 +301,4 @@ def _():
 @icon("list-music", C, "playlist queue songs tracks")
 def _():
     return [line(2.5, 4.75, 14.5, 4.75), line(2.5, 9.75, 14.5, 9.75), line(2.5, 14.75, 9.5, 14.75),
-            rpoly([(18.25, 17.25), (18.25, 3.75), (21.5, 5.1)], 0.75, closed=False), circ(15.75, 17.25, 2.5).f]
+            P("M18.25 17.25V4C19 5.5 21.5 5 21.5 8"), circ(15.75, 17.25, 2.5).f]

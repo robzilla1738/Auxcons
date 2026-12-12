@@ -1,7 +1,7 @@
 # Icon pack style guide (for everyone drawing icons)
 
-The pack: 698 original icons, each in OUTLINE (editable strokes) and FILLED (one flattened path),
-both exported at stroke widths 1.25, 1.5 and 2. You draw each icon ONCE as geometry; the kit derives
+Auxcons includes 1,198 original icons, each in OUTLINE (editable strokes) and FILLED (one flattened path),
+both exported at stroke widths 1.25, 1.5 and 2. Draw each icon once. The kit derives
 both styles at all widths. Look at `icons/a_core.py` (the reference set) and `icons/_shared.py`
 before drawing, and render `a_core` next to your work to match its weight and size.
 
@@ -38,16 +38,15 @@ Every element has a role that only matters for the filled style. Elements are pr
 - `.oo` outline-only element, `.fo` filled-only element (use to draw a trimmed version for outline
   and a full overlapping version + `.F`/`.G` gap for filled).
 - `.R`  on a `.F`/`.G` gap: rounds the corners the gap leaves in the solid (radius 0.45 x width)
-  and drops any sliver thinner than 0.9 x width next to it. Every "off" slash uses `.G.R.fo`.
+  and drops any sliver thinner than 0.9 x width next to it. Use `.G.R.fo` for slashes that cut a solid body.
 - `min_w` on an element: it is drawn only at widths >= min_w (for a detail that would close up
   to a speck at the thinner widths; no icon needs it at the moment).
-- `.O`  outline gap: the "off" slash is drawn as `line(3,3,21,21).O`. In the outline style every
-  other stroke is trimmed where it comes within w + 1.0 of the slash, so the slash always has 1.0 of
-  clear white on each side, at every width (outline geometry is therefore width dependent; the
-  preview carries per-width outline markup). Remnants shorter than 2.0 are dropped; set
-  `el.omin = n` to change that for one element (wifi-off keeps its short stubs with 1.5, server-off
-  drops its corner wedges with 12). Pair it with `.G.R.fo` for the filled style, and cut any wedge
-  you dropped in outline with a `.h.fo` polygon so both styles show the same parts.
+- `.O` trims outline strokes to leave a one-unit gap on either side of a slash, as in
+  `line(3, 3, 21, 21).O`. The default minimum remnant length is 2. Set `el.omin` on an
+  individual element to change it. For an open shape such as `wifi-off`, end the arcs
+  three units from the slash so the same rays remain visible in all six versions.
+- The preview stores the exact outline markup for weights that differ from 1.5.
+  Keep fixed-radius details and weight-dependent dots distinct.
 
 ## Stacks (multiple mails, images, files, folders, copy)
 The back layer is the same shape offset 3 up and 3 left, drawn as a plain line in both styles;

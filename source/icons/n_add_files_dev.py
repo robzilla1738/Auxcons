@@ -21,12 +21,11 @@ def _bigdot(x, y, r=1.0):
 def _doc_pen_base(lines=False):
     """Full portrait document silhouette with sculpted mini pencil hugging the bottom-right corner via .F.R halo."""
     bo = P("M19.5 10.25V8L13.5 2H7.75A3.25 3.25 0 0 0 4.5 5.25v13.5A3.25 3.25 0 0 0 7.75 22H9.5")
-    pen_o = T(T(P(PENCIL_BODY_D), rot=-45), 5.35, 5.35, 0.48).oo
-    pen_f = T(T(P(PENCIL_BODY_D), rot=-45), 5.35, 5.35, 0.48).F.R.fo
+    pen = pencil_badge(17.5, 17.75)
     els = [bo.oo, P(DOC_BODY).f.fo, P(DOC_FOLD).oo, P(DOC_FOLD_CUT).k.R.fo]
     if lines:
         els += [line(8, 10.0, 12.25, 10.0).k, line(8, 13.75, 9.75, 13.75).k]
-    els += [pen_o, pen_f]
+    els += [pen.F.R]
     return T(els, -0.5, 0)
 
 @icon("file-pen", "Files & Editing", "document edit rename write pen")
@@ -39,7 +38,7 @@ def _():
 
 @icon("file-key", "Files & Editing", "document secret key certificate private file-key-2")
 def _():
-    r = 1.65; cx, cy = 9.5, 11.75
+    r = 2; cx, cy = 9.75, 12
     sx, sy = cx + r / math.sqrt(2), cy + r / math.sqrt(2)
     return doc() + [circ(cx, cy, r).k,
                     pl(sx, sy, 15.5, 17.75, 14.25, 19.0).k,
@@ -51,7 +50,7 @@ def _():
 
 @icon("file-warning", "Files & Editing", "document alert error caution warning")
 def _():
-    return doc() + [line(12, 11, 12, 14.5).k, dot(12, 17.75).k]
+    return doc() + [line(12, 11, 12, 14.25).k, dot(12, 18.25).k]
 
 @icon("file-type", "Files & Editing", "document typography font text style")
 def _():
@@ -98,7 +97,7 @@ def _():
 
 @icon("scroll-text", "Files & Editing", "parchment log manuscript transcript history")
 def _():
-    outer_o = P("M7.5 7.5H4A1.25 1.25 0 0 1 2.75 6.25V5A2.5 2.5 0 0 1 5.25 2.5H16A2.5 2.5 0 0 1 18.5 5V16")
+    outer_o = P("M7.75 7.5H4A1.25 1.25 0 0 1 2.75 6.25V5A2.5 2.5 0 0 1 5.25 2.5H16A2.5 2.5 0 0 1 18.5 5V16")
     left_o = P("M5.25 2.5A2.5 2.5 0 0 1 7.75 5V18.5A2.5 2.5 0 0 0 10.25 21H18.75")
     bot_o = P("M10.25 21A2.5 2.5 0 0 0 12.75 18.5V17.25A1.25 1.25 0 0 1 14 16H20A1.25 1.25 0 0 1 21.25 17.25V18.5A2.5 2.5 0 0 1 18.75 21")
     solid_f = P("M7.75 7.5H4A1.25 1.25 0 0 1 2.75 6.25V5A2.5 2.5 0 0 1 5.25 2.5H16A2.5 2.5 0 0 1 18.5 5V16"
@@ -125,9 +124,10 @@ def _():
 
 @icon("chart-no-axes-column", "Devices & Data", "bar chart columns metrics stats simple")
 def _():
-    return [line(5, 20, 5, 13).oo, rect(3.75, 13, 2.5, 7, 1.25).f.fo,
-            line(12, 20, 12, 4).oo, rect(10.75, 4, 2.5, 16, 1.25).f.fo,
-            line(19, 20, 19, 9).oo, rect(17.75, 9, 2.5, 11, 1.25).f.fo]
+    out = []
+    for x, y in ((5, 12), (12, 3.5), (19, 8)):
+        out += [line(x, y, x, 19.5).oo, rect(x - 1.25, y, 2.5, 19.5 - y, 1.25).f.fo]
+    return out
 
 # ---------------------------------------------------------------- calendar variants
 def _cal_trim(cx=18, cy=18, r=7.0):
@@ -141,7 +141,7 @@ def _cal_trim(cx=18, cy=18, r=7.0):
 
 @icon("calendar-clock", "Weather, Places & Time", "date time schedule reminder event")
 def _():
-    return _cal_trim(18, 18, 7.0) + [circ(18, 18, 4).f, pl(18, 17, 18, 18, 18.8, 18.6).k]
+    return _cal_trim(18, 18, 7.0) + [circ(18, 18, 4).f, pl(18, 16.75, 18, 18, 19, 18.75).k]
 
 @icon("calendar-cog", "Weather, Places & Time", "date settings schedule config")
 def _():

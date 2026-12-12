@@ -48,7 +48,7 @@ def _():
 
 @icon("pencil-line", "Interface", "edit write rename underline pen-line")
 def _():
-    pen = T(T(pack_pencil(), rot=-45), 0.25, -2.0, 0.86)
+    pen = T(T(pack_pencil(), rot=-45), 0.25, -2.5, 0.9)
     return pen + [line(3.5, 21, 20.5, 21)]
 
 @icon("square-pen", "Interface", "edit compose write note square")
@@ -56,9 +56,8 @@ def _():
     # Open-corner rx=4 squircle + compact sculpted diagonal stylus (Sheet 1 row 1 col 1!)
     box_o = P("M12 4.25H7A4 4 0 0 0 3 8.25V17A4 4 0 0 0 7 21H15.75A4 4 0 0 0 19.75 17V12")
     box_f = rpoly([(3, 4.25), (12.75, 4.25), (19.75, 11.25), (19.75, 21), (3, 21)], [4, 1.25, 1.25, 4, 4])
-    pen_o = T(T(pack_pencil(), rot=-45), 3.75, -3.75, 0.60)
-    pen_f = T(T(pack_pencil(role="F"), rot=-45), 3.75, -3.75, 0.60)
-    return T([box_o.oo, box_f.f.fo, pen_o[0].oo, pen_o[1], pen_f[0].R.fo, pen_f[2]], 0.5, -0.5)
+    pen = T(P(PENCIL_BODY_D), 3.75, -3.75, 0.63, rot=-45)
+    return T([box_o.oo, box_f.f.fo, pen.F.R], 0.5, -0.5)
 
 @icon("link-2", "Interface", "chain url hyperlink horizontal connect")
 def _():
@@ -68,11 +67,7 @@ def _():
 
 @icon("pin-off", "Interface", "unpin detach pushpin thumbtack off")
 def _():
-    pts = [(7.25, 2.75), (16.75, 2.75), (16.75, 5.25), (15, 6.75), (15, 10.75), (18.25, 13.5), (18.25, 15.5),
-           (5.75, 15.5), (5.75, 13.5), (9, 10.75), (9, 6.75), (7.25, 5.25)]
-    rs = [1.25, 1.25, 1, 1, 1, 1.25, 1, 1, 1.25, 1, 1, 1]
-    return [rpoly(pts, rs).f, line(12, 15.5, 12, 21.5),
-            line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
+    return pin() + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
 
 @icon("loader-circle", "Interface", "spinner loading progress wait circle")
 def _():
@@ -80,9 +75,8 @@ def _():
 
 @icon("check-check", "Interface", "double check read receipt verified all done")
 def _():
-    # Exact mathematical parallelism: both short legs +45 deg, both long legs (+9.0, -10.0)
-    return [pl(2.25, 12.75, 6.25, 16.75, 15.25, 6.75),
-            pl(11.5, 15.5, 12.75, 16.75, 21.75, 6.75)]
+    return [pl(2.25, 13.5, 5.5, 16.75, 14, 6.75),
+            pl(11.25, 14.75, 13.25, 16.75, 21.75, 6.75)]
 
 @icon("asterisk", "Interface", "star wildcard required footnote")
 def _():
@@ -117,7 +111,7 @@ def _():
 def _():
     co = arc(12, 12, 10, 95, 345).oo
     cf = _shape_op(CI(), circ(19, 17.25, 6.75)).f.fo
-    hands = pl(12, 6.5, 12, 12, 14.5, 13.5).k
+    hands = pl(12, 6.5, 12, 12, 8.75, 14).k
     return [co, cf, hands, line(19, 13.75, 19, 17.75), dot(19, 21.25)]
 
 # ---------------------------------------------------------------- layout & screens
@@ -129,7 +123,7 @@ def _():
 @icon("square-mouse-pointer", "Design & UI", "select click area cursor square")
 def _():
     box_o = P("M11.5 21H7A4 4 0 0 1 3 17V7A4 4 0 0 1 7 3H17A4 4 0 0 1 21 7V11.5")
-    box_f = _shape_op(SQ(), rect(10.25, 10.25, 13.5, 13.5, 3.5))
+    box_f = _shape_op(SQ(), rect(9.25, 9.25, 14.5, 14.5, 3.5))
     cur = rpoly([(12.5, 12.5), (21.5, 16.0), (17.5, 17.5), (16.0, 21.5)], [0.95, 0.95, 0.8, 0.95]).f
     return [box_o.oo, box_f.f.fo, cur]
 

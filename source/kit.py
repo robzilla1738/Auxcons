@@ -615,7 +615,8 @@ def svg_outline(els, w, size=24):
             % (size, size, _fmt(w), body))
 
 def svg_filled(els, w, size=24, d=None):
-    d = d or path_d(filled_path(els, w))
+    if d is None:
+        _, d, _ = best_filled_d(els, w)
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24" fill="currentColor">'
             '<path fill-rule="evenodd" clip-rule="evenodd" d="%s"/></svg>' % (size, size, d))
 

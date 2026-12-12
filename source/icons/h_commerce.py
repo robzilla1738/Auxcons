@@ -47,7 +47,9 @@ def _():
     wall_f = "M4.5 9.5H19.5V18.5A2.5 2.5 0 0 1 17 21H7a2.5 2.5 0 0 1-2.5-2.5Z"
     door = "M9.5 21V16.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V21"
     hole = "M9.5 22.5V16.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v6Z"
-    return [P(wall_o).oo, P(wall_f).f.fo, P(door).oo, P(hole).h.fo, P(awn).F]
+    return [P(wall_o).oo, P(wall_f).f.fo, P(door).oo, P(hole).h.fo, P(awn).F,
+            line(9, 3.5, 9, 8.5).oo, line(15, 3.5, 15, 8.5).oo,
+            line(9, 5.75, 9, 10.5).k.fo, line(15, 5.75, 15, 10.5).k.fo]
 
 # ---------------------------------------------------------------- money
 @icon("credit-card", C, "card payment debit bank")
@@ -57,10 +59,11 @@ def _():
 
 @icon("wallet", C, "money purse payment funds")
 def _():
-    clasp = "M21.5 10h-4a3.5 3.5 0 0 0 0 7H21.5"
-    flap = rpoly([(10.5, 6), (17.5, 2), (17.5, 6)], [0, 1.75, 0], closed=False)
-    return [flap, rect(2.5, 6, 19, 15, 3.25).f, P(clasp).oo, P(clasp).k.fo,
-            line(21.5, 9.25, 21.5, 17.75).fo, dot(17.5, 13.5).k]
+    bill = rpoly([(5.75, 6.75), (17, 1.25), (17, 6.75)], [0, 1.5, 0], closed=False)
+    clasp = "M21.5 10.75H17.5a3.5 3.5 0 0 0 0 7H21.5"
+    return [bill.oo, P(bill.d + "Z").f.fo,
+            rect(2.5, 6.75, 19, 15, 3.25).f, P(clasp).oo, P(clasp).k.fo,
+            line(21.5, 10, 21.5, 18.5).fo, dot(17.75, 14.25).k]
 
 @icon("banknote", C, "money cash bill payment")
 def _():
@@ -242,15 +245,16 @@ def _():
 
 @icon("scale", C, "balance justice law weigh legal")
 def _():
-    out = [line(12, 3.5, 12, 21), line(7.5, 21, 16.5, 21), line(5, 7, 19, 7), dot(12, 3.5)]
-    for x in (5, 19):
-        out += [pl(x - 2.25, 15, x, 7, x + 2.25, 15), P("M%g 15a2.5 2.5 0 0 0 5 0Z" % (x - 2.5)).f]
+    out = [line(12, 3, 12, 21), line(7.5, 21, 16.5, 21), line(5.25, 6.5, 18.75, 6.5)]
+    for x in (5.25, 18.75):
+        out += [pl(x - 3.25, 14.5, x, 6.5, x + 3.25, 14.5),
+                P("M%g 14.5a3.25 3 0 0 0 6.5 0Z" % (x - 3.25)).f]
     return out
 
 # ---------------------------------------------------------------- locks / keys
 LOCK_BODY = lambda: rect(4, 10, 16, 11.5, 3.25)
 SHACKLE = "M7.5 10V7a4.5 4.5 0 0 1 9 0v3"
-SHACKLE_OPEN = "M7.5 10V6.5a4.5 4.5 0 0 1 9 0"
+SHACKLE_OPEN = "M12.5 10V6.5a4.5 4.5 0 0 1 9 0v2"
 def _keyhole_o():
     e = circ(12, 14.75, 1.4).f
     e._svg = '<circle cx="12" cy="14.75" r="1.4" fill="currentColor"/>'
@@ -260,7 +264,7 @@ def _keyhole_o():
 def _(): return [P(SHACKLE), LOCK_BODY().f]
 
 @icon("unlock", C, "unlocked open padlock access")
-def _(): return [P(SHACKLE_OPEN), LOCK_BODY().f]
+def _(): return [P(SHACKLE_OPEN), rect(2.5, 10, 16, 11.5, 3.25).f]
 
 @icon("lock-keyhole", C, "locked secure padlock keyhole")
 def _():
@@ -270,8 +274,8 @@ def _():
 
 @icon("key", C, "password access unlock credential")
 def _():
-    return [circ(8.75, 7.5, 5.5).oo, circ(8.75, 7.5, 5.5).f.fo, circ(8.75, 7.5, 2).h.fo,
-            P("M12.639 11.389L20.75 19.5L18.25 22"), line(18.25, 17, 16.25, 19)]
+    return [rect(3, 2.5, 10, 10, 3.5).f, circ(8, 7.5, 1.75).oo, circ(8, 7.5, 1.75).h.fo,
+            P("M11.975 11.475L20.5 20L18.5 22"), line(17.75, 17.25, 15.5, 19.5)]
 
 @icon("key-round", C, "password access credential login")
 def _():
@@ -309,12 +313,10 @@ def _():
 # ---------------------------------------------------------------- identity
 @icon("fingerprint", C, "biometric identity touch id auth")
 def _():
-    out = []
-    for r in (9, 6, 3):
-        yb = 12 + math.sqrt(100 - r * r)
-        out.append(P("M%g %gV11A%g %g 0 0 1 %g 11V%g" % (12 - r, round(yb, 3), r, r, 12 + r, round(yb, 3))))
-    out.append(line(12, 11, 12, 17))
-    return T(out, rot=-10, cx=12, cy=12)
+    return [P("M2.5 15.5C2.75 14 3 12.5 3 11a9 9 0 0 1 18 0v3"),
+            P("M5.25 19C6 16.75 6 14 6 11a6 6 0 0 1 12 0c0 3 .5 5.75 1 7.5"),
+            P("M8.5 21C9.25 18 9 14 9 11a3 3 0 0 1 6 0c0 3.25.25 6.25 1.25 9.5"),
+            P("M12 11C12 14.5 12 18 12.75 22")]
 
 def _corners(L=5, r=2.75, a=3, b=21):
     return [rpoly([(a, a + L), (a, a), (a + L, a)], r, False), rpoly([(b - L, a), (b, a), (b, a + L)], r, False),
@@ -326,8 +328,8 @@ def _():
 
 @icon("id-card", C, "identity license badge profile")
 def _():
-    head = circ(8.5, 9.75, 1.6)
-    return [rect(2, 5, 20, 14, 3.25).f, head.oo, T(head).h.fo, T(head).k.fo, P("M5.5 16.25a3 2 0 0 1 6 0").k,
+    head = circ(8.5, 9.75, 1.75)
+    return [rect(2, 5, 20, 14, 3.25).f, head.oo, T(head).h.fo, T(head).k.fo, P("M5.5 16a3 1.5 0 0 1 6 0").k,
             line(14, 9.75, 18.5, 9.75).k, line(14, 14.5, 17, 14.5).k]
 
 @icon("siren", C, "alarm alert emergency police")

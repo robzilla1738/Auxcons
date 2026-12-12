@@ -119,7 +119,10 @@ def dbl_arrow(x1, y1, x2, y2, s=4.0):
 # ---------------------------------------------------------------- windows & panels
 @icon("app-window", C, "browser window application web page tab")
 def _():
-    return [SQ().f] + _split_lines(ys=(9,)) + knock_dot(7.0, 6) + knock_dot(10.5, 6)
+    out = [SQ().f] + _split_lines(ys=(10.5,))
+    for x in (6.75, 11.25, 15.75):
+        out += knock_dot(x, 6.75, 1.15)
+    return out
 
 @icon("panel-top", C, "layout header top bar navbar section")
 def _(): return [SQ().f] + _split_lines(ys=(9,))
@@ -183,8 +186,8 @@ def _():
 
 @icon("blocks", C, "blocks modules building add-ons integrations")
 def _():
-    return [rect(3, 3, 7.25, 7.25, 2.5).f, rect(3, 13.75, 7.25, 7.25, 2.5).f, rect(13.75, 13.75, 7.25, 7.25, 2.5).f,
-            T(rect(13.875, 3.125, 7, 7, 2.25), rot=45, cx=17.375, cy=6.625).f]
+    return [rect(3, 3, 7, 7, 2.5).f, rect(3, 14, 7, 7, 2.5).f, rect(14, 14, 7, 7, 2.5).f,
+            T(rect(14.5, 3, 6.5, 6.5, 1.25), rot=45, cx=17.75, cy=6.25).f]
 
 # ---------------------------------------------------------------- vector tools
 @icon("bezier-curve", C, "bezier curve vector path pen anchor handles node")
@@ -253,11 +256,12 @@ def _(): return dashed_circle(12, 12, 10)
 @icon("group", C, "group objects selection combine layers")
 def _():
     sq, ci = rect(6, 6, 7, 7, 1.75), circ(14.5, 14.5, 3.5)
-    return [_bool(po.PathOp.DIFFERENCE, sq, ci).oo, sq.f.fo, ci.F] + dashed_rrect(3, 3, 18, 18, 4.0)
+    return [_bool(po.PathOp.DIFFERENCE, sq, ci).oo, sq.f.fo, ci.F] + dashed_rrect(2, 2, 20, 20, 3.5, n=0, gap=4)
 
 @icon("ungroup", C, "ungroup separate objects selection split")
 def _():
-    return dashed_rrect(2, 2, 9.5, 9.5, 2.75, n=0) + dashed_rrect(12.5, 12.5, 9.5, 9.5, 2.75, n=0)
+    return [P("M2 10.5V5.5A3.5 3.5 0 0 1 5.5 2H10.5"), rect(5.5, 5.5, 5.75, 5.75, 1.5).f,
+            P("M22 13.5V18.5A3.5 3.5 0 0 1 18.5 22H13.5"), circ(15.75, 15.75, 3).f]
 
 # ---------------------------------------------------------------- transforms
 def _flip():
@@ -334,28 +338,27 @@ def _():
 # ---------------------------------------------------------------- typography
 @icon("case-sensitive", C, "case sensitive match letters Aa text font")
 def _():
-    xb = 2.5 + 5 * (19.5 - 14) / 15
-    return [pl(2.5, 19.5, 7.5, 4.5, 12.5, 19.5), line(xb, 14, 15 - xb, 14),
-            circ(18, 16, 3.5), line(21.5, 12.5, 21.5, 19.5)]
+    return [pl(2.5, 19, 7, 4, 11.5, 19), line(4, 14, 10, 14),
+            circ(18, 15.5, 3.5), line(21.5, 12, 21.5, 19)]
 
 @icon("letter-spacing", C, "letter spacing tracking kerning text width")
 def _():
     return [pl(7.5, 12.5, 12, 2.5, 16.5, 12.5), line(8.85, 9.5, 15.15, 9.5),
-            line(3, 16, 3, 21.5), line(21, 16, 21, 21.5)] + dbl_arrow(6.25, 18.75, 17.75, 18.75, 3.85)
+            line(3, 15.5, 3, 20.5), line(21, 15.5, 21, 20.5)] + dbl_arrow(6.25, 18, 17.75, 18, 3.75)
 
 @icon("line-height", C, "line height leading spacing text paragraph")
 def _():
     return [line(2.75, 2.75, 8.25, 2.75), line(2.75, 21.25, 8.25, 21.25)] + dbl_arrow(5.5, 6, 5.5, 18, 3.85) + \
-        [line(12, 6.5, 21, 6.5), line(12, 12, 21, 12), line(12, 17.5, 17.5, 17.5)]
+        [line(12, 6.5, 22, 6.5), line(12, 12, 22, 12), line(12, 17.5, 18.5, 17.5)]
 
 @icon("line-weight", C, "stroke width thickness line weight border")
 def _():
-    return [line(3, 4.5, 21, 4.5), solid(rect(3, 9.5, 18, 1.5, 0.75)), solid(rect(3, 16, 18, 3.5, 1.75))]
+    return [line(3, 4.5, 21, 4.5), solid(rect(3, 10, 18, 1.5, 0.75)), solid(rect(3, 16, 18, 3.5, 1.75))]
 
 # ---------------------------------------------------------------- form controls & components
 @icon("text-input", C, "input field text box form type cursor")
 def _():
-    return [rect(2, 6, 20, 12, 3.25).f, line(6, 12, 9.5, 12).k, line(12.5, 9, 12.5, 15).k]
+    return [rect(2, 6, 20, 12, 3.25).f, line(6, 12, 11, 12).k, line(15, 9, 15, 15).k]
 
 @icon("dropdown", C, "select dropdown combobox menu field chevron")
 def _():
@@ -364,15 +367,14 @@ def _():
 @icon("accordion", C, "accordion collapse expand sections faq")
 def _():
     return [line(3, 4, 14, 4), pl(17, 3, 19, 5, 21, 3),
-            rect(3, 8, 18, 8, 2.5).f, line(6.5, 12, 14, 12).k,
+            rect(3, 8, 18, 8, 2.5).f, line(6.5, 12, 17.5, 12).k,
             line(3, 20, 14, 20), pl(17, 19, 19, 21, 21, 19)]
 
 @icon("tabs", C, "tabs tabbed navigation browser panes")
 def _():
-    active = rpoly([(2.5, 20.5), (2.5, 3.5), (11.5, 3.5), (11.5, 8.0), (21.5, 8.0), (21.5, 20.5)],
-                   [3.0, 2.75, 1.75, 1.0, 0, 3.0])
-    inactive = P("M11.5 3.5H18.75A2.75 2.75 0 0 1 21.5 6.25V8.0")
-    return [active.f, inactive]
+    return [rect(2.5, 3.5, 19, 17, 3.25).f,
+            P("M11.5 3.5V7a1.5 1.5 0 0 0 1.5 1.5H21.5").oo,
+            P("M11.5 5.25V7a1.5 1.5 0 0 0 1.5 1.5H19.75V6.75a1.5 1.5 0 0 0-1.5-1.5Z").h.fo]
 
 @icon("modal", C, "modal dialog popup overlay lightbox window")
 def _():
@@ -414,9 +416,9 @@ def _(): return T(_spacing(), rot=90)
 
 @icon("radius", C, "corner radius rounded border round")
 def _():
-    c, R = 13, 9.5
-    e = c - R * math.sqrt(0.5)
-    return [P("M3.5 21V13A9.5 9.5 0 0 1 13 3.5H21"), line(e, e, c, c), dot(c, c)]
+    start = 15 - 11 * math.sqrt(0.5)
+    end = 15 - 2 * math.sqrt(0.5)
+    return [P("M4 21V15A11 11 0 0 1 15 4H21"), line(start, start, end, end), circ(15, 15, 2).f]
 
 # ---------------------------------------------------------------- boolean operations
 BA = lambda: rect(3, 3, 12.5, 12.5, 3.0)

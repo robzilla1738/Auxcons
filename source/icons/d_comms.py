@@ -140,15 +140,16 @@ def _():
     return [T(P(d), 0.75, 0.5, rot=45)]
 
 # ---------------------------------------------------------------- bubbles
-BSQ = [(3, 3.5), (21, 3.5), (21, 17), (9, 17), (3, 21.5)]
-BSQ_R = [3.5, 3.5, 3.5, 1.25, 1.25]
-def bsq(): return rpoly(BSQ, BSQ_R)
+def bsq():
+    # Keep the tail below the text instead of extending the left wall.
+    return P("M6.25 3.5H17.75A3.25 3.25 0 0 1 21 6.75V14A3.25 3.25 0 0 1 17.75 17.25H13"
+             "Q12.5 17.25 12.1 17.55L8.5 20.25Q7.5 21 7.5 19.75V17.25H6.25"
+             "A3.25 3.25 0 0 1 3 14V6.75A3.25 3.25 0 0 1 6.25 3.5Z")
 
 def bci():
-    cx, cy, r = 12.25, 11.5, 9.25
-    a = _pt(cx, cy, r, 112); b = _pt(cx, cy, r, 157)
-    d = "M%g %gA%g %g 0 1 0 %g %gL2.75 21.25Z" % (a[0], a[1], r, r, b[0], b[1])
-    return P(d)
+    return P("M8.5 19.75C9.65 20.25 11 20.5 12.5 20.5C17.65 20.5 21.5 16.75 21.5 11.5"
+             "C21.5 6.25 17.65 2.5 12.5 2.5C7 2.5 3 6.25 3 11.5C3 13.5 3.5 15 4.5 16.5"
+             "L3.25 20.25Q2.917 21.25 4 20.965Z")
 
 @icon("message-circle", C, "chat bubble comment talk")
 def _(): return [bci().f]
@@ -164,10 +165,10 @@ def _():
     return [P(back_o).oo, back_f.f.fo, front.F]
 
 @icon("message-dots", C, "chat typing bubble comment ellipsis")
-def _(): return [bsq().f, dot(7.75, 10.25).k, dot(12, 10.25).k, dot(16.25, 10.25).k]
+def _(): return [bsq().f, dot(7, 10.25).k, dot(12, 10.25).k, dot(17, 10.25).k]
 
 @icon("message-plus", C, "new chat comment add bubble")
-def _(): return [bsq().f, line(12, 6.75, 12, 13.75).k, line(8.5, 10.25, 15.5, 10.25).k]
+def _(): return [bsq().f, line(12, 7, 12, 14).k, line(8.5, 10.5, 15.5, 10.5).k]
 
 # ---------------------------------------------------------------- phone handset
 def _handset_shape():
@@ -251,15 +252,10 @@ def _():
 def _():
     return [line(10, 3, 8, 21), line(16, 3, 14, 21), line(4, 9, 20.5, 9), line(3.5, 15, 20, 15)]
 
-def _qmark(x):
-    """One opening quotation mark as a closed shape: block at the bottom, hook rising to the top."""
-    d = ("M{a} 18.5A2 2 0 0 1 {x} 16.5V9.5A4.5 4.5 0 0 1 {b} 5H{c}V8.25H{d}A1.5 1.5 0 0 0 {e} 9.75"
-         "V11.5H{f}A2 2 0 0 1 {g} 13.5V16.5A2 2 0 0 1 {f} 18.5Z").format(
-        x=x, a=x + 2, b=x + 4.5, c=x + 5.25, d=x + 4.75, e=x + 3.25, f=x + 5, g=x + 7)
-    return [P(d).f]
-
 @icon("quote", C, "quotation citation blockquote")
-def _(): return _qmark(3.5) + _qmark(13.5)
+def _():
+    mark = P("M3.25 15C3.25 10.5 4.25 7.5 8.75 5L10 7.5Q7 9.25 6.75 11.5A3.5 3.5 0 1 1 3.25 15Z").f
+    return [mark, T(mark, dx=10.5)]
 
 @icon("languages", C, "translate language localization i18n")
 def _():
@@ -318,8 +314,8 @@ def _():
     # Sheet 2 direction: side members render as solid people behind the front person's halo in filled mode
     side_o = [circ(18.75, 5.25, 2.25).f, P("M18.25 10.5h.5A3.25 3.25 0 0 1 22 13.75V15.5").oo]
     side_f = [rpoly([(16.0, 10.5), (22.0, 10.5), (22.0, 16.0), (16.0, 16.0)], [2.0, 3.25, 1.5, 1.0]).f.fo]
-    return (side_o + flipx(side_o) + side_f + flipx(side_f) +
-            [circ(12, 10.5, 3.25).F.R] + user_torso(6.25, 17.75, 16.75, 21.0, 4.25, 1.5, role="F"))
+    torso = user_torso(6.25, 17.75, 16.75, 21, 4.25, 1.5)
+    return side_o + flipx(side_o) + side_f + flipx(side_f) + foreground_user(circ(12, 10.5, 3.25), torso)
 
 @icon("baby", C, "child infant kid newborn")
 def _():
@@ -370,43 +366,30 @@ def _():
     marks = [arc(pc[0], pc[1], 4.25, 198, 236), arc(pc[0], pc[1], 7.25, 198, 222)]
     return T(_hand(), **HW) + marks
 
-def _shake():
-    """Centered horizontal handshake with unified solid filled hands and >= 3.25 cuff/finger clearances."""
-    body = rpoly(
-        [(2.25, 7.25), (6.5, 7.25), (12.0, 6.0), (17.5, 7.25), (21.75, 7.25),
-         (21.75, 14.5), (18.5, 14.5), (12.25, 18.75), (6.0, 14.5), (2.25, 14.5)],
-        [1.25, 1.5, 4.5, 1.5, 1.25, 1.25, 0.5, 2.25, 0.75, 1.25]
-    )
-    top_sh = _hit(body, (12.0, 9.0), (12.0, 6.0))
-    clasp_o = rpoly([top_sh, (8.75, 9.75), (18.5, 12.75)], 1.65, closed=False).oo
-    clasp_f = rpoly([(11.5, 7.85), (9.0, 10.25), (15.75, 12.35)], 1.5, closed=False).k.fo
-    h1 = _hit(body, (13.75, 15.0), (16.5, 16.5))
-    cr_b = _hit(body, (18.5, 10.0), (18.5, 14.5))
-    f1_o = line(13.75, 15.0, h1[0], h1[1]).oo
-    f1_f = line(12.75, 14.75, 15.0, 16.0).k.fo
-    c_l_o = line(5.5, 7.25, 5.5, 14.5).oo
-    c_r_o = line(18.5, 7.25, cr_b[0], cr_b[1]).oo
-    c_l_f = line(5.5, 6.0, 5.5, 15.75).k.fo
-    c_r_f = line(18.5, 6.0, 18.5, 15.75).k.fo
-    return [body.f, clasp_o, clasp_f, f1_o, f1_f, c_l_o, c_r_o, c_l_f, c_r_f]
-
 @icon("handshake", C, "deal agreement partnership greeting")
-def _(): return _shake()
-
-HEART = ("M16.5 3.75C19.15 3.75 21.25 5.9 21.25 8.6C21.25 14.25 13.75 19.25 12 20.25"
-         "C10.25 19.25 2.75 14.25 2.75 8.6C2.75 5.9 4.85 3.75 7.5 3.75C9.5 3.75 11.15 4.9 12 6.6"
-         "C12.85 4.9 14.5 3.75 16.5 3.75Z")
+def _():
+    # Three semicircular fingertips on a common diagonal.
+    body = P("M5.5 6Q9 3.75 12 6Q15 3.75 18.25 6H20.75A1.25 1.25 0 0 1 22 7.25V12.25"
+             "A1.25 1.25 0 0 1 20.75 13.5H18.25"
+             "a1.5 1.5 0 0 1-2.125 2.125a1.5 1.5 0 0 1-2.125 2.125a1.5 1.5 0 0 1-2.125 2.125"
+             "L5.5 13.5H3.25A1.25 1.25 0 0 1 2 12.25V7.25A1.25 1.25 0 0 1 3.25 6Z")
+    clasp = P("M12 6L9.25 8.75a1.5 1.5 0 0 0 2.125 2.125L13.5 8.75L18.25 13.5")
+    cuffs = [line(x, 6, x, 13.5).oo for x in (5.5, 18.25)]
+    seams = P("M5.5 4V16M18.25 4V13.5L20 15")
+    joint = P("M14 4L9.25 8.75a1.5 1.5 0 0 0 2.125 2.125L13.5 8.75L15.25 10.5")
+    cuts = P("M14.25 13.75L17.5 17M12.125 15.875L15.375 19.125")
+    fingers = [line(16.125, 15.625, 14.25, 13.75).oo, line(14, 17.75, 12.125, 15.875).oo]
+    return [body.f, clasp.oo, seams.k.R.fo, joint.k.fo, cuts.k.fo] + cuffs + fingers
 
 @icon("heart-handshake", C, "care support charity love deal")
 def _():
-    hrt = P(HEART)
-    hh_r = _hit(hrt, (8.75, 10.0), (19.5, 13.5))
-    hh_f1 = _hit(hrt, (13.5, 15.25), (16.75, 17.25))
-    clasp_o = rpoly([(12.0, 6.6), (8.75, 10.0), hh_r], 1.65, closed=False).oo
-    clasp_f = rpoly([(11.5, 8.25), (9.0, 10.6), (16.25, 12.9)], 1.5, closed=False).k.fo
-    f1_o = line(13.5, 15.25, hh_f1[0], hh_f1[1]).oo
-    f1_f = line(12.5, 15.0, 14.85, 16.5).k.fo
-    return [hrt.f, clasp_o, clasp_f, f1_o, f1_f]
+    heart = P(HEART)
+    end = _hit(heart, (13.5, 9.25), (18.5, 14.25))
+    thumb = P("M12 6.5L9.25 9.25a1.5 1.5 0 0 0 2.125 2.125L13.5 9.25L%g %g" % end)
+    finger = _hit(heart, (13.5, 13.6), (16.5, 16.6))
+    return [heart.f, thumb.oo, line(13.5, 13.6, *finger).oo,
+            P("M12 4V6.5L9.25 9.25a1.5 1.5 0 0 0 2.125 2.125L13.5 9.25L20 15.75").k.fo,
+            line(13.5, 13.6, 17.5, 17.6).k.fo]
 
 DX_PP = -1.1
 KT_PP = (234, 306)

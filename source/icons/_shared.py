@@ -14,38 +14,98 @@ def union_shape(*els):
     acc.convertConicsToQuads()
     return El(path_d(r=acc) if False else path_d(acc, 3), closed=True)
 
-# --- smooth sinusoidal wave gear (Sheet 1 & Sheet 2 new direction) -----------
-def wave_gear(cx=12, cy=12, R_mid=8.85, amp=1.15, lobes=6):
-    """Continuous G2-smooth sinusoidal gear contour (zero mechanical square teeth, zero kinks)."""
-    N = lobes * 4
-    pts, ders = [], []
-    for i in range(N):
-        th = -math.pi / 2 + 2 * math.pi * i / N
-        ph = lobes * (th + math.pi / 2)
-        r = R_mid + amp * math.cos(ph)
-        dr = -amp * lobes * math.sin(ph)
-        pts.append((cx + r * math.cos(th), cy + r * math.sin(th)))
-        ders.append((dr * math.cos(th) - r * math.sin(th), dr * math.sin(th) + r * math.cos(th)))
-    dt = (2 * math.pi / N) / 3.0
-    f = lambda v: ("%.3f" % round(v, 3)).rstrip("0").rstrip(".") if abs(round(v, 3)) > 0 else "0"
-    d = ["M%s %s" % (f(pts[0][0]), f(pts[0][1]))]
-    for i in range(N):
-        j = (i + 1) % N
-        c1 = (pts[i][0] + ders[i][0] * dt, pts[i][1] + ders[i][1] * dt)
-        c2 = (pts[j][0] - ders[j][0] * dt, pts[j][1] - ders[j][1] * dt)
-        d.append("C%s %s %s %s %s %s" % (f(c1[0]), f(c1[1]), f(c2[0]), f(c2[1]), f(pts[j][0]), f(pts[j][1])))
-    d.append("Z")
-    return P("".join(d))
+HEART = ("M12 6.5C9 2 2.5 3.75 2.5 9.25C2.5 14.25 7.25 18 11 20.25"
+         "Q12 20.85 13 20.25C16.75 18 21.5 14.25 21.5 9.25C21.5 3.75 15 2 12 6.5Z")
+
+
+def gear(cx=12, cy=12, R_mid=8.85, amp=1.15):
+    """Six teeth. Circular tangents at each crest and root give each tooth a soft shoulder."""
+    outer, inner = R_mid + amp, R_mid - amp
+    points = []
+    for i in range(12):
+        theta = math.radians(i * 30 - 90)
+        r = inner if i % 2 else outer
+        x, y = math.cos(theta), math.sin(theta)
+        points.append(((cx + r*x, cy + r*y), (-r*y*0.31, r*x*0.31)))
+
+    def coords(p, tangent, sign):
+        return " ".join(f"{v + sign*d:.3f}" for v, d in zip(p, tangent))
+
+    path = ["M" + coords(*points[0], 0)]
+    for a, b in zip(points, points[1:] + points[:1]):
+        path.append(f"C{coords(*a, 1)} {coords(*b, -1)} {coords(*b, 0)}")
+    return P("".join(path) + "Z")
+
+
+def bell():
+    dome = P("M6 17.5C4 17.5 3.5 16.25 4.25 14.75C5 13.25 5.5 12 5.5 9.5"
+             "A6.5 6.5 0 0 1 18.5 9.5C18.5 12 19 13.25 19.75 14.75"
+             "C20.5 16.25 20 17.5 18 17.5Z")
+    return [dome.f, P("M9.5 20.5Q12 22.75 14.5 20.5")]
+
+
+def triangle():
+    return rpoly([(12, 1.25), (23, 20), (1, 20)], 2.25).f
+
+
+def star():
+    points = []
+    for i in range(10):
+        angle = math.radians(-90 + i * 36)
+        r = 5.65 if i % 2 else 11
+        points.append((12 + r * math.cos(angle), 12.75 + r * math.sin(angle)))
+    return rpoly(points, [1.25, 1] * 5)
+
+
+def pin():
+    pts = [(7, 2.75), (17, 2.75), (17, 5.25), (15, 6.75), (15, 10.75), (18.5, 13.5),
+           (18.5, 16.5), (5.5, 16.5), (5.5, 13.5), (9, 10.75), (9, 6.75), (7, 5.25)]
+    return [rpoly(pts, [1.25, 1.25, 1, 1, 1, 1.25, 1.25, 1.25, 1.25, 1, 1, 1]).f,
+            line(12, 16.5, 12, 21.5)]
+
+
+def arrow_right():
+    return [line(3.5, 12, 20.5, 12), pl(14.5, 6, 20.5, 12, 14.5, 18)]
+
+
+def chevron_right():
+    return [pl(9, 6, 15, 12, 9, 18)]
+
+
+def refresh():
+    # The 8 / 15 / 17 right triangle puts both ends exactly on the arrow tip's vertical.
+    return [P("M20 16.5A8.5 8.5 0 1 1 20 8.5"), pl(14.5, 8.5, 20, 8.5, 20, 3)]
+
+
+def magnifier():
+    edge = 10.5 + 7.5 / math.sqrt(2)
+    return [circ(10.5, 10.5, 7.5).f, line(edge, edge, 21, 21)]
+
+
+def face():
+    return [CI().f, dot(8.25, 9.5).k, dot(15.75, 9.5).k]
+
+
+def transfer(tail, tip):
+    tray = P("M3 14v3.5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V14")
+    return [tray, line(12, tail, 12, tip), head(90 if tip > tail else -90, 12, tip, 4.5 * math.sqrt(2))]
+
 
 def cog_mod(cx=17.75, cy=17.75, R_mid=3.6, amp=0.5):
     """Smooth 6-lobe mini cog modifier with wide-open center counter at every weight."""
-    c = wave_gear(cx, cy, R_mid=R_mid, amp=amp, lobes=6)
-    d_o = circ(cx, cy, 0.7)
+    c = gear(cx, cy, R_mid, amp)
+    d_o = circ(cx, cy, 0.75)
     d_o._svg = '<circle cx="%g" cy="%g" r="0.75" fill="currentColor" stroke="none"/>' % (cx, cy)
     return [c.f, d_o.oo, circ(cx, cy, 1.15).h.fo]
 
 # --- canonical sculpted pencil (filleted shoulders + soft nib) ----------------
 PENCIL_BODY_D = rpoly([(1.25, 12), (5.75, 9), (20.5, 9), (20.5, 15), (5.75, 15)], [0.85, 1.25, 3, 3, 1.25]).d
+
+def pencil_badge(cx, cy):
+    """A broader barrel keeps the counter open at the heaviest weight."""
+    pen = rpoly([(6, 12), (9, 10.125), (16.5, 10.125), (16.5, 13.875), (9, 13.875)],
+                [0.35, 0.75, 1.5, 1.5, 0.75])
+    return T(pen, cx - 12, cy - 12, rot=-45)
 
 def pack_pencil(role="f"):
     """Horizontal sculpted pencil before -45 deg tilt (tip at left, rounded eraser at right)."""
@@ -90,11 +150,18 @@ def user_torso(x0, x1, y_top, y_bot, r_sh, r_bot=1.75, role="f"):
     o = P("M%g %gV%gA%g %g 0 0 1 %g %gH%gA%g %g 0 0 1 %g %gV%g" % (
         x0, y_bot, y_top + r_sh, r_sh, r_sh, x0 + r_sh, y_top,
         x1 - r_sh, r_sh, r_sh, x1, y_top + r_sh, y_bot)).oo
-    y_arc_end = min(y_bot - r_bot, y_top + r_sh)
-    f_el = rpoly([(x0, y_top), (x1, y_top), (x1, y_bot), (x0, y_bot)],
-                 [r_sh, r_sh, r_bot, r_bot])
-    f_el = (f_el.F if role == "F" else f_el.f).fo
+    # Reserve space for the base first so the shoulders can use the rest of the height.
+    shoulder = min(r_sh, y_bot - y_top - r_bot)
+    f_el = fpoly([(x0, y_top, shoulder), (x1, y_top, shoulder),
+                  (x1, y_bot, r_bot), (x0, y_bot, r_bot)])
+    f_el = (f_el.F.R if role == "F" else f_el.f).fo
     return [o, f_el]
+
+def foreground_user(head, torso):
+    # Clear both gaps in the back layer before painting the head, or the shoulders clip it at 2px.
+    outline, body = torso
+    return [P(head.d).G.R.fo, P(body.d).G.R.fo, head.f, outline, body.f]
+
 
 def person(dx=0, dy=0, s=1.0, role="f"):
     """Head + shoulders (same as 'user'), optionally moved/scaled about (12,12)."""

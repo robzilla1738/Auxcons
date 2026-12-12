@@ -1,5 +1,6 @@
 from kit import *
 from icons._shared import *
+from icons.g_tech import beetle, beetle_limbs
 import math
 import pathops as po
 C = "Development"
@@ -15,10 +16,6 @@ def bigdot(x, y, r=1.0):
     e = circ(x, y, r).f
     e._svg = '<circle cx="%s" cy="%s" r="%s" fill="currentColor"/>' % tuple("%g" % v for v in (x, y, r))
     return e
-
-def sym(els):
-    """Elements plus their mirror about x=12."""
-    return list(els) + flipx(list(els))
 
 def _pt(cx, cy, r, a):
     return (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
@@ -71,11 +68,11 @@ COG = (17.75, 17.75)
 # ================================================================ code & terminal
 @icon("terminal-square", C, "console shell command prompt cli square")
 def _():
-    return [SQ().f, pl(7, 9, 10, 12, 7, 15).k, line(12.5, 15, 17, 15).k]
+    return [SQ().f, pl(7, 8.5, 10.5, 12, 7, 15.5).k, line(13, 15.5, 17, 15.5).k]
 
 @icon("code-xml", C, "html xml markup tag source programming slash")
 def _():
-    return chevs(12, 12, 9, 10) + [line(13.75, 4, 10.25, 20)]
+    return chevs(12, 12, 9, 10) + [line(14.25, 3.5, 9.75, 20.5)]
 
 @icon("brackets", C, "square brackets array list code")
 def _():
@@ -102,7 +99,7 @@ def _():
     cx, cy, a = 15.75, 8.75, 5.5
     dx, dy = a * math.cos(math.radians(30)), a * math.sin(math.radians(30))
     return [line(cx, cy - a, cx, cy + a), line(cx - dx, cy - dy, cx + dx, cy + dy),
-            line(cx - dx, cy + dy, cx + dx, cy - dy), solid(rect(3.5, 15.25, 5.5, 5.5, 2.0))]
+            line(cx - dx, cy + dy, cx + dx, cy - dy), bigdot(6, 18, 2.25)]
 
 @icon("square-slash", C, "command palette search shortcut slash key")
 def _():
@@ -155,13 +152,13 @@ def _():
 
 @icon("git-graph", C, "version control history commits network log")
 def _():
-    return [node(6, 5.5), node(6, 18.5), node(18, 12), line(6, 8.5, 6, 15.5),
-            P("M9 5.5h.5c3.5 0 2.5 6.5 5.5 6.5"), P("M9 18.5h.5c3.5 0 2.5-6.5 5.5-6.5")]
+    branch = P("M9 5.5C12.5 5.5 13.75 7 16.5 9.402")
+    return [node(6, 5.5), node(6, 18.5), node(18, 12), line(6, 8.5, 6, 15.5), branch, flipy(branch)]
 
 @icon("git-branch-plus", C, "version control new branch add create")
 def _():
-    return [node(6, 5.5), node(6, 18.5), line(6, 8.5, 6, 15.5),
-            P("M9 5.5h3a6 6 0 0 1 6 6v.5")] + b_plus()
+    return [node(6, 5.5), node(6, 18.5), node(18, 5.5), line(6, 8.5, 6, 15.5),
+            P("M8.121 16.379C10 14.5 10.25 11.75 14.5 11.75C16.5 11.75 18 10.5 18 8.5")] + b_plus()
 
 # ================================================================ infrastructure
 def rack(y, marks=True, dot_=True):
@@ -283,39 +280,20 @@ def _():
          P("M12 0.5C9.2 4 7.75 7.75 7.75 12S9.2 20 12 23.5").k.R.fo,
          P("M12 0.5C14.8 4 16.25 7.75 16.25 12S14.8 20 12 23.5").k.R.fo,
          P("M12.25 12H24V24H12.25Z").h.fo]
-    lock = [P("M16.25 16.5V15.5a1.75 1.75 0 0 1 3.5 0v1.0"), rect(14.5, 16.5, 7, 5, 1.5).f]
+    lock = [P("M16 17V15.75a2 2 0 0 1 4 0V17"), rect(14.5, 17, 7, 4.5, 1.5).f]
     return o + f + lock
 
 # ================================================================ debugging & testing
-def _bug(line_=True, drop=()):
-    hd = "M8.75 10.5a3.25 3.25 0 0 1 6.5 0"
-    bd = "M7 12a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 12v4a5 5 0 0 1-10 0Z"
-    out = [P(hd).oo, P(hd + "Z").f.fo, P(bd).f, line(6.75, 10.5, 17.25, 10.5).k.fo]
-    if line_: out.append(line(12, 13.5, 12, 18.5).k)
-    lo = ray_circle((4, 21), math.degrees(math.atan2(-2.5, 3.5)), (12, 16), 5)
-    an = ray_circle((8.5, 3.5), math.degrees(math.atan2(4.4, 1.5)), (12, 10.5), 3.25)
-    legs = sym([line(7, 15.5, 3, 15.5), line(7, 12.5, 3.5, 10), line(*lo, 4, 21), line(*an, 8.5, 3.5)])
-    return out + [l for i, l in enumerate(legs) if i not in drop]
-
 @icon("bug-off", C, "no bugs fixed resolved debug off")
 def _():
-    hd = "M8.75 10.5a3.25 3.25 0 0 1 6.5 0"
-    bd = "M7 12a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 12v4a5 5 0 0 1-10 0Z"
-    lo = ray_circle((4, 21), math.degrees(math.atan2(-2.5, 3.5)), (12, 16), 5)
-    an = ray_circle((8.5, 3.5), math.degrees(math.atan2(4.4, 1.5)), (12, 10.5), 3.25)
-    legs = sym([line(7, 15.5, 3, 15.5), line(7, 12.5, 3.5, 10), line(*lo, 4, 21), line(*an, 8.5, 3.5)])
-    kept = []
-    for i, l in enumerate(legs):
-        if i in (3, 6): continue
-        l.omin = 2.0
-        if i == 4: l = l.oo
-        kept.append(l)
-    return [P(hd).oo, P(hd + "Z").f.fo, P(bd).f] + kept + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
+    limbs = beetle_limbs()
+    return beetle() + limbs[1:] + flipx(limbs[:2]) + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
 
 @icon("bug-play", C, "debug run start debugger test")
 def _():
-    b = T(_bug(line_=False, drop=(6,)), -2.75, -3.125, 0.75, cx=12, cy=12)
-    return b + [rpoly([(15.25, 14), (22.25, 18), (15.25, 22)], 1.25).f]
+    limbs = beetle_limbs()
+    body = beetle() + limbs + flipx(limbs[:3]) + [line(6, 9.5, 18, 9.5).k.fo]
+    return T(body, -2.25, -2.5, 0.8) + [rpoly([(16.5, 14.5), (23, 18.25), (16.5, 22)], 1).f]
 
 @icon("flask-conical", C, "lab experiment chemistry test science beaker")
 def _():

@@ -188,17 +188,10 @@ def check(name):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mods", nargs="*"); ap.add_argument("--names", default="")
-    a = ap.parse_args(); sheet.load()
-    names = list(kit.ORDER)
-    if a.names: names = [n for n in names if n in a.names.split(",")]
-    elif a.mods:
-        keep = set()
-        for m in a.mods:
-            src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", m + ".py")).read()
-            keep |= {n for n in names if '@icon("%s"' % n in src}
-        names = [n for n in names if n in keep]
+    a = ap.parse_args()
+    names = sheet.select_names(a.mods, a.names)
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor() as ex: res = list(ex.map(check, names, chunksize=4))
+    with ProcessPoolExecutor(initializer=sheet.load) as ex: res = list(ex.map(check, names, chunksize=4))
     clean = 0
     for name, g, r in res:
         if not g and not r: clean += 1; continue

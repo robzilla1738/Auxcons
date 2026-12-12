@@ -11,16 +11,7 @@ def bigdot(x, y, r=1.0):
     e._svg = '<circle cx="%s" cy="%s" r="%s" fill="currentColor"/>' % tuple(map(lambda v: ("%g" % v), (x, y, r)))
     return e
 
-def star_pts(cx, cy, R, ratio=0.5, n=5):
-    pts = []
-    for i in range(n * 2):
-        a = math.radians(-90 + i * 180 / n)
-        r = R if i % 2 == 0 else R * ratio
-        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    return pts
-
 HSL = 4.75 * math.sqrt(2)
-ARCH = 5.4
 
 def _clip(el, x0, y0, x1, y1):
     a = to_path(el.d); b = to_path(rect(x0, y0, x1 - x0, y1 - y0).d)
@@ -35,14 +26,14 @@ def _(): return [CI().f, line(12, 7.5, 12, 16.5).k, line(7.5, 12, 16.5, 12).k]
 def _(): return [CI().f, line(7.5, 12, 16.5, 12).k]
 
 @icon("alert-circle", C, "warning error exclamation")
-def _(): return [CI().f, line(12, 7.5, 12, 13).k, dot(12, 16.25).k]
+def _(): return [CI().f, line(12, 6.75, 12, 12.75).k, dot(12, 17.25).k]
 
 def octagon(R=9.5 / math.cos(math.radians(22.5))):
     pts = [(12 + R * math.cos(math.radians(22.5 + 45 * i)), 12 + R * math.sin(math.radians(22.5 + 45 * i))) for i in range(8)]
     return rpoly(pts, 2.25)
 
 @icon("alert-octagon", C, "stop error warning")
-def _(): return [octagon().f, line(12, 7.5, 12, 13).k, dot(12, 16.25).k]
+def _(): return [octagon().f, line(12, 6.75, 12, 12.75).k, dot(12, 17.25).k]
 
 @icon("check-square", C, "done checkbox tick")
 def _(): return [SQ().f, pl(8, 12.25, 10.75, 15, 16, 9.5).k]
@@ -63,7 +54,7 @@ def _(): return [SQ().f]
 def _(): return [CI().f]
 
 @icon("triangle", C, "shape delta")
-def _(): return [rpoly([(12, 2.25), (22, 20), (2, 20)], 2.6).f]
+def _(): return [triangle()]
 
 @icon("hexagon", C, "shape polygon")
 def _(): return [rpoly([(12, 2.25), (20.5, 7.1), (20.5, 16.9), (12, 21.75), (3.5, 16.9), (3.5, 7.1)], 2.5).f]
@@ -89,9 +80,7 @@ def _(): return [SQ().f] + _split_lines((9, 15), (9, 15))
 
 @icon("layout-grid", C, "tiles apps dashboard")
 def _():
-    # Tactile soft squircle 2x2 grid (Sheet 1 row 1 col 2 & Sheet 2 row 1 col 2)
-    return [rect(3, 3, 7.25, 7.25, 2.75).f, rect(13.75, 3, 7.25, 7.25, 2.75).f,
-            rect(3, 13.75, 7.25, 7.25, 2.75).f, rect(13.75, 13.75, 7.25, 7.25, 2.75).f]
+    return [rect(x, y, 7, 7, 2.5).f for y in (3, 14) for x in (3, 14)]
 
 @icon("list", C, "bullets items rows")
 def _():
@@ -107,8 +96,8 @@ def _():
 
 @icon("list-ordered", C, "numbered steps")
 def _():
-    return [P("M3 5.5 5.25 4v6"), line(10.5, 7, 21, 7),
-            P("M3 16.25a2.25 2.25 0 0 1 4.5 0c0 1.25-1.25 2.15-4.5 3.75h4.5"), line(10.5, 17, 21, 17)]
+    return [P("M3 5.5 5.25 4v6"), line(11.75, 7, 21, 7),
+            P("M3 16.25a2.25 2.25 0 0 1 4.5 0c0 1.25-1.25 2.15-4.5 3.75h4.5"), line(11.75, 17, 21, 17)]
 
 @icon("layout-sidebar", C, "panel navigation split")
 def _(): return [SQ().f] + _split_lines((9,))
@@ -144,10 +133,10 @@ def _(): return _sliders()
 def _(): return T(_sliders(), rot=-90)
 
 @icon("toggle-left", C, "switch off")
-def _(): return [rect(2, 5.5, 20, 13, 6.5).f, circ(8.5, 12, 3).oo, circ(8.5, 12, 3).h.fo]
+def _(): return [rect(2, 5.5, 20, 13, 6.5).f, circ(8.5, 12, 2.5).oo, circ(8.5, 12, 3).h.fo]
 
 @icon("toggle-right", C, "switch on")
-def _(): return [rect(2, 5.5, 20, 13, 6.5).f, circ(15.5, 12, 3).oo, circ(15.5, 12, 3).h.fo]
+def _(): return [rect(2, 5.5, 20, 13, 6.5).f, circ(15.5, 12, 2.5).oo, circ(15.5, 12, 3).h.fo]
 
 # ---------------------------------------------------------------- view
 EYE = "M2.5 12C4.75 7.4 8.1 5 12 5S19.25 7.4 21.5 12C19.25 16.6 15.9 19 12 19S4.75 16.6 2.5 12Z"
@@ -162,14 +151,12 @@ def _():
     return [P(EYE).f, iris, circ(12, 12, 3.25).h.fo, circ(12, 12, 3.25).k.fo,
             line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
 
-LENS_EDGE = 10.5 + 7.5 / math.sqrt(2)
-
 @icon("zoom-in", C, "magnify enlarge plus")
 def _():
-    return [circ(10.5, 10.5, 7.5).f, line(LENS_EDGE, LENS_EDGE, 21, 21), line(10.5, 7.5, 10.5, 13.5).k, line(7.5, 10.5, 13.5, 10.5).k]
+    return magnifier() + [line(10.5, 7.5, 10.5, 13.5).k, line(7.5, 10.5, 13.5, 10.5).k]
 
 @icon("zoom-out", C, "magnify shrink minus")
-def _(): return [circ(10.5, 10.5, 7.5).f, line(LENS_EDGE, LENS_EDGE, 21, 21), line(7.5, 10.5, 13.5, 10.5).k]
+def _(): return magnifier() + [line(7.5, 10.5, 13.5, 10.5).k]
 
 def _corner(x, y, sx, sy, L=5.5, r=3.0):
     return rpoly([(x, y + sy * L), (x, y), (x + sx * L, y)], r, closed=False)
@@ -199,7 +186,7 @@ def _chain(bar=True, spread=0):
     return out
 
 @icon("link", C, "chain url hyperlink")
-def _(): return T(_chain(), rot=-45)
+def _(): return T(_chain(spread=0.75), rot=-45)
 
 @icon("unlink", C, "broken link detach")
 def _(): return T(_chain(False, 1) + [line(12, 3.25, 12, 6.25), line(12, 17.75, 12, 20.75)], rot=-45)
@@ -208,15 +195,15 @@ def _(): return T(_chain(False, 1) + [line(12, 3.25, 12, 6.25), line(12, 17.75, 
 def _():
     # Extended rounded half-rectangle doorway + bold proportional arrow (uniform with log-out)
     return [P("M11.5 3.25h6A3.5 3.5 0 0 1 21 6.75v10.5a3.5 3.5 0 0 1-3.5 3.5h-6").oo,
-            rect(9.25, 3.25, 11.75, 17.5, 3.75).f.fo,
+            rect(11.5, 3.25, 9.5, 17.5, 3.5).f.fo,
             line(3, 12, 15.25, 12).G.R.fo, head(0, 15.25, 12, HSL).G.R.fo,
             line(3, 12, 15.25, 12), head(0, 15.25, 12, HSL)]
 
 @icon("log-out", C, "sign out exit leave")
 def _():
     return [P("M12.5 3.25H6.5A3.5 3.5 0 0 0 3 6.75v10.5a3.5 3.5 0 0 0 3.5 3.5h6").oo,
-            rect(3, 3.25, 11.75, 17.5, 3.75).f.fo,
-            line(9, 12, 21, 12).G.R.fo, head(0, 21, 12, HSL).G.R.fo,
+            rect(3, 3.25, 9.5, 17.5, 3.5).f.fo,
+            line(9, 12, 21, 12).G.R.fo,
             line(9, 12, 21, 12), head(0, 21, 12, HSL)]
 
 @icon("power", C, "on off shutdown")
@@ -232,7 +219,7 @@ def _():
 
 @icon("pencil", C, "edit write draw")
 def _():
-    return T(T(pack_pencil(), rot=-45), 0.15, -0.15)
+    return T(T(pack_pencil(), rot=-45), 0.25, -0.25, 1.1)
 
 @icon("copy", C, "duplicate clone")
 def _():
@@ -263,14 +250,11 @@ def _():
 @icon("tag", C, "label price category")
 def _():
     return [rpoly([(3, 3), (12, 3), (21.5, 12.5), (12.5, 21.5), (3, 12)], [3.0, 1.75, 2.5, 2.5, 1.75]).f,
-            circ(7.75, 7.75, 1.75).h]
+            circ(8.5, 8.5, 2).h]
 
 @icon("pin", C, "pushpin attach thumbtack")
 def _():
-    pts = [(7, 2.75), (17, 2.75), (17, 5.25), (15, 6.75), (15, 10.75), (18.5, 13.5), (18.5, 15.5),
-           (5.5, 15.5), (5.5, 13.5), (9, 10.75), (9, 6.75), (7, 5.25)]
-    rs = [1.25, 1.25, 1, 1, 1, 1.25, 1, 1, 1.25, 1, 1, 1]
-    return [rpoly(pts, rs).f, line(12, 15.5, 12, 21.5)]
+    return pin()
 
 # ---------------------------------------------------------------- share / transfer
 @icon("share", C, "export send out")
@@ -288,12 +272,12 @@ def _():
     return [seg(B, A), seg(B, Cc), circ(*A, 2.75).f, circ(*B, 2.75).f, circ(*Cc, 2.75).f]
 
 @icon("upload", C, "import send up")
-def _(): return [P("M3.25 12.75v4.25A3.5 3.5 0 0 0 6.75 20.5h10.5a3.5 3.5 0 0 0 3.5-3.5v-4.25"), line(12, 3.5, 12, 15.25), pl(6.75, 8.75, 12, 3.5, 17.25, 8.75)]
+def _(): return transfer(15, 3)
 
 @icon("refresh-ccw", C, "reload sync counterclockwise")
-def _(): return flipx(T(arc_arrow(12, 12, 8.0, 28, 330, ARCH), 0.45, 0.5))
+def _(): return flipx(refresh())
 
-ROT = arc_arrow(11.75, 13.5, 8.0, 145, 342, 5.5)
+ROT = arc_arrow(11.75, 12.75, 8.5, 130, 342, 5.5)
 @icon("rotate-cw", C, "rotate clockwise turn")
 def _(): return ROT
 
@@ -317,28 +301,19 @@ def _():
 
 @icon("history", C, "recent time past clock")
 def _():
-    return flipx(arc_arrow(12, 12, 8.5, 25, 332, 4.9)) + [pl(12, 8.5, 12, 12.25, 15, 14)]
+    return flipx(refresh()) + [pl(12.5, 8, 12.5, 12.5, 15.5, 14.25)]
 
 # ---------------------------------------------------------------- notifications / rating
-BELL = "M4.5 17.5C5.9 16.3 6.5 14.6 6.5 12.5V10a5.5 5.5 0 0 1 11 0v2.5c0 2.1.6 3.8 2 5Z"
-def _bell():
-    return [P(BELL).f, P("M9.75 20.5a2.5 2.5 0 0 0 4.5 0"), line(12, 2.75, 12, 4.5)]
-
-BELL_OFF_F = "M4.5 17.5C5.9 16.3 6.5 14.6 6.5 12.5V10a5.5 5.5 0 0 1 11 0V17.5Z"
-
 @icon("bell-off", C, "mute notifications silent")
 def _():
-    b = _bell()
-    return [P(BELL).oo, P(BELL_OFF_F).f.fo] + b[1:] + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
+    return bell() + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
 
 @icon("bell-ring", C, "notification ringing alarm")
-def _(): return _bell() + [arc(12, 10, 9, 192, 228), arc(12, 10, 9, 312, 348)]
-
-STAR = lambda: rpoly(star_pts(12, 12.8, 11, 0.48), [1.5, 0.7] * 5)
+def _(): return bell() + [arc(12, 9.5, 10, 179, 220), arc(12, 9.5, 10, 320, 361)]
 
 @icon("star-half", C, "rating half review")
 def _():
-    s = STAR(); h = _clip(s, 0, 0, 12.0, 24).f
+    s = star(); h = _clip(s, 0, 0, 12.0, 24).f
     h._svg = '<path d="%s" fill="currentColor"/>' % h.d
     return [s, h]
 
@@ -373,10 +348,10 @@ def _(): return _thumb()
 def _(): return flipy(_thumb())
 
 @icon("smile", C, "happy emoji face")
-def _(): return [CI().f, dot(9, 9.5).k, dot(15, 9.5).k, P("M8 14a5 5 0 0 0 8 0").k]
+def _(): return face() + [P("M7 13.75Q12 20.25 17 13.75").k]
 
 @icon("frown", C, "sad emoji face")
-def _(): return [CI().f, dot(9, 9.5).k, dot(15, 9.5).k, P("M8 16a5 5 0 0 1 8 0").k]
+def _(): return face() + [P("M7 17Q12 10.5 17 17").k]
 
 def spark(cx, cy, R, k=0.22):
     c = R * k
@@ -424,17 +399,11 @@ def _():
 
 @icon("rocket", C, "launch startup ship")
 def _():
-    fl = "M7 11.25C4.75 12.75 3.75 14.75 3.75 17.75L7 16.5"
-    fr = "M17 11.25C19.25 12.75 20.25 14.75 20.25 17.75L17 16.5"
-    body = "M12 2C15.75 4.5 17 8.5 17 12.5V16.5H7V12.5C7 8.5 8.25 4.5 12 2Z"
-    flame_o = "M9.5 16.5C9.5 19.25 10.5 21 12 22C13.5 21 14.5 19.25 14.5 16.5"
-    flame_f = "M9.75 18C9.75 20 10.75 21.25 12 22C13.25 21.25 14.25 20 14.25 18Z"
-    up = [P(fl).oo, P(fl + "Z").f.fo, P(fr).oo, P(fr + "Z").f.fo, P(body).f, P(flame_o).oo, P(flame_f).F.fo]
-    out = T(T(up, rot=45, sx=0.94), 1.0, -1.0)
-    a = math.radians(45); vx, vy = 0, (10.5 - 12) * 0.94
-    wx, wy = 12 + vx * math.cos(a) - vy * math.sin(a) + 1.0, 12 + vx * math.sin(a) + vy * math.cos(a) - 1.0
-    wr = 1.6 * 0.94
-    return out[:5] + [circ(wx, wy, wr).oo, circ(wx, wy, wr).h.fo] + out[5:]
+    hull = P("M12 2C8.75 4 7 7.5 7 11.5V16H17V11.5C17 7.5 15.25 4 12 2Z")
+    fin = P("M7 11.5Q3.25 12.75 3.25 17.75L7 16Z")
+    exhaust = [line(10, 19.5, 10, 21.5), line(14, 19.5, 14, 21.5)]
+    body = T([hull.f, fin.f, flipx(fin).f] + exhaust, 0.75, -0.75, rot=45)
+    return body + [circ(14, 10, 2).h]
 
 @icon("target", C, "goal aim bullseye focus")
 def _(): return [CI().f, circ(12, 12, 6).k, circ(12, 12, 2).k]

@@ -29,13 +29,12 @@ def _lens(bx, by, tx, ty, h):
 # ---------------------------------------------------------------- places & buildings
 @icon("earth", "Weather, Places & Time", "planet world globe continents nature")
 def _():
-    amer = P("M3.34 7H8.5A1.5 1.5 0 0 1 10 8.5V10.5A1.5 1.5 0 0 1 8.5 12H7.5A1.5 1.5 0 0 0 6 13.5V15.5A1.5 1.5 0 0 0 7.5 17H9A1.5 1.5 0 0 1 10.5 18.5V21.887")
-    eura = P("M12.5 2.013V5A1.5 1.5 0 0 0 14 6.5H15.5A1.5 1.5 0 0 1 17 8V9A1.5 1.5 0 0 1 15.5 10.5H14.25A1.5 1.5 0 0 0 12.75 12V13.25A1.5 1.5 0 0 0 14.25 14.75H16.5A1.5 1.5 0 0 1 18 16.25V20")
-    amer_area = _shape_op(circ(12, 12, 10.2), P(amer.d + "L0 24V7Z"), po.PathOp.INTERSECTION)
-    eura_area = _shape_op(circ(12, 12, 10.2), P(eura.d + "L24 24V0H12.5Z"), po.PathOp.INTERSECTION)
-    ocean = _shape_op(_shape_op(circ(12, 12, 9.25), amer_area), eura_area)
-    return [CI().oo, amer.oo, eura.oo,
-            CI().f.fo, ocean.h.fo]
+    west = P("M3.34 7H6A2 2 0 0 1 8 9V10A2 2 0 0 0 10 12H11.5"
+             "A2.5 2.5 0 0 1 14 14.5C14 17.5 10 17 10 21.798")
+    east = P("M13 2.05V5.5A2.5 2.5 0 0 0 15.5 8C19 8 16 13 21.95 13")
+    ocean = _shape_op(circ(12, 12, 9.25), P(west.d + "V24H0V7Z"))
+    ocean = _shape_op(ocean, P(east.d + "H24V0H13Z"))
+    return [CI().f, west.oo, east.oo, ocean.h.fo]
 
 @icon("warehouse", "Weather, Places & Time", "storage logistics depot building garage")
 def _():
@@ -147,14 +146,16 @@ def _():
 
 @icon("feather", "Life & Objects", "quill write light bird pen soft")
 def _():
-    body = P("M6.5 17.5C6.5 11.5 10.5 5 20.5 3.5C20 8 18.5 11.25 16.5 13.25L14.75 13.75L15.25 15.25C13 16.75 10 17.5 6.5 17.5Z")
-    return [body.f, line(3, 21, 16, 8).oo, line(3, 21, 6.5, 17.5).fo, line(9.5, 14.5, 16, 8).k.fo]
+    vane = P("M7 17V13C7 11 7.75 9.25 9.25 7.75L12.5 4.5"
+             "A5.3 5.3 0 0 1 20 12L19 13H15.25L16.25 15.25Q14.5 17 11 17Z")
+    return [vane.f, line(2.5, 21.5, 15.75, 8.25).oo,
+            line(2.5, 21.5, 7, 17).fo, line(10.25, 13.75, 15.75, 8.25).k.fo]
 
 @icon("cherry", "Life & Objects", "fruit berry food sweet red")
 def _():
-    return T([circ(7.5, 16.5, 3.85).f, circ(16.5, 17, 3.85).f,
-              P("M7.5 12.65C7.5 8 10 5 12.5 3.5"), P("M16.5 13.15C16.5 8.5 14.5 5.5 12.5 3.5"),
-              _solid(_lens(12.5, 3.5, 18, 3.75, 1.4))], 0, 0.65)
+    return [circ(6.75, 16.75, 3.75).f, circ(17.25, 18, 3.75).f,
+            P("M6.75 13C6.75 8.75 9.25 5 12.5 3.75C15.5 6 17.25 9.25 17.25 14.25"),
+            _solid(_lens(12.5, 3.75, 18.5, 4.5, 1.5))]
 
 @icon("egg", "Life & Objects", "food breakfast oval easter shell")
 def _():
@@ -163,15 +164,16 @@ def _():
 
 @icon("hamburger", "Life & Objects", "burger food fast food meal sandwich")
 def _():
-    top_bun = P("M3.5 10.5A8.5 7 0 0 1 20.5 10.5Z")
-    bot_bun = P("M4 18.5H20V19A2.5 2.5 0 0 1 17.5 21.5H6.5A2.5 2.5 0 0 1 4 19Z")
-    return T([top_bun.f, line(2.5, 14.5, 21.5, 14.5), bot_bun.f], 0, -0.5)
+    return [P("M3 10A9 7 0 0 1 21 10Z").f,
+            P("M2.5 14.25q2.375-1.5 4.75 0t4.75 0t4.75 0t4.75 0"),
+            P("M4 18.5H20A3 3 0 0 1 17 21.5H7A3 3 0 0 1 4 18.5Z").f]
 
 @icon("footprints", "Life & Objects", "walk steps trail track path feet")
 def _():
-    left = [ell(7.5, 6.5, 2.75, 3.75).f, circ(8, 15.25, 1.85).f]
-    right = [ell(16.5, 10.75, 2.75, 3.75).f, circ(16, 19.5, 1.85).f]
-    return left + right
+    sole = P("M4 6.5C4 3.75 5.5 2.5 7 2.5S9.75 3.75 9.75 6C9.75 7.5 9 8 9 9.25"
+             "A1.25 1.25 0 0 1 7.75 10.5H6.5C4.75 10.5 4 8.5 4 6.5Z")
+    foot = [sole.f, P("M5.5 13.75H10V15.25A2.25 2.25 0 0 1 5.5 15.25Z").f]
+    return [foot, T(flipx(foot), dy=4)]
 
 # ---------------------------------------------------------------- games, entertainment & safety
 @icon("dices", "Life & Objects", "game random chance dice board games")
@@ -189,18 +191,18 @@ def _():
 
 @icon("drama", "Life & Objects", "theater masks comedy tragedy acting")
 def _():
-    m1 = P("M2.25 5.5A2 2 0 0 1 4.25 3.5H11.25A2 2 0 0 1 13.25 5.5V10.5A5.5 5.5 0 0 1 2.25 10.5Z")
-    m2 = P("M10.75 9.5A2 2 0 0 1 12.75 7.5H19.75A2 2 0 0 1 21.75 9.5V14.5A5.5 5.5 0 0 1 10.75 14.5Z")
-    m1_o = P("M10.75 15.11A5.5 5.5 0 0 1 2.25 10.5V5.5A2 2 0 0 1 4.25 3.5H11.25A2 2 0 0 1 13.25 5.5V7.5")
-    return T([m1_o.oo, m1.f.fo, m2.F,
-              dot(5.5, 7.75).k, dot(14.25, 11.5).k, dot(18.25, 11.5).k,
-              P("M14.25 15.25a2.5 2.5 0 0 0 4 0").k], 0, 0.25)
+    upper = "V4A2 2 0 0 1 4 2H12A2 2 0 0 1 14 4"
+    front = P("M11.5 14A4 4 0 0 1 15.5 10H20A2 2 0 0 1 22 12V16.75A5.25 5.25 0 0 1 11.5 16.75Z")
+    y = 9 + math.sqrt(6 ** 2 - 3.5 ** 2)
+    return [P("M11.5 %.3fA6 6 0 0 1 2 9" % y + upper + "V10.292").oo,
+            P("M2 9" + upper + "V9A6 6 0 0 1 2 9Z").f.fo, front.F,
+            dot(5.5, 5.25).k, dot(9.5, 5.25).k, P("M5.25 9.75Q6.5 7.75 7.75 9.75").k,
+            dot(14.875, 13.75).k, dot(18.625, 13.75).k, P("M15 17.25Q16.75 19.5 18.5 17.25").k]
 
 @icon("theater", "Life & Objects", "stage curtains cinema drama show")
 def _():
-    return [line(2.5, 3.5, 21.5, 3.5), line(2.5, 20.5, 21.5, 20.5),
-            P("M4 3.5V20.5H8.5C8.5 15 10.5 10.5 12 3.5Z").f,
-            P("M20 3.5V20.5H15.5C15.5 15 13.5 10.5 12 3.5Z").f]
+    curtain = P("M3.5 3.5H12Q11.5 9.5 6.75 12Q9 15.5 9 20.5H3.5Z").f
+    return [line(2, 3.5, 22, 3.5), line(2, 20.5, 22, 20.5), curtain, flipx(curtain)]
 
 @icon("ghost", "Life & Objects", "halloween spooky spirit boo fun")
 def _():
@@ -240,14 +242,10 @@ def _():
 
 @icon("volleyball", "Life & Objects", "sport ball beach game play")
 def _():
-    out = [CI().f]
-    spoke_o = P("M12 12Q9.75 7.25 12 2")
-    spoke_f = P("M12 12Q9.75 7.25 12 2L12.5 0.8")
-    p_rim = _pt(12, 12, 10, -44)
-    p_ext = _pt(12, 12, 11.4, -43)
-    rib_o = P("M11.15 7.25Q15.25 5.75 %.3f %.3f" % p_rim)
-    rib_f = P("M11.15 7.25Q15.25 5.75 %.3f %.3fL%.3f %.3f" % (*p_rim, *p_ext))
-    for rot in (0, 120, 240):
-        out += [T(spoke_o, rot=rot).oo, T(spoke_f, rot=rot).k.R.fo,
-                T(rib_o, rot=rot).oo, T(rib_f, rot=rot).k.R.fo]
-    return out
+    # Each cross seam starts on the midpoint of its curved spoke. Continue
+    # both tangents past the rim to cut a clean opening in the solid ball.
+    spoke = "M12 12Q9.5 7 12 2"
+    seam = "M10.75 7Q15.5 7 20 6"
+    outline = [T(P(spoke + seam), rot=a).oo for a in (0, 120, 240)]
+    cuts = spoke + "l1-2" + seam + "l2.25-.5"
+    return [CI().f, outline, P("".join(T(P(cuts), rot=a).d for a in (0, 120, 240))).k.R.fo]

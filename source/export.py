@@ -17,12 +17,21 @@ for st in ("outline", "filled"):
 meta = [{"name": r["name"], "category": r["cat"], "tags": r["tags"].split()} for r in B]
 json.dump(meta, open(os.path.join(OUT, "icons.json"), "w"), indent=1)
 # compact data for the preview page
-def oin(r, w="1.5"):  # outline inner with dot radius placeholder
-    return re.sub(r'r="[\d.]+" fill="currentColor" stroke="none"', 'r="{D}" fill="currentColor" stroke="none"', inner(r["outline"][w]))
+def oin(r, w="1.5"):
+    return inner(r["outline"][w])
 def fd(r, w): return re.search(r' d="([^"]*)"', r["filled"][w]).group(1)
-def ovr(r):  # outline markup for weights whose parts differ from 1.5 (elements gated by min_w)
+def ovr(r):  # Preserve authored dot sizes and width-specific cutouts.
     return {WL[w]: oin(r, w) for w in ("1.25", "2.0") if oin(r, w) != oin(r)}
-data = [[r["name"], r["cat"], r["tags"], oin(r), fd(r, "1.25"), fd(r, "1.5"), fd(r, "2.0")] + ([ovr(r)] if ovr(r) else []) for r in B]
+def preview_row(r):
+    row = [r["name"], r["cat"], r["tags"], oin(r), fd(r, "1.25"), fd(r, "1.5"), fd(r, "2.0")]
+    overrides = ovr(r)
+    if overrides or r.get("new"):
+        row.append(overrides)
+    if r.get("new"):
+        row.append(True)
+    return row
+
+data = [preview_row(r) for r in B]
 os.makedirs(os.path.join(OUT, "preview"), exist_ok=True)
 body = "[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in data) + "\n]\n"
 with open(os.path.join(OUT, "preview", "icons-data.json"), "w") as f:

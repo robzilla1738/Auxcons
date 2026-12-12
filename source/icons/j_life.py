@@ -27,11 +27,9 @@ def shape_op(a, b, op=po.PathOp.DIFFERENCE):
 # ---------------------------------------------------------------- home & food
 @icon("bed", C, "sleep bedroom hotel rest night")
 def _():
-    blanket_o = P("M11.75 15.75V10.75A1.75 1.75 0 0 1 13.5 9h5.25a3 3 0 0 1 3 3v3.75")
-    blanket_f = P("M11.75 15.75V10.75A1.75 1.75 0 0 1 13.5 9h5.25a3 3 0 0 1 3 3v3.75Z")
-    return [line(2.25, 5.5, 2.25, 19.0), line(2.25, 15.75, 21.75, 15.75), line(21.75, 15.75, 21.75, 19.0),
-            circ(7.0, 11.0, 1.6).f,
-            blanket_o.oo, blanket_f.f.fo]
+    blanket = "M12 16V11A2 2 0 0 1 14 9H18.5A3.5 3.5 0 0 1 22 12.5V16"
+    return [line(2, 5, 2, 19.5), line(2, 16, 22, 16), line(22, 16, 22, 19.5),
+            circ(7, 11, 2).f, closed(blanket)]
 
 @icon("bath", C, "bathtub bathroom wash shower")
 def _():
@@ -60,10 +58,10 @@ def _():
 
 @icon("coffee", C, "mug cup drink tea cafe hot")
 def _():
-    steam = "M%s 3c-1 .75-1 1.5 0 2.25s1 1.5 0 2.25"
-    return [P("M3.5 10.5h12.5v5a5 5 0 0 1-5 5H8.5a5 5 0 0 1-5-5Z").f,
-            P("M16 11.75h1.25a3 3 0 0 1 0 6H%.3f" % (11 + math.sqrt(25 - 2.25 ** 2))),
-            P(steam % 7.75), P(steam % 11.75)]
+    cup = P("M3 10.5H16V16A5 5 0 0 1 11 21H8A5 5 0 0 1 3 16Z")
+    handle = P("M16 12H18A3 3 0 0 1 18 18H%.3f" % (11 + math.sqrt(21)))
+    steam = P("M7.5 2.75C5.75 4.75 9.25 5.25 7.5 7.25")
+    return [cup.f, handle, steam, T(steam, 4)]
 
 @icon("utensils", C, "fork knife restaurant food dining eat")
 def _():
@@ -122,11 +120,9 @@ def _():
 
 @icon("ice-cream", C, "cone dessert sweet summer gelato")
 def _():
-    scoop = "M5.25 9.75a6.75 6.75 0 0 1 13.5 0c0 1.25-.9 2-2 2h-9.5c-1.1 0-2-.75-2-2Z"
-    cone = [(7.5, 11.75), (16.5, 11.75), (12, 21.5)]
-    return [P(scoop).f, pl(7.5, 11.75, 12, 21.5, 16.5, 11.75).oo,
-            rpoly(cone, [0.5, 0.5, 1.25]).f.fo,
-            line(3.5, 11.75, 20.5, 11.75).k.R.fo]
+    scoop = P("M5 10a7 7 0 0 1 14 0a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z")
+    cone = rpoly([(7, 12), (12, 22.5), (17, 12)], 1.25, closed=False)
+    return [cone.oo, P(cone.d + "Z").f.fo, scoop.F]
 
 @icon("cookie", C, "biscuit snack sweet dessert cookies")
 def _():
@@ -148,10 +144,6 @@ def _():
     return out
 
 # ---------------------------------------------------------------- health
-HEART = ("M16.5 3.75C19.15 3.75 21.25 5.9 21.25 8.6C21.25 14.25 13.75 19.25 12 20.25"
-         "C10.25 19.25 2.75 14.25 2.75 8.6C2.75 5.9 4.85 3.75 7.5 3.75C9.5 3.75 11.15 4.9 12 6.6"
-         "C12.85 4.9 14.5 3.75 16.5 3.75Z")
-
 @icon("heart-pulse", C, "health heartbeat cardio pulse medical vital")
 def _():
     return [P(HEART).f, pl(6.75, 11.5, 8.75, 11.5, 10.5, 9.25, 13.25, 14.5, 15, 11.5, 17.25, 11.5).k]
@@ -163,7 +155,7 @@ def _():
 
 @icon("pill", C, "capsule medicine drug pharmacy tablet")
 def _():
-    return T([rect(2.5, 8.5, 19, 7, 3.5).f, line(12, 8.5, 12, 15.5).oo, line(12, 6, 12, 18).k.fo], rot=-45)
+    return T([rect(2, 8, 20, 8, 4).f, line(12, 8, 12, 16).oo, line(12, 6, 12, 18).k.fo], rot=-45)
 
 @icon("syringe", C, "injection vaccine needle shot medical")
 def _():
@@ -183,9 +175,11 @@ def _():
 
 @icon("bandage", C, "plaster band-aid first aid wound adhesive")
 def _():
-    els = [rect(2.5, 8, 19, 8, 4).f, line(8.5, 8, 8.5, 16).oo, line(15.5, 8, 15.5, 16).oo,
-           line(8.5, 5.5, 8.5, 18.5).k.fo, line(15.5, 5.5, 15.5, 18.5).k.fo, dot(12, 12).k]
-    return T(els, rot=-45)
+    pad = [rect(1.5, 6.5, 21, 11, 4.25).f]
+    for x in (6.5, 17.5):
+        pad += [line(x, 6.5, x, 17.5).oo, line(x, 5, x, 19).k.fo]
+    pad += [dot(x, y).k for x in (10, 14) for y in (10, 14)]
+    return T(pad, rot=-45)
 
 def _circ_isect_outer(c1, r1, c2, r2):
     dx, dy = c2[0] - c1[0], c2[1] - c1[1]; d = math.hypot(dx, dy)

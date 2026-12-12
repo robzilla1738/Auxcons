@@ -36,17 +36,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("mods", nargs="*")
     ap.add_argument("--names", default=""); ap.add_argument("--per", type=int, default=6)
     a = ap.parse_args()
-    sheet.load(a.mods or None)
-    names = [n for n in kit.ORDER if (not a.names or n in a.names.split(","))
-             and (a.names or not a.mods or True)]
-    if a.mods and not a.names:
-        import importlib
-        mod_names = set()
-        for m in a.mods:
-            src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", m + ".py")).read()
-            mod_names |= {n for n in kit.ORDER if ('"%s"' % n) in src}
-        names = [n for n in names if n in mod_names]
-    with ProcessPoolExecutor() as ex: res = list(ex.map(work, names))
+    names = sheet.select_names(a.mods, a.names)
+    with ProcessPoolExecutor(initializer=sheet.load) as ex: res = list(ex.map(work, names))
     try: font = ImageFont.truetype("DejaVuSans.ttf", 13)
     except Exception: font = ImageFont.load_default()
     pad = 8; rowh = BIG + 2 * pad + 18; W = pad + 6 * (BIG + pad) + 110

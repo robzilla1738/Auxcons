@@ -146,13 +146,7 @@ def _():
 
 @icon("cloud-drizzle", C, "weather light rain")
 def _():
-    def dash(x, y0, y1):
-        h = (y1 - y0) * 0.1875 / 2
-        return line(x + h, y0, x - h, y1)
-    out = [pcloud().f]
-    for x in (6.75, 12, 17.25): out.append(dash(x, 17.25, 18.75))
-    for x in (9, 14.25): out.append(dash(x, 20.5, 22))
-    return out
+    return [pcloud().f, line(10.5, 17.75, 8.25, 20.75), line(16, 17.75, 13.75, 20.75)]
 
 @icon("cloud-snow", C, "weather snowfall winter")
 def _():
@@ -202,7 +196,7 @@ def _():
 @icon("umbrella", C, "rain protection insurance weather")
 def _():
     can = "M2.5 13a9.5 9.5 0 0 1 19 0" + "q-2.375-1.6-4.75 0" * 4 + "Z"
-    return [P(can).f, P("M12 13v6.25a2.25 2.25 0 0 1-4.5 0"), line(12, 2.75, 12, 3.5)]
+    return [P(can).f, P("M12 13v6.25a2.25 2.25 0 0 1-4.5 0"), line(12, 2, 12, 3.5)]
 
 @icon("rainbow", C, "weather colors arc pride")
 def _():
@@ -259,16 +253,11 @@ def _():
 
 @icon("mountain", C, "nature peak landscape hike")
 def _():
-    pk, L, Rt = (9, 3.75), (2.5, 18.5), (13.25, 13.25)
-    ys, yv = 10, 12.5
-    xl = pk[0] + (L[0] - pk[0]) * (ys - pk[1]) / (L[1] - pk[1])
-    xr = pk[0] + (Rt[0] - pk[0]) * (ys - pk[1]) / (Rt[1] - pk[1])
-    w = [(xl, ys), ((xl + pk[0]) / 2, yv), (pk[0], ys), ((xr + pk[0]) / 2, yv), (xr, ys)]
-    t = -2 / math.hypot(w[1][0] - w[0][0], w[1][1] - w[0][1])
-    wk = [(w[0][0] + (w[1][0] - w[0][0]) * t, w[0][1] + (w[1][1] - w[0][1]) * t)] + w[1:4] + \
-         [(w[4][0] + (w[3][0] - w[4][0]) * t, w[4][1] + (w[3][1] - w[4][1]) * t)]
-    return [rpoly([L, pk, Rt, (16, 9), (21.5, 18.5)], [1.5, 1.5, 1, 1.25, 1.5]).f,
-            pl(*w).oo, pl(*wk).k.R.fo]
+    ridge = [(2, 19.5), (9, 3), (13.5, 13), (16.5, 8.5), (22, 19.5)]
+    peak = rpoly(ridge, [1.5, 0.85, 1, 1.25, 1.5])
+    # Extend the snow line past the slopes only for the filled cut.
+    return [peak.f, pl(6.03, 10, 9, 11, 12.15, 10).oo,
+            pl(3.06, 9, 9, 11, 15.3, 9).k.fo]
 
 @icon("waves", C, "water sea ocean beach")
 def _():
@@ -336,9 +325,9 @@ def _():
     return out
 
 # ---------------------------------------------------------------- vehicles
-WHEEL_W, WHEEL_H, BASE = 3.5, 3, 18.5
+WHEEL_H, BASE = 3.5, 18.5
 def wheel(x, base=BASE):
-    d = "M%s %sv%sa1.25 1.25 0 0 0 1.25 1.25h1a1.25 1.25 0 0 0 1.25-1.25V%s" % (
+    d = "M%s %sv%sa1.25 1.25 0 0 0 1.25 1.25h1.5a1.25 1.25 0 0 0 1.25-1.25V%s" % (
         fmt(x), fmt(base), fmt(WHEEL_H - 1.25), fmt(base))
     return [P(d).oo, P(d + "Z").f.fo]
 
@@ -349,10 +338,10 @@ def _():
     windshield = rpoly([(7.5, 8.75), (8.6, 5.25), (15.4, 5.25), (16.5, 8.75)], [0.6, 1.0, 1.0, 0.6])
     return [rect(3, 9.5, 18, 8, 2.75).f, P(roof).oo, P(roof + "Z").f.fo,
             windshield.h.fo,
-            dot(7, 13.5).k, dot(17, 13.5).k] + wheel(5.5, 17.5) + wheel(15, 17.5)
+            dot(7, 13.5).k, dot(17, 13.5).k] + wheel(5.5, 17.5) + wheel(14.5, 17.5)
 
 def wheel_on(x, ys):
-    d = "M%s %sV%sa1.25 1.25 0 0 0 1.25 1.25h1a1.25 1.25 0 0 0 1.25-1.25V%s" % (
+    d = "M%s %sV%sa1.25 1.25 0 0 0 1.25 1.25h1.5a1.25 1.25 0 0 0 1.25-1.25V%s" % (
         fmt(x), fmt(ys[0]), fmt(BASE + WHEEL_H - 1.25), fmt(ys[1]))
     return [P(d).oo, P(d + "Z").f.fo]
 
@@ -363,7 +352,7 @@ def _():
     return [rect(x0, 2, x1 - x0, 16.5, r).f, rect(8, 5, 8, 6.5, 1.5).oo, rect(8, 5, 8, 6.5, 1.5).h.fo,
             dot(8.5, 15).k, dot(15.5, 15).k,
             P("M5 6.5H3a1 1 0 0 0-1 1V10"), P("M19 6.5h2a1 1 0 0 1 1 1V10")] + \
-        wheel_on(6.5, (yc, BASE)) + wheel_on(14, (BASE, yc))
+        wheel_on(6.5, (yc, BASE)) + wheel_on(13.5, (BASE, yc))
 
 @icon("train", C, "railway metro subway transport")
 def _():
@@ -383,20 +372,19 @@ def _():
 
 @icon("bike", C, "bicycle cycle ride sport")
 def _():
-    R, F = (6, 16.25), (18, 16.25)
-    B, S, H = (12, 12.5), (9, 7), (14.5, 7)
-    yt = 4
-    post = (S[0] + (S[0] - B[0]) * (S[1] - yt) / (B[1] - S[1]), yt)
-    stem = (H[0] + (H[0] - F[0]) * (H[1] - yt) / (F[1] - H[1]), yt)
-    return [circ(*R, 4), circ(*F, 4), pg(*R, *S, *H, *B), line(*B, *S),
-            line(*S, *post), line(post[0] - 1.5, yt, post[0] + 1.5, yt), pl(*F, *H, *stem, stem[0] + 2, yt)]
+    rear, front = (6, 16.5), (18, 16.5)
+    seat, stem = (8.5, 7), (15, 7)
+    return [circ(*rear, 4), circ(*front, 4),
+            pl(rear, seat, stem), pl(seat, (11.5, 12.25), stem),
+            line(7.25, 3.75, *seat), line(5.5, 3.75, 9, 3.75),
+            P("M18 16.5L14.488 5.38A1.25 1.25 0 0 1 15.68 3.75H17")]
 
 @icon("ship", C, "boat cruise ferry sea travel")
 def _():
-    return [rpoly([(2.5, 12.5), (21.5, 12.5), (18.5, 17), (5.5, 17)], [1, 1, 1.5, 1.5]).f,
-            P("M7 12.5V9a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 9v3.5").oo,
-            rect(7, 7.5, 10, 5, 1.5).f.fo, line(12, 2.75, 12, 7.5),
-            P("M2.5 20.75q2.375-1.5 4.75 0t4.75 0t4.75 0t4.75 0")]
+    bow = rpoly([(2.5, 12), (12, 9), (21.5, 12), (19, 17), (5, 17)], [1.5, 2, 1.5, 2, 2])
+    cabin = "M5.5 11.053V7A2 2 0 0 1 7.5 5H16.5A2 2 0 0 1 18.5 7V11.053"
+    return [P(cabin).oo, P(cabin + "Z").f.fo, line(12, 2, 12, 5), bow.F,
+            P("M2.5 21q2.375-1.5 4.75 0t4.75 0t4.75 0t4.75 0")]
 
 @icon("anchor", C, "marine harbor dock sea")
 def _():

@@ -78,12 +78,12 @@ def _(): return F(pl(10.5, 12, 8, 14.5, 10.5, 17), pl(13.5, 12, 16, 14.5, 13.5, 
 
 @icon("file-image", C, "document picture photo")
 def _():
-    return doc() + [rpoly([(8, 18.25), (14.25, 14.75), (16, 17.0)], 1.25, closed=False).k] + \
-        ko(circ(9.5, 12.0, 1.25))
+    hill = rpoly([(8, 18.25), (14, 14.75), (16, 17)], 1.25, closed=False)
+    return F(hill, dot(9.5, 11.5))
 
 @icon("file-audio", C, "document music sound song")
 def _():
-    return doc() + [rpoly([(12.5, 16.25), (12.5, 10.75), (15.5, 12.25)], 0.75, closed=False).k] + ko(circ(10.5, 16.25, 2))
+    return doc() + [P("M12.5 16.25V11C13.25 12.25 15.75 11.75 15.75 14.25").k] + ko(circ(10.5, 16.25, 2))
 
 @icon("file-video", C, "document movie film play")
 def _(): return doc() + ko(rpoly([(10.25, 11.25), (15.5, 14.5), (10.25, 17.75)], 1))
@@ -102,9 +102,9 @@ def _(): return F(P("M10 14V12.5a2 2 0 0 1 4 0V14"), rect(8.5, 14, 7, 4.5, 1.25)
 @icon("file-down", C, "document download save export")
 def _(): return doc() + [line(MX, 10.5, MX, 18.5).k, head(90, MX, 18.5, 4.25 * math.sqrt(2)).k.R]
 
-FRONT = "M15.75 2.5H11A3 3 0 0 0 8 5.5v8A3 3 0 0 0 11 16.5H17.5A3 3 0 0 0 20.5 13.5V7.25Z"
-FRONT_FOLD = "M15.75 2.5V5.5a1.75 1.75 0 0 0 1.75 1.75h3"
-FRONT_FOLD_F = "M15.75 1V5.5a1.75 1.75 0 0 0 1.75 1.75h4.5"
+FRONT = "M15 2.5H11A3 3 0 0 0 8 5.5v8A3 3 0 0 0 11 16.5H17.5A3 3 0 0 0 20.5 13.5V8Z"
+FRONT_FOLD = "M15 2.5V6a2 2 0 0 0 2 2h3.5"
+FRONT_FOLD_F = "M15 1V6a2 2 0 0 0 2 2h5"
 
 @icon("files", C, "documents multiple copies stack")
 def _():
@@ -388,7 +388,8 @@ def solid(e):
 
 @icon("wand", C, "magic tool auto enhance")
 def _():
-    return T([line(3, 21, 12.75, 11.25), spark(16.75, 7.25, 5).f, solid(spark(7.25, 5, 2.5)), solid(spark(19.5, 17, 2.5))], -0.5, 0.5)
+    return [line(2.5, 21.5, 11.75, 12.25), spark(16.25, 7.75, 5, 0.34).f,
+            solid(spark(6.75, 5.5, 2.5)), solid(spark(19, 17.5, 2.5))]
 
 @icon("layers", C, "stack arrange levels depth")
 def _():

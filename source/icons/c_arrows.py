@@ -4,23 +4,15 @@ import math
 C = "Arrows"
 
 # ---------------------------------------------------------------- base shapes (match a_core)
-def AR():
-    """a_core arrow-right: shaft 4..20, head legs 6.5 x 6.5."""
-    return [line(4, 12, 20, 12), pl(13.5, 5.5, 20, 12, 13.5, 18.5)]
-
-def CH():
-    """a_core chevron-right."""
-    return [pl(9, 5.5, 15.5, 12, 9, 18.5)]
-
 def DIAG():
     """Diagonal arrow pointing up-right (axis-aligned head legs), centred on (12,12)."""
-    return [line(5.75, 18.25, 18.25, 5.75), pl(9, 5.75, 18.25, 5.75, 18.25, 15)]
+    return [line(6, 18, 18, 6), ah(18, 6, 1, -1)]
 
 def R(els, deg): return T(els, rot=deg)
 
 # ---------------------------------------------------------------- arrowheads (one system, bold & clear)
-HB, HS = 6.5, 4.5
-HBD, HSD = 9.25, 6.75
+HB, HS = 6, 4.25
+HBD, HSD = 8.5, 6.5
 
 def ah(x, y, ux, uy, small=False, size=None):
     """Arrowhead with tip (x, y) pointing along (ux, uy), each component -1/0/1."""
@@ -32,13 +24,13 @@ def ah(x, y, ux, uy, small=False, size=None):
     return pl(x - ux * o + px * o, y - uy * o + py * o, x, y, x - ux * o - px * o, y - uy * o - py * o)
 
 @icon("arrow-left", C, "back previous west direction")
-def _(): return R(AR(), 180)
+def _(): return R(arrow_right(), 180)
 
 @icon("arrow-up", C, "north top direction")
-def _(): return R(AR(), -90)
+def _(): return R(arrow_right(), -90)
 
 @icon("arrow-down", C, "south bottom direction")
-def _(): return R(AR(), 90)
+def _(): return R(arrow_right(), 90)
 
 @icon("arrow-up-right", C, "diagonal northeast external")
 def _(): return DIAG()
@@ -53,13 +45,13 @@ def _(): return R(DIAG(), 90)
 def _(): return R(DIAG(), 180)
 
 @icon("chevron-left", C, "back previous caret")
-def _(): return R(CH(), 180)
+def _(): return R(chevron_right(), 180)
 
 @icon("chevron-up", C, "collapse caret top")
-def _(): return R(CH(), -90)
+def _(): return R(chevron_right(), -90)
 
 @icon("chevron-down", C, "expand caret dropdown")
-def _(): return R(CH(), 90)
+def _(): return R(chevron_right(), 90)
 
 def CHS():
     return [pl(6, 6.5, 11.5, 12, 6, 17.5), pl(12.5, 6.5, 18, 12, 12.5, 17.5)]
@@ -155,13 +147,13 @@ def _(): return flipx(flipy(CORNER()))
 def _():
     out = [line(12, 2.25, 12, 21.75), line(2.25, 12, 21.75, 12)]
     for d in (0, 90, 180, 270):
-        out.append(R(ah(12, 2.25, 0, -1, size=3.75), d))
+        out.append(R(ah(12, 2.25, 0, -1, size=3.25), d))
     return out
 
 def _shuf():
     A = rpoly([(3, 17.75), (6.5, 17.75), (14.5, 6.25), (20.5, 6.25)], 2.5, closed=False)
     ux, uy = 8 / math.hypot(8, 11.5), 11.5 / math.hypot(8, 11.5)
-    g = 3.25
+    g = 3.75
     B1 = rpoly([(3, 6.25), (6.5, 6.25), (10.5 - ux * g, 12 - uy * g)], 2.5, closed=False)
     B2 = rpoly([(10.5 + ux * g, 12 + uy * g), (14.5, 17.75), (20.5, 17.75)], 2.5, closed=False)
     return [A, B1, B2, ah(20.5, 6.25, 1, 0, size=4.25), ah(20.5, 17.75, 1, 0, size=4.25)]
@@ -219,20 +211,20 @@ def _(): return flipy(TREND())
 # ---------------------------------------------------------------- navigation
 @icon("navigation", C, "location gps direction pointer")
 def _():
-    return [rpoly([(20, 4), (12.75, 21.5), (10.5, 13.5), (2.5, 11.25)], [1.4, 1.65, 1.1, 1.65]).f]
+    return [rpoly([(21, 3), (12.75, 22), (10.5, 13.5), (2, 11.25)], [1, 1.25, 1.25, 1.25]).f]
 
 @icon("navigation-north", C, "location direction heading up")
 def _():
-    return [rpoly([(12, 2.75), (19.5, 20.75), (12, 16.75), (4.5, 20.75)], [1.4, 1.65, 1.1, 1.65]).f]
+    return [rpoly([(12, 1.5), (20.5, 21.5), (12, 17), (3.5, 21.5)], [1.1, 1.25, 1.25, 1.25]).f]
 
 @icon("compass", C, "explore direction north")
 def _():
-    # Crisp rounded diamond needle + center pivot dot in filled (Sheet 2 row 1 col 7: zero clogs/slivers!)
+    # The pivot expands by half the stroke width inside the cut-out needle.
     pts_o = [(17.25, 6.75), (14.5, 14.5), (6.75, 17.25), (9.5, 9.5)]
     pts_f = [(17.5, 6.5), (14.6, 14.6), (6.5, 17.5), (9.4, 9.4)]
     return [circ(12, 12, 10).f,
             rpoly(pts_o, [1.0, 0.85, 1.0, 0.85]).oo,
-            rpoly(pts_f, [1.15, 1.0, 1.15, 1.0]).h.fo, circ(12, 12, 1.35).f.fo]
+            rpoly(pts_f, [1.15, 1.0, 1.15, 1.0]).h.fo, circ(12, 12, 0.8).f.fo]
 
 @icon("locate", C, "gps position my location target")
 def _():

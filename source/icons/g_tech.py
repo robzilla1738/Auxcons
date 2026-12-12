@@ -15,10 +15,6 @@ def bigdot(x, y, r=1.0):
     e._svg = '<circle cx="%s" cy="%s" r="%s" fill="currentColor"/>' % tuple("%g" % v for v in (x, y, r))
     return e
 
-def sym(els):
-    """Elements plus their mirror about x=12."""
-    return list(els) + flipx(list(els))
-
 # ---------------------------------------------------------------- devices
 @icon("monitor", C, "screen display desktop computer")
 def _():
@@ -26,7 +22,8 @@ def _():
 
 @icon("laptop", C, "notebook computer macbook")
 def _():
-    return [rect(4, 4.5, 16, 11, 3.0).f, line(2, 19.5, 22, 19.5)]
+    return [rpoly([(4, 4.5), (20, 4.5), (20, 16), (4, 16)], [3, 3, 1, 1]).f,
+            line(2, 19.5, 22, 19.5)]
 
 @icon("smartphone", C, "mobile phone cell iphone android")
 def _():
@@ -94,7 +91,7 @@ def _():
 
 @icon("usb", C, "connector port universal serial bus")
 def _():
-    return [line(12, 5.75, 12, 18), rpoly([(12, 2.25), (14.25, 5.75), (9.75, 5.75)], 0.5).f,
+    return [line(12, 5.75, 12, 18), solid(rpoly([(12, 2), (14, 5.75), (10, 5.75)], 0.5)),
             rpoly([(12, 16.5), (5.75, 13.0), (5.75, 10.25)], 1.25, closed=False), circ(5.75, 8.25, 2.0).f,
             rpoly([(12, 14.25), (18.25, 11.25), (18.25, 9.0)], 1.25, closed=False), rect(16.5, 5.5, 3.5, 3.5, 0.75).f,
             bigdot(12, 19.75, 1.75)]
@@ -111,11 +108,11 @@ def _():
 @icon("battery-low", C, "power empty warning charge")
 def _():
     return _battery_shell() + [rect(BAT_X + 1.5, BAT_Y + 1.5, BAT_W - 3, BAT_H - 3, 1.5).h.fo,
-                               solid(rect(5.5, 9.75, 2, 4.5, 0.75))]
+                               solid(rect(5.75, 9.5, 2, 5, 1))]
 
 @icon("battery-full", C, "power charged full")
 def _():
-    return _battery_shell() + [solid(rect(5.5, 9.5, 10, 5, 1.0)).oo]
+    return _battery_shell() + [solid(rect(5.75, 9.5, 9.5, 5, 1.0)).oo]
 
 @icon("battery-charging", C, "power charge plugged bolt")
 def _():
@@ -129,21 +126,27 @@ def _():
 
 # ---------------------------------------------------------------- wireless
 WIFI_C = (12, 18.5)
+WIFI_RADII = (4.5, 9, 13.5)
 def _wifi():
     """Three uniformly spaced concentric arcs (4.5 step) centered vertically around y=12."""
     cx, cy = WIFI_C
-    return [arc(cx, cy, r, 225, 315) for r in (4.5, 9.0, 13.5)] + [bigdot(cx, cy, 1)]
+    return [arc(cx, cy, r, 225, 315) for r in WIFI_RADII] + [bigdot(cx, cy, 1)]
 
 @icon("wifi", C, "wireless internet network signal")
 def _(): return _wifi()
 
 @icon("wifi-off", C, "wireless disconnected offline no network")
 def _():
-    cx, cy = WIFI_C
-    outer = [arc(cx, cy, r, 225, 315) for r in (9.0, 13.5)]
-    for e in outer: e.omin = 1.5
-    inner = arc(cx, cy, 4.5, 225, 255)
-    return [inner] + outer + [bigdot(cx, cy, 1), line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
+    # Stop the concentric arcs three units from the slash, including the shortest ray.
+    offset = (WIFI_C[1] - WIFI_C[0]) / math.sqrt(2)
+    rays = []
+    for radius in WIFI_RADII:
+        left = 225 + math.degrees(math.asin((offset - 3) / radius))
+        rays.append(arc(*WIFI_C, radius, 225, left))
+        if radius > offset + 3:
+            right = 225 + math.degrees(math.asin((offset + 3) / radius))
+            rays.append(arc(*WIFI_C, radius, right, 315))
+    return rays + [bigdot(*WIFI_C), line(3, 3, 21, 21)]
 
 @icon("bluetooth", C, "wireless pairing connect")
 def _():
@@ -174,11 +177,21 @@ def _():
 @icon("cloud", C, "weather storage sky")
 def _(): return cloud()
 
+def cloud_transfer(direction):
+    # An open baseline lets the arrow cross the cloud without a cramped counter.
+    arch = P("M8 19.5H7.25A4.75 4.75 0 0 1 6.284 10.099A6.25 6.25 0 0 1 18.75 10.757"
+             "A4.5 4.5 0 0 1 17.25 19.5H16")
+    arrow = [line(12, 10.75, 12, 19.5), pl(8.5, 14.25, 12, 10.75, 15.5, 14.25)]
+    if direction == "down":
+        arrow = T(arrow, sy=-1, cy=15.125)
+    shaft, tip = T(arrow, 0, -2.75, 0.85, cy=15.125)
+    return [arch.oo, arrow[0].oo, arrow[1].oo, cloud_el().f.fo, shaft.k.fo, tip.k.R.fo]
+
 @icon("cloud-upload", C, "backup sync upload storage")
-def _(): return cloud() + [line(12, 16.75, 12, 9.25).k, head(-90, 12, 9.25, 4.25 * math.sqrt(2)).k.R]
+def _(): return cloud_transfer("up")
 
 @icon("cloud-download", C, "sync download storage")
-def _(): return cloud() + [line(12, 9.25, 12, 16.75).k, head(90, 12, 16.75, 4.25 * math.sqrt(2)).k.R]
+def _(): return cloud_transfer("down")
 
 @icon("cloud-off", C, "offline disconnected sync")
 def _(): return cloud() + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
@@ -186,7 +199,7 @@ def _(): return cloud() + [line(3, 3, 21, 21).G.R.fo, line(3, 3, 21, 21).O]
 # ---------------------------------------------------------------- code
 @icon("terminal", C, "console command line shell prompt")
 def _():
-    return [screen(2, 4, 20, 16).f, pl(6.5, 9, 9.5, 12, 6.5, 15).k, line(12, 15, 17.5, 15).k]
+    return [screen(2, 4, 20, 16).f, pl(6, 8.5, 9.5, 12, 6, 15.5).k, line(12.5, 15.5, 18, 15.5).k]
 
 @icon("code", C, "source programming html brackets")
 def _():
@@ -208,7 +221,7 @@ def _():
 
 @icon("git-commit", C, "version control commit node")
 def _():
-    return [node(12, 12), line(2.5, 12, 9, 12), line(15, 12, 21.5, 12)]
+    return [circ(12, 12, 4.25).f, line(2.5, 12, 7.75, 12), line(16.25, 12, 21.5, 12)]
 
 @icon("git-merge", C, "version control merge join")
 def _():
@@ -220,13 +233,20 @@ def _():
     return [node(6, 5.5), node(6, 18.5), node(18, 18.5), line(6, 8.5, 6, 15.5),
             P("M18 15.5V8.5a3 3 0 0 0-3-3h-3"), head(180, 12, 5.5, 3.9)]
 
+def beetle():
+    head = "M8.25 9.5a3.75 3.75 0 0 1 7.5 0"
+    shell = P("M6.25 11.5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 2 2V15a5.75 5.75 0 0 1-11.5 0Z")
+    return [P(head).oo, P(head + "Z").f.fo, shell.f]
+
+def beetle_limbs():
+    return [P("M9.75 6.5Q8.75 4.25 7.5 3"), line(6.25, 11.75, 3, 10.5),
+            line(6.25, 15, 2.5, 15), line(7.02, 17.875, 3.5, 19.5)]
+
 @icon("bug", C, "error debug issue insect")
 def _():
-    hd = "M8.75 10.5a3.25 3.25 0 0 1 6.5 0"
-    bd = "M7 12a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 17 12v4a5 5 0 0 1-10 0Z"
-    out = [P(hd).oo, P(hd + "Z").f.fo, P(bd).f, line(6.75, 10.5, 17.25, 10.5).k.fo, line(12, 13.5, 12, 18).k]
-    legs = [line(7, 15.5, 3, 15.5), line(7, 12.5, 3.5, 10), line(7.621, 18.414, 4, 21), line(10.01, 7.93, 8.5, 3.5)]
-    return out + sym(legs)
+    limbs = beetle_limbs()
+    seams = [line(6, 9.5, 18, 9.5).k.fo, line(12, 13.25, 12, 20.75).oo, line(12, 13.25, 12, 18).k.fo]
+    return beetle() + limbs + flipx(limbs) + seams
 
 # ---------------------------------------------------------------- codes
 @icon("qr-code", C, "scan code matrix")
@@ -243,8 +263,8 @@ def _():
 
 @icon("barcode", C, "scan product sku")
 def _():
-    return [line(3, 5, 3, 19), solid(rect(6, 5, 1.5, 14, 0.5)), line(10.5, 5, 10.5, 19),
-            line(13.5, 5, 13.5, 19), solid(rect(16.5, 5, 1.5, 14, 0.5)), line(21, 5, 21, 19)]
+    return [line(3, 5, 3, 19), solid(rect(6.5, 5, 1.5, 14, 0.75)), line(12, 5, 12, 19),
+            solid(rect(16, 5, 1.5, 14, 0.75)), line(21, 5, 21, 19)]
 
 @icon("webhook", C, "api integration hook callback")
 def _():
@@ -252,7 +272,7 @@ def _():
     out = []
     for r in (0, 120, 240):
         out += T(arm, rot=r, cx=12, cy=13.25)
-    return T(out[0::2] + out[1::2], 0, 0.6)
+    return T(out[0::2] + out[1::2], 0, 0.125)
 
 @icon("binary", C, "bits code zero one data")
 def _():
@@ -262,7 +282,7 @@ def _():
 
 # ---------------------------------------------------------------- charts
 def axes():
-    return rpoly([(3, 3), (3, 21), (21, 21)], 2.75, closed=False)
+    return rpoly([(3.5, 3), (3.5, 20.5), (21, 20.5)], 2.75, closed=False)
 
 def vbar(x, y0, y1):
     return [line(x, y0, x, y1).oo, rect(x - 0.75, min(y0, y1), 1.5, abs(y1 - y0), 0.75).f.fo]
@@ -271,21 +291,21 @@ def hbar(y, x0, x1):
     return [line(x0, y, x1, y).oo, rect(min(x0, x1), y - 0.75, abs(x1 - x0), 1.5, 0.75).f.fo]
 
 @icon("bar-chart", C, "graph statistics analytics columns")
-def _(): return [axes()] + vbar(7, 17, 11.5) + vbar(12, 17, 5.5) + vbar(17, 17, 9.5)
+def _(): return [axes()] + vbar(8, 16, 10) + vbar(13, 16, 4) + vbar(18, 16, 8)
 
 @icon("bar-chart-horizontal", C, "graph statistics analytics rows")
-def _(): return [axes()] + hbar(7, 7, 13.5) + hbar(12, 7, 19) + hbar(17, 7, 11)
+def _(): return [axes()] + hbar(6, 8, 15) + hbar(11, 8, 20) + hbar(16, 8, 13)
 
 @icon("line-chart", C, "graph trend statistics analytics")
-def _(): return [axes(), rpoly([(7, 16), (11, 10.5), (14.5, 13.5), (20, 6.5)], 1, closed=False)]
+def _(): return [axes(), rpoly([(7.5, 15), (11.5, 9), (15, 12), (20.5, 5)], 1, closed=False)]
 
 @icon("area-chart", C, "graph trend statistics analytics")
 def _():
-    return [axes(), rpoly([(7, 17), (7, 13), (11, 8.5), (14.5, 12), (20, 6.5), (20, 17)], [1, 1, 1, 1, 1, 1]).f]
+    return [axes(), rpoly([(7.5, 16.5), (7.5, 12), (11.5, 7.5), (15, 11), (20.5, 5), (20.5, 16.5)], 1).f]
 
 @icon("scatter-chart", C, "graph plot points statistics")
 def _():
-    return [axes()] + [bigdot(x, y) for x, y in ((8, 16), (10.5, 10.5), (14.5, 14), (17.5, 7), (19.5, 12.5))]
+    return [axes()] + [bigdot(x, y) for x, y in ((8, 15.5), (10.5, 9.5), (14.5, 13.5), (17, 5.5), (19.5, 11.5))]
 
 @icon("pie-chart", C, "graph share proportion statistics")
 def _():
@@ -346,15 +366,15 @@ def _():
             line(8, 6, 8, 9).k, line(11, 6, 11, 9).k, line(14, 6, 14, 9).k]
 
 # Sheet 1 row 2 col 4: symmetric 45-deg pointer + balanced radial click sparks
-CURSOR = [(4.5, 4.5), (20.5, 11.25), (13.75, 13.75), (11.25, 20.5)]
+CURSOR = [(3, 3), (22, 11), (14, 14), (11, 22)]
 
 @icon("mouse-pointer", C, "cursor arrow select click")
 def _(): return [rpoly(CURSOR, [1.2, 1.2, 1.0, 1.2]).f]
 
 @icon("cursor-click", C, "click pointer tap select")
 def _():
-    qx, qy = 10.25, 10.25
-    cur = T(rpoly(CURSOR, [1.2, 1.2, 1.0, 1.2]).f, qx + 1.0 - 4.5, qy + 1.0 - 4.5, 0.65, cx=4.5, cy=4.5)
+    qx, qy = 10, 10
+    cur = T(rpoly(CURSOR, [1.2, 1.2, 1.0, 1.2]).f, qx - 2.5, qy - 2.5, 0.6, cx=3, cy=3)
     return [cur, line(qx, qy - 6.5, qx, qy - 4.0), line(qx - 6.5, qy, qx - 4.0, qy),
             line(qx - 4.5, qy - 4.5, qx - 2.75, qy - 2.75), line(qx + 4.5, qy - 4.5, qx + 2.75, qy - 2.75),
             line(qx - 4.5, qy + 4.5, qx - 2.75, qy + 2.75)]

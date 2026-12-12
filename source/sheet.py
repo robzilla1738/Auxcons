@@ -71,12 +71,17 @@ ALIASES = {
     "users": "users-round",
 }
 
-def load(mods=None):
+MODULE_NAMES = {}
+
+def load():
+    """Load modules in dependency order and record the icons each registers."""
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
     names = sorted(f[:-3] for f in os.listdir(d) if f.endswith(".py") and not f.startswith("_"))
     for n in names:
-        if mods and n not in mods: continue
-        importlib.import_module("icons." + n)
+        if n not in MODULE_NAMES:
+            start = len(kit.ORDER)
+            importlib.import_module("icons." + n)
+            MODULE_NAMES[n] = kit.ORDER[start:]
     for name, extra in ALIASES.items():
         if name in kit.REGISTRY:
             cat, els, tags = kit.REGISTRY[name]
@@ -84,6 +89,16 @@ def load(mods=None):
             add = [t for t in extra.split() if t not in cur]
             if add:
                 kit.REGISTRY[name] = (cat, els, " ".join(cur + add))
+
+def select_names(mods, names):
+    """Select registered icons, including families created by loops and helpers."""
+    load()
+    if names:
+        return [n for n in names.split(",") if n in kit.REGISTRY]
+    if not mods:
+        return list(kit.ORDER)
+    keep = {name for mod in mods for name in MODULE_NAMES[mod]}
+    return [n for n in kit.ORDER if n in keep]
 
 def png(svg, px):
     return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=px, output_height=px))).convert("RGBA")
@@ -108,8 +123,7 @@ def main():
     ap.add_argument("--names", default=""); ap.add_argument("--cols", type=int, default=10)
     ap.add_argument("--styles", default="o,f")
     a = ap.parse_args()
-    load(a.mods or None)
-    names = [n for n in kit.ORDER if (not a.names or n in a.names.split(","))]
+    names = select_names(a.mods, a.names)
     styles = a.styles.split(",")
     cell = a.px + 34; per = len(styles)
     cols = a.cols
